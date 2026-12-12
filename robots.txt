@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /jazaryya/beta/
 
 Sitemap: https://khaledaseri1980-pixel.github.io/jazaryya/sitemap.xml

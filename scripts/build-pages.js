@@ -51,5 +51,5 @@ fs.writeFileSync(R+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 ${ALL.map((c,k)=>`<url><loc>${BASE}bab/${k+1}/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>`).join('\n')}
 </urlset>
 `);
-fs.writeFileSync(R+'/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+fs.writeFileSync(R+'/robots.txt',`User-agent: *\nAllow: /\nDisallow: /jazaryya/beta/\n\nSitemap: ${BASE}sitemap.xml\n`);
 console.log('pages',ALL.length,'verses',TOT);
