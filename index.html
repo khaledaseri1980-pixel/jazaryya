@@ -100,8 +100,8 @@ nav.chs a .d.done{background:#7fe0a8}
 .v button.vb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;color:inherit;padding:14px 16px}
 .v .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--verse);font-weight:700;font-size:15px;border:1px solid var(--line)}
 .v .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px;font-family:Amiri,serif;font-size:clamp(19px,2.2vw,23px);color:var(--verse);line-height:1.9}
-.v .txt span:last-child{text-align:end}
-.hifz .v:not(.show) .txt span:last-child{filter:blur(7px);user-select:none}
+.v .txt>span:last-child{text-align:end}
+.hifz .v:not(.show) .txt>span:last-child{filter:blur(7px);user-select:none}
 .v .sh{display:none;padding:0 16px 16px 16px;padding-inline-start:66px;color:var(--ink);font-size:16px}
 .v.open .sh{display:block}
 .v.open{border-color:var(--gold)}
@@ -320,6 +320,9 @@ body.simple .tgrid .tg2:has(#hz){grid-template-columns:1fr 1fr}.smt{display:flex
 body.simple #nav a[data-t=matn],body.simple #nav a[data-t=tests],body.simple #sb,body.simple #plr,body.simple #plo,body.simple .plf,body.simple #plm,body.simple #app.pg-ch>section:not(.chhead):not(:has(#vs)):not(#q),body.simple #app.pg-ch aside,body.simple #app.pg-ch #mc,body.simple #app.pg-ch .chhead .k,body.simple #app.pg-ch .chhead p,body.simple .tgrid>:not(:first-child),body.simple .tgrid a[href="#q"],body.simple .refs,body.simple .hint,body.simple .tjl,body.simple .legend{display:none!important}
 body.simple .tgrid .tg2:first-child{grid-template-columns:1fr}body.simple .wrap.cols{display:block}
 .smh{padding:28px max(5vw,16px) 40px;max-width:640px;margin:auto}.smh h1{font-family:Amiri,serif;color:var(--verse);font-size:34px;margin:0 0 18px}.smb{display:grid;gap:12px;margin-bottom:26px}.smb a,.smb button{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;font-size:20px;font-weight:700;text-decoration:none;border:0}.smb .p1{background:var(--gold);color:#1d1615}.smb .p2{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.sml{display:flex;flex-direction:column;gap:8px}.sml a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px}.sml a b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--verse);font-size:16px}.sml a small{margin-inline-start:auto;color:var(--mute);font-size:14px}.smh .smt{margin-top:26px}
+.v .txt>span{text-wrap:balance}
+@media(max-width:560px){.v{grid-template-columns:minmax(0,1fr)!important}.v .act{flex-direction:row!important;justify-content:flex-end;padding:0 14px 10px!important;gap:8px}.v .act button{width:38px;height:38px}}
+.v .txt>span{white-space:nowrap;overflow:hidden}
 body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none!important}body.quiet{padding-bottom:0!important}
 .qr-top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.qr-top select{font:inherit;max-width:60vw}.qr-top .seg button{color:var(--ink);border:1px solid var(--line);background:var(--panel);min-width:40px;min-height:36px;border-radius:10px}.qr-top a{white-space:nowrap}body.quiet .ssp{top:auto;bottom:16px}
 .qread{max-width:760px;margin:0 auto;padding:24px 18px 80px;text-align:center}.qread h2{font-family:Amiri,serif;color:var(--verse);font-size:30px;margin:28px 0 14px}.qread p{font-family:var(--vf),Amiri,serif;font-size:calc(26px*var(--fs,1));line-height:2.1;margin:0 0 18px;color:var(--ink)}.qread p span{display:block}.qread p small{font-family:inherit;font-size:14px;color:var(--mute)}
@@ -368,7 +371,7 @@ body.kid .act button{width:52px;height:52px;font-size:20px}body.kid .cta,body.ki
 .syr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sync textarea{width:100%;resize:vertical;font-size:16px;font-family:monospace;direction:ltr}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
 @media(max-width:860px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.rosette{max-width:300px}.hero .wrap{gap:4px}.hero h1{font-size:34px}.hero p{font-size:15px;margin:8px 0 0}.side .rw{display:none}.open-verse{font-size:18px;margin-top:6px;opacity:.85}}
-@media(max-width:560px){.v .txt{grid-template-columns:minmax(0,1fr)}.v .txt span:last-child{text-align:start;padding-inline-start:1.2em}.v .sh{padding-inline-start:16px}}
+@media(max-width:560px){.v .txt{grid-template-columns:minmax(0,1fr)}.v .txt>span:last-child{text-align:start;padding-inline-start:1.2em}.v .sh{padding-inline-start:16px}}
 @media(prefers-reduced-motion:no-preference){.v,.card{transition:border-color .15s}}
 .exr{margin:0 0 18px}.exr h3{font-size:17px;margin:0 0 8px;color:var(--acc,#5c1a24)}
 .exg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -2275,6 +2278,9 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
   <p class="smt"><button class="tbtn" data-sm="0">إظهار كل الميزات</button></p></div>`;
   document.getElementById("smpl").onclick=()=>playList(Object.keys(VT).map(Number).sort((a,b)=>a-b));scrollTo(0,0)};
  const _r=route;route=function(){app.className=/^#ch\d/.test(location.hash)?"pg-ch":"";if(st.sm&&/^#(matn|tests)$/.test(location.hash)){location.hash="#home";return}return _r()}}
+/* ملاءمة الشطر لعرض الشاشة: يُصغَّر الخط قليلًا بدل أن تنكسر الكلمات إلى سطر ثالث */
+{const fit=()=>document.querySelectorAll(".v .txt>span").forEach(x=>{x.style.fontSize="";const w=x.clientWidth,sw=x.scrollWidth;if(sw>w+1&&w>0)x.style.fontSize=Math.max(.7,w/sw*.98)+"em"});
+ const _c=chapter;chapter=function(...a){const r=_c(...a);requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);return r};let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(fit,150)})}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
