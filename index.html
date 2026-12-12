@@ -269,6 +269,18 @@ body{padding-bottom:64px}body.playing-bar{padding-bottom:140px}
 .cta.sm2{min-height:36px;padding:0 14px;font-size:14px}
 .rpl{background:none;border:0;color:var(--gold);font:inherit;font-size:14px;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.chhead .rpl{display:block}
 #rpf .srch{width:100%;box-sizing:border-box;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}#rpf textarea{resize:vertical;min-height:110px;line-height:1.7}.cdb .srch::placeholder{color:var(--mute)}.cdb .ib{color:var(--ink);border-color:var(--line);background:transparent}
+.vnote{margin:8px 0 0}.vnote summary{cursor:pointer;font-size:14px;color:var(--gold)}.vnote textarea{width:100%;box-sizing:border-box;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;margin-top:6px;resize:vertical}
+body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none!important}body.quiet{padding-bottom:0!important}
+.qr-top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.qr-top select{font:inherit;max-width:60vw}.qr-top .seg button{color:var(--ink);border:1px solid var(--line);background:var(--panel);min-width:40px;min-height:36px;border-radius:10px}.qr-top a{white-space:nowrap}body.quiet .ssp{top:auto;bottom:16px}
+.qread{max-width:760px;margin:0 auto;padding:24px 18px 80px;text-align:center}.qread h2{font-family:Amiri,serif;color:var(--verse);font-size:30px;margin:28px 0 14px}.qread p{font-family:var(--vf),Amiri,serif;font-size:calc(26px*var(--fs,1));line-height:2.1;margin:0 0 18px;color:var(--ink)}.qread p span{display:block}.qread p small{font-family:inherit;font-size:14px;color:var(--mute)}
+.ssp{position:fixed;top:70px;left:12px;z-index:25;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;box-shadow:0 4px 14px #0003}.ssp.brk{background:#2e6b4f;color:#fff}.ssp.end{background:var(--gold);color:#1d1615}
+.sesm{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sesm label{display:flex;gap:6px;align-items:center}
+.stb{background:var(--panel);border-bottom:1px solid var(--line)}.stb .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 16px;position:relative;padding-inline-start:58px}.steps li::before{content:counter(s,arabic-indic);position:absolute;inset-inline-start:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#1d1615;display:grid;place-items:center;font-weight:700}.steps b{display:block;margin-bottom:4px}
+.qrp{text-align:center}.qrp img{width:min(320px,80vw);background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}.qrp .syr{justify-content:center}
+.kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}.kbd kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;background:var(--bg);text-align:center}
+.ntl a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.ntl small{color:var(--mute)}.ntl b{font-family:Amiri,serif;color:var(--verse);display:block}
+@media print{body *{visibility:hidden}.qrp,.qrp *{visibility:visible}.qrp{position:fixed;inset:0;padding-top:40px}.qrp .syr,.qrp .noprint{display:none}}
 .cdlg{position:fixed;inset:0;z-index:30;background:#000000b3;display:grid;place-items:center;padding:12px}.cdlg[hidden]{display:none}
 .cdb{background:var(--panel);color:var(--ink);border-radius:16px;padding:14px;width:min(100%,720px);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .cdl{display:flex;flex-direction:column;gap:6px;font-size:14px}.cdb img{width:100%;border-radius:8px;border:1px solid var(--line)}.cda{display:flex;flex-direction:column;gap:6px;align-items:center}.cda small{color:var(--mute)}
@@ -363,6 +375,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
  <div class="cda"><button class="cta" id="rps" type="submit">إرسال</button><small id="rpm2"></small></div></form></div>
 <div id="lb" class="lb" hidden onclick="this.hidden=true"><img alt=""><p></p><span>اضغط في أي مكان للإغلاق</span></div>
 <div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf"><input type="checkbox" id="plf" checked> تتبّع البيت</label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="pls" class="pb" aria-label="إيقاف">■</button></div>
+<button id="ssp" class="ssp" hidden aria-live="polite"></button>
 <main id="app"><p class="band">جارٍ التحميل…</p></main>
  <div class="set" id="set" hidden><div class="seth"><b>الإعدادات</b><button class="ib sm" id="setx" aria-label="إغلاق">✕</button></div>
   <p class="sprog"><small id="prog"></small></p>
@@ -407,7 +420,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
   </details>
   <details class="sgrp"><summary>ℹ️ عن الموقع</summary>
     <div class="srow2" id="insr" hidden><span>التطبيق</span><button class="tbtn" id="inst">تثبيت على الجهاز</button></div>
-  <div class="srow2"><span>أدوات</span><span class="slinks"><a class="tbtn" href="#map">الخريطة</a><a class="tbtn" href="#rules">الأحكام</a><a class="tbtn" href="#stats">الإحصاءات</a><a class="tbtn" href="#teacher">المعلّم</a><a class="tbtn" href="#halaqa">الحلقات</a></span></div>
+  <div class="srow2"><span>أدوات</span><span class="slinks"><a class="tbtn" href="#map">الخريطة</a><a class="tbtn" href="#rules">الأحكام</a><a class="tbtn" href="#stats">الإحصاءات</a><a class="tbtn" href="#teacher">المعلّم</a><a class="tbtn" href="#halaqa">الحلقات</a><a class="tbtn" href="#start">ابدأ من هنا</a><a class="tbtn" href="#notes">ملاحظاتي</a><a class="tbtn" href="#read">القراءة الهادئة</a><a class="tbtn" href="#share">رمز QR</a></span></div>
   <div class="srow2"><span>المعجم</span><a class="tbtn" id="gll" href="#glossary" style="text-decoration:none;display:inline-flex;align-items:center">معجم المصطلحات</a></div>
   <div class="srow2"><span>تواصل</span><button class="tbtn" data-rep="g">تواصل معنا: اقتراح أو استفسار أو شكوى</button></div>
   <div class="srow2"><span>الخصوصية</span><a class="tbtn" href="privacy.html" style="text-decoration:none;display:inline-flex;align-items:center">سياسة الخصوصية</a></div>
@@ -746,7 +759,7 @@ let st={};try{st=JSON.parse(localStorage.getItem("jz")||"{}")}catch(e){}
 let push=()=>{};const store=()=>{try{localStorage.setItem("jz",JSON.stringify(st))}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq"];
+const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","nt","ses","kid","dch"];
 const exportCode=()=>{const o=snapObj();return "JZ1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 const importCode=c=>{const t=c.trim().replace(/^JZ1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1)throw 0;merge(o);save()};
 const merge=o=>{
@@ -757,6 +770,10 @@ const merge=o=>{
  if(Number.isFinite(o.srn))st.srn=Math.max(st.srn||0,o.srn);if(Array.isArray(o.th)){const m=new Map((st.th||[]).map(x=>[JSON.stringify(x),x]));o.th.forEach(x=>{if(Array.isArray(x)&&x.length==3)m.set(JSON.stringify(x),x)});st.th=[...m.values()].sort((a,b)=>a[0]-b[0]).slice(-500)}
  if(Array.isArray(o.hq)){const m=new Map((st.hq||[]).map(h=>[h.c,h]));o.hq.forEach(h=>{if(h&&typeof h.c=="string"&&/^[A-Z0-9]{4,8}$/.test(h.c)&&typeof h.d=="string"&&!m.has(h.c))m.set(h.c,{c:h.c,n:String(h.n||"").slice(0,60),d:h.d.slice(0,40),s:!!h.s})});st.hq=[...m.values()].slice(0,20)}
  if(o.sr&&typeof o.sr=="object"){st.sr=st.sr||{};for(const[k,v]of Object.entries(o.sr))if(Array.isArray(v)&&v.length==2&&v.every(Number.isFinite)&&(!st.sr[k]||v[0]>st.sr[k][0]))st.sr[k]=v}
+ if(o.nt&&typeof o.nt=="object"){st.nt=st.nt||{};for(const[k,v]of Object.entries(o.nt))if(typeof v=="string"&&/^\d+$/.test(k)&&!st.nt[k])st.nt[k]=v.slice(0,1000)}
+ if(o.ses&&typeof o.ses=="object")st.ses={k:o.ses.k=="v"?"v":"t",n:clampI(o.ses.n,1,999),b:clampI(o.ses.b,0,120)};
+ if(o.dch&&typeof o.dch=="object"&&Number.isFinite(o.dch.d)&&(!st.dch||o.dch.d>=st.dch.d))st.dch={d:o.dch.d,ok:!!o.dch.ok,s:clampI(o.dch.s,0,9999),b:clampI(o.dch.b,0,9999),n:clampI(o.dch.n,0,99999)};
+ for(const k of["kid"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k];
  for(const k of["rep","tj","theme","fs","alln","spd","acc","vf","lh","adv","gap","sri","ntsh","exo","srl"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k]};
 const snapObj=()=>{const o={v:1};KEYS.forEach(k=>{if(st[k]!=null)o[k]=st[k]});if(o.mem)o.mem=Object.keys(o.mem).map(Number);return o};
 const dk=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
@@ -1301,9 +1318,9 @@ function home(keep){renderNav(-1);
  app.innerHTML=`<section class="hero band"><div class="wrap"><div><h1>شرح المقدمة الجزرية</h1>
  <p>متن ابن الجزري بيتًا بيتًا، مع الشرح والتلاوة بصوت الشيخ أيمن سويد، والحفظ والاختبارات.</p>
  <div class="stats"><div><b>${ar(tot)}</b><span>بيتًا</span></div><div><b>${ar(ALL.length)}</b><span>بابًا</span></div><div><b>${ar(Object.keys(st.mem||{}).length)}</b><span>محفوظ</span></div></div>
- <div class="ctas"><a class="cta" href="#ch${(st.last??0)+1}">${st.last!=null?"تابع من حيث توقفت":"ابدأ من الباب الأول"}</a><a class="cta ghost" href="#matn">استمع للمتن</a></div><p class="hlinks"><a href="#map">الخريطة الذهنية</a><a href="#rules">فهرس الأحكام</a><a href="#stats">إحصاءاتي</a><a href="#glossary">معجم المصطلحات</a><a href="#about">عن الموقع</a><a href="#" data-rep="g">تواصل معنا</a></p><p hidden><a href="#glossary" style="color:inherit">معجم المصطلحات ←</a> &nbsp; <a href="#about" style="color:inherit">عن الموقع وطريقة الاستخدام ←</a></p></div>
+ <div class="ctas"><a class="cta" href="#ch${(st.last??0)+1}">${st.last!=null?"تابع من حيث توقفت":"ابدأ من الباب الأول"}</a><a class="cta ghost" href="#matn">استمع للمتن</a></div><p class="hlinks"><a href="#map">الخريطة الذهنية</a><a href="#rules">فهرس الأحكام</a><a href="#stats">إحصاءاتي</a><a href="#glossary">معجم المصطلحات</a><a href="#start">ابدأ من هنا</a><a href="#read">قراءة هادئة</a><a href="#notes">ملاحظاتي</a><a href="#share">شارك الموقع</a><a href="#about">عن الموقع</a><a href="#" data-rep="g">تواصل معنا</a></p><p hidden><a href="#glossary" style="color:inherit">معجم المصطلحات ←</a> &nbsp; <a href="#about" style="color:inherit">عن الموقع وطريقة الاستخدام ←</a></p></div>
  <div class="side"><div class="rw">${rosette()}</div><div class="open-verse">يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ<br>مُحَمَّدُ بْنُ الْجَزَرِيِّ الشَّافِعِي</div></div></div></section>
- <section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${certHtml()}${badgeHtml()}</div></section>
+ ${startBanner()}<section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${sesHtml()}${certHtml()}${badgeHtml()}</div></section>
  <section class="band"><div class="wrap"><h2 style="font-family:Amiri,serif;font-size:34px">الأبواب</h2>
  ${gridHtml()}</div></section>`;
  bindDash();if(!keep)scrollTo(0,0);else{const x=app.querySelector(".srv");if(x)x.scrollIntoView({block:"nearest"})}}
@@ -1487,8 +1504,8 @@ function toolHtml(t){if(t=="mk")return "";
 
 function chapter(i){const c=C[i];st.last=i;save();renderNav(i);
  app.innerHTML=`<section class="chhead band"><div class="wrap"><div class="k">الباب ${ar(i+1)} · الأبيات ${ar(c.v[0][0])}–${ar(c.v[c.v.length-1][0])}</div><h2>${c.t}</h2><p>${c.d}</p><button class="rpl" data-rep="c${i}">⚑ الإبلاغ عن خطأ في هذا الباب</button>
- <div class="tools"><button class="tbtn" id="hz" aria-pressed="${st.hifz==1}">وضع الحفظ</button><button class="tbtn" id="ts" aria-pressed="${st.hifz==2}">وضع التسميع</button><button class="tbtn" id="tjb" aria-pressed="${!!st.tj}">تلوين الأحكام</button><label class="tbtn rep">تكرار التلاوة <input type="text" id="rp" inputmode="numeric" min="1" max="99" value="${ar(st.rep||1)}" aria-label="عدد مرات التكرار"> مرة</label><button class="tbtn" id="ex" aria-pressed="false">إظهار كل الشروح</button><button class="tbtn" id="lc">▶ استمع للباب كاملًا</button><a class="tbtn" href="#q" style="display:inline-flex;align-items:center;text-decoration:none">انتقل إلى الاختبار</a></div><p class="hint" style="margin-top:10px" id="mc">${memTxt(c)}</p></div></section>
- <section class="band"><div class="wrap cols"><div><p class="hint">اضغط على البيت لعرض شرحه${st.hifz==1?"، وفي وضع الحفظ يظهر الشطر الثاني مع الشرح":st.hifz==2?"، وفي وضع التسميع اقرأ البيت من حفظك ثم اضغط عليه لتتحقق":""}.</p><div class="tjleg" ${st.tj?"":"hidden"} id="tjl">${Object.entries(TJC).map(([k,t])=>`<span class="c-${k}">${t}</span>`).join("")}<small>اضغط على الكلمة الملوّنة ليظهر حكمها.</small></div><div class="verses ${st.hifz==1?"hifz":st.hifz==2?"tasmi":""} ${st.tj?"tjon":""}" id="vs">${c.v.map(v=>`<div class="v${mem(v[0])?" mem-on":""}" id="b${v[0]}"><button class="vb" aria-expanded="false"><span class="num">${ar(v[0])}</span><span class="txt">${NT((u=>`<span>${tjWrap(v[0],v[1],u)}</span><span>${tjWrap(v[0],v[2],u)}</span>`)(new Set()))}</span></button><div class="act"><button data-play="${v[0]}" aria-label="استمع للبيت ${ar(v[0])}">▶</button><button class="mem" data-mem="${v[0]}" aria-pressed="${mem(v[0])}" aria-label="حفظت البيت ${ar(v[0])}" title="حفظته">✓</button><button class="shb" data-share="${v[0]}" aria-label="مشاركة البيت ${ar(v[0])}" title="مشاركة"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div><div class="shp" hidden></div><p class="tjn" hidden></p><div class="sh"><p>${v[3]}</p><button class="rpl" data-rep="v${v[0]}">⚑ الإبلاغ عن خطأ في هذا البيت</button></div></div>`).join("")}</div></div>
+ <div class="tools"><button class="tbtn" id="hz" aria-pressed="${st.hifz==1}">وضع الحفظ</button><button class="tbtn" id="ts" aria-pressed="${st.hifz==2}">وضع التسميع</button><button class="tbtn" id="tjb" aria-pressed="${!!st.tj}">تلوين الأحكام</button><label class="tbtn rep">تكرار التلاوة <input type="text" id="rp" inputmode="numeric" min="1" max="99" value="${ar(st.rep||1)}" aria-label="عدد مرات التكرار"> مرة</label><button class="tbtn" id="ex" aria-pressed="false">إظهار كل الشروح</button><button class="tbtn" id="lc">▶ استمع للباب كاملًا</button><a class="tbtn" href="#q" style="display:inline-flex;align-items:center;text-decoration:none">انتقل إلى الاختبار</a><a class="tbtn" href="#read-${i+1}" style="display:inline-flex;align-items:center;text-decoration:none">📖 قراءة هادئة</a></div><p class="hint" style="margin-top:10px" id="mc">${memTxt(c)}</p></div></section>
+ <section class="band"><div class="wrap cols"><div><p class="hint">اضغط على البيت لعرض شرحه${st.hifz==1?"، وفي وضع الحفظ يظهر الشطر الثاني مع الشرح":st.hifz==2?"، وفي وضع التسميع اقرأ البيت من حفظك ثم اضغط عليه لتتحقق":""}.</p><div class="tjleg" ${st.tj?"":"hidden"} id="tjl">${Object.entries(TJC).map(([k,t])=>`<span class="c-${k}">${t}</span>`).join("")}<small>اضغط على الكلمة الملوّنة ليظهر حكمها.</small></div><div class="verses ${st.hifz==1?"hifz":st.hifz==2?"tasmi":""} ${st.tj?"tjon":""}" id="vs">${c.v.map(v=>`<div class="v${mem(v[0])?" mem-on":""}" id="b${v[0]}"><button class="vb" aria-expanded="false"><span class="num">${ar(v[0])}</span><span class="txt">${NT((u=>`<span>${tjWrap(v[0],v[1],u)}</span><span>${tjWrap(v[0],v[2],u)}</span>`)(new Set()))}</span></button><div class="act"><button data-play="${v[0]}" aria-label="استمع للبيت ${ar(v[0])}">▶</button><button class="mem" data-mem="${v[0]}" aria-pressed="${mem(v[0])}" aria-label="حفظت البيت ${ar(v[0])}" title="حفظته">✓</button><button class="shb" data-share="${v[0]}" aria-label="مشاركة البيت ${ar(v[0])}" title="مشاركة"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div><div class="shp" hidden></div><p class="tjn" hidden></p><div class="sh"><p>${v[3]}</p><details class="vnote"${(st.nt||{})[v[0]]?" open":""}><summary>📝 ملاحظتي</summary><textarea class="srch" data-note="${v[0]}" maxlength="1000" rows="2" placeholder="اكتب ملاحظتك على هذا البيت، تُحفظ تلقائيًا">${esc((st.nt||{})[v[0]]||"")}</textarea></details><button class="rpl" data-rep="v${v[0]}">⚑ الإبلاغ عن خطأ في هذا البيت</button></div></div>`).join("")}</div></div>
  <aside>${toolHtml(c.tool)}<div class="box"><h3>خلاصة الباب</h3><ul>${c.pts.map(p=>`<li>${p}</li>`).join("")}</ul></div></aside></div></section>
  ${exHtml(i)}
  ${TREE[i]?`<section class="band"><div class="wrap"><h2 class="sec">شجرة الباب</h2><div class="tree"><div class="troot">${TREE[i].t}</div><div class="tkids">${TREE[i].c.map(([a,b,kids])=>`<div class="tnode"><div class="thead"><b>${a}</b><small>${b}</small></div>${kids.map(([x,y])=>`<div class="tleaf"><span>${x}</span><b>${y}</b></div>`).join("")}</div>`).join("")}</div></div></div></section>`:""}
@@ -1546,6 +1563,79 @@ function bindChapter(i){const c=C[i],vs=document.getElementById("vs");
 
 function route(){if(location.hash=="#matn")return matn();if(location.hash=="#abwab")return abwab();if(location.hash=="#tests")return tests();if(location.hash=="#about")return about();if(location.hash=="#glossary")return glossary();if(location.hash=="#map")return mapPage();if(location.hash=="#rules")return rulesPage();if(location.hash.startsWith("#rule-"))return rulesPage(location.hash.slice(6));if(location.hash=="#stats")return statsPage();if(location.hash=="#teacher")return teacherPage();if(location.hash=="#halaqa")return hqPage();if(location.hash.startsWith("#join="))return hqPage(decodeURIComponent(location.hash.slice(6)).toUpperCase());if(location.hash.startsWith("#t="))return studentTest(location.hash.slice(3));const mb=location.hash.match(/^#b(\d+)$/);if(mb){const n=+mb[1],k=C.findIndex(c=>c.v.some(v=>v[0]==n));if(k>=0){st.goto="b"+n;st.openv=n;return chapter(k)}}
  const m=location.hash.match(/^#ch(\d+)$/);const i=m?+m[1]-1:-1;if(i>=0&&i<C.length)chapter(i);else if(location.hash!="#q"&&!/^#g\d/.test(location.hash))home()}
+/* ===== الدفعة الأولى: ملاحظات، قراءة هادئة، اختصارات، جلسة مذاكرة، QR، ابدأ من هنا ===== */
+const vLink=n=>{const k=C.findIndex(c=>c.v.some(v=>v[0]==n));return k};
+let ntT;document.addEventListener("input",e=>{const t=e.target;if(!t.matches||!t.matches("[data-note]"))return;const n=t.dataset.note;st.nt=st.nt||{};const v=t.value.slice(0,1000);if(v.trim())st.nt[n]=v;else delete st.nt[n];store();clearTimeout(ntT);ntT=setTimeout(save,800)});
+function notesPage(){renderNav(-13);const N=Object.entries(st.nt||{}).map(([n,t])=>[+n,t]).filter(([n])=>VT[n]).sort((a,b)=>a[0]-b[0]);
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">ملاحظاتي</div><h2>ملاحظاتي على الأبيات</h2><p>اكتب ملاحظتك تحت شرح أي بيت (📝 ملاحظتي)، فتُحفظ تلقائيًا وتُزامن مع حسابك إن سجّلت الدخول.</p></div></section>
+ <section class="band"><div class="wrap ntl">${N.length?N.map(([n,t])=>`<a href="#b${n}"><small>البيت ${ar(n)} · الباب ${ar(vLink(n)+1)}</small><b>${NT(VT[n][1])} ... ${NT(VT[n][2])}</b><span>${esc(t).replace(/\n/g,"<br>")}</span></a>`).join(""):`<p class="hint">لا ملاحظات بعد.</p>`}</div></section>`;scrollTo(0,0)}
+function readPage(k){document.body.classList.add("quiet");const ch=k>0&&k<=ALL.length?[k-1]:ALL.map((c,i)=>i);
+ app.innerHTML=`<div class="qr-top"><select id="qrs" class="srch" aria-label="اختر الباب"><option value="0">المتن كاملًا</option>${ALL.map((c,i)=>`<option value="${i+1}"${k==i+1?" selected":""}>${ar(i+1)}. ${c.t}</option>`).join("")}</select><span class="seg"><button id="qrm" aria-label="تصغير الخط">أ−</button><button id="qrp" aria-label="تكبير الخط">أ+</button></span><a class="tbtn" href="${k>0?"#ch"+k:"#home"}" style="text-decoration:none">✕ خروج</a></div>
+ <div class="qread">${ch.map(i=>`<h2>${ALL[i].t}</h2>${ALL[i].v.map(v=>`<p><span>${NT(v[1])}</span><span>${NT(v[2])}</span><small>${ar(v[0])}</small></p>`).join("")}`).join("")}</div>`;
+ document.getElementById("qrs").onchange=e=>{location.hash=+e.target.value?"#read-"+e.target.value:"#read"};
+ document.getElementById("qrp").onclick=()=>{st.fs=Math.min(1.8,+((st.fs||1)+0.1).toFixed(1));save();applyPrefs()};document.getElementById("qrm").onclick=()=>{st.fs=Math.max(0.8,+((st.fs||1)-0.1).toFixed(1));save();applyPrefs()};scrollTo(0,0)}
+function startBanner(){if(st.sd||Object.keys(st.mem||{}).length||(st.th||[]).length)return "";return `<section class="stb"><div class="wrap"><span>👋 جديد في الموقع؟ تعرّف عليه في دقيقة.</span><span class="syr"><a class="cta sm2" href="#start">ابدأ من هنا</a><button class="tbtn" id="sdx">إخفاء</button></span></div></section>`}
+document.addEventListener("click",e=>{if(e.target.closest("#sdx")){st.sd=1;store();const b=e.target.closest(".stb");if(b)b.remove()}});
+function startPage(){renderNav(-14);st.sd=1;store();
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">ابدأ من هنا</div><h2>دليل سريع للموقع</h2><p>«المقدمة الجزرية» منظومة في التجويد من ١٠٩ أبيات للإمام ابن الجزري. هذه أسرع طريقة لتتعلمها هنا:</p></div></section>
+ <section class="band"><div class="wrap"><ol class="steps">
+ <li><b>اقرأ الباب الأول</b>افتح <a href="#ch1">الباب الأول</a>، واضغط أي بيت ليظهر شرحه، و▶ لتسمعه بصوت الشيخ أيمن سويد.</li>
+ <li><b>استمع للمتن</b>من تبويب <a href="#matn">المتن</a> تسمع المنظومة كاملة ويتتبّع الموقع البيت الذي يُتلى.</li>
+ <li><b>ضع خطة حفظ</b>في <a href="#home">الرئيسية</a> اكتب عدد الأبيات التي تحفظها يوميًا، واضغط ✓ بجانب كل بيت تحفظه.</li>
+ <li><b>راجع ما حفظت</b>تعود إليك الأبيات المحفوظة في «مراجعة اليوم» على فترات متباعدة حتى تثبت.</li>
+ <li><b>اختبر نفسك</b>في <a href="#tests">الاختبارات</a> أنواع متعددة، وتحدٍّ يومي، ووضع امتحان بوقت.</li>
+ <li><b>تعمّق</b><a href="#rules">فهرس الأحكام</a> بأمثلته من القرآن، و<a href="#compare">جداول المقارنة</a>، و<a href="#map">الخريطة الذهنية</a>، و<a href="#glossary">معجم المصطلحات</a>.</li>
+ <li><b>احفظ تقدّمك</b>من الإعدادات سجّل الدخول بحساب Google ليُزامن تقدّمك بين أجهزتك، ويمكنك تثبيت الموقع على جوالك ليعمل دون إنترنت.</li></ol>
+ <div class="box" style="margin-top:16px"><h3>اختصارات لوحة المفاتيح (للحاسوب)</h3>${kbHelp()}</div>
+ <p style="margin-top:16px"><a class="cta" href="#ch1">ابدأ بالباب الأول</a></p></div></section>`;scrollTo(0,0)}
+const kbHelp=()=>`<div class="kbd"><kbd>مسافة</kbd><span>تشغيل التلاوة أو إيقافها مؤقتًا</span><kbd>←</kbd><span>البيت التالي</span><kbd>→</kbd><span>البيت السابق</span><kbd>M</kbd><span>تعليم البيت الحالي محفوظًا (في صفحة الباب)</span><kbd>R</kbd><span>إعادة البيت الحالي</span><kbd>Esc</kbd><span>إغلاق النوافذ وإيقاف التلاوة</span><kbd>?</kbd><span>عرض هذه الاختصارات</span></div>`;
+/* اختصارات لوحة المفاتيح */
+document.addEventListener("keydown",e=>{const t=e.target;if(e.ctrlKey||e.metaKey||e.altKey)return;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+ const k=e.key,inCh=/^#(ch|b)\d+/.test(location.hash),chI=st.last??0;
+ const curN=()=>cur||st.kbv||(inCh?C[chI].v[0][0]:1);
+ const go=n=>{if(!VT[n])return;st.kbv=n;const el=document.getElementById("b"+n)||document.getElementById("m"+n);if(el)el.scrollIntoView({block:"center"});playList([n])};
+ if(k==" "&&(!pl.hidden||inCh||location.hash=="#matn")){e.preventDefault();if(!pl.hidden&&Q.length)plp.click();else go(curN());return}
+ if(k=="ArrowLeft"&&(inCh||location.hash=="#matn"||!pl.hidden)){e.preventDefault();go(curN()+1);return}
+ if(k=="ArrowRight"&&(inCh||location.hash=="#matn"||!pl.hidden)){e.preventDefault();go(Math.max(1,curN()-1));return}
+ if((k=="r"||k=="R"||k=="ق")&&(inCh||!pl.hidden)){go(curN());return}
+ if((k=="m"||k=="M"||k=="ة")&&inCh){const b=document.querySelector(`#b${curN()} [data-mem]`);if(b)b.click();return}
+ if(k=="Escape"){["rpd","cd"].forEach(id=>{const d=document.getElementById(id);if(d)d.hidden=true});const sp=document.getElementById("set");if(!sp.hidden)document.getElementById("setx").click();document.getElementById("lb").hidden=true;if(!pl.hidden)document.getElementById("pls").click();return}
+ if(k=="?"||k=="؟"){const d=document.getElementById("kbx")||Object.assign(document.createElement("div"),{id:"kbx",className:"cdlg"});d.innerHTML=`<div class="cdb" style="max-width:460px"><div class="seth"><b>اختصارات لوحة المفاتيح</b><button class="ib sm" aria-label="إغلاق" onclick="this.closest('.cdlg').hidden=true">✕</button></div>${kbHelp()}</div>`;d.hidden=false;d.onclick=x=>{if(x.target==d)d.hidden=true};document.body.appendChild(d)}});
+/* جلسة المذاكرة: بالدقائق أو بعدد الأبيات، ثم استراحة */
+const ssp=document.getElementById("ssp");let SS=null;try{SS=JSON.parse(localStorage.getItem("jzss")||"null")}catch(e){}
+const mmss=s=>{s=Math.max(0,Math.round(s));return ar(Math.floor(s/60))+":"+ar(String(s%60).padStart(2,"0"))};
+function sesHtml(){const S=st.ses||{k:"t",n:25,b:5};const run=SS&&SS.ph!="end";
+ return `<div class="dc" id="sesc"><h3>جلسة مذاكرة</h3><p class="hint">حدّد مدة الجلسة بالدقائق أو بعدد الأبيات التي تحفظها، ثم خذ استراحة.</p>
+ <div class="sesm" role="radiogroup"><label><input type="radio" name="sesk" value="t"${S.k!="v"?" checked":""}> بالدقائق</label><label><input type="radio" name="sesk" value="v"${S.k=="v"?" checked":""}> بعدد الأبيات</label></div>
+ <div class="nb"><input type="text" id="sesn" class="srch" inputmode="numeric" autocomplete="off" value="${ar(S.n)}" aria-label="مدة الجلسة"><button class="tbtn" id="sesns">حفظ</button></div><p class="hint sm" id="sesl">${S.k=="v"?"عدد الأبيات":"عدد الدقائق"}: ${ar(S.n)}</p>
+ <div class="nb"><input type="text" id="sesb" class="srch" inputmode="numeric" autocomplete="off" value="${ar(S.b)}" aria-label="مدة الاستراحة بالدقائق"><button class="tbtn" id="sesbs">حفظ</button></div><p class="hint sm">الاستراحة: ${S.b?ar(S.b)+" دقائق":"بلا استراحة"}</p>
+ <div class="syr">${run?`<button class="cta sm2" id="sesx">إنهاء الجلسة</button>`:`<button class="cta sm2" id="sesgo">ابدأ الجلسة</button>`}</div></div>`}
+function sesSave(){localStorage.setItem("jzss",JSON.stringify(SS))}
+function sesTick(){if(!SS){ssp.hidden=true;return}if(ssp.dataset.c)return;const now=Date.now();ssp.hidden=false;ssp.className="ssp";
+ if(SS.ph=="w"){if(SS.k=="t"){const left=SS.t0+SS.n*60000-now;ssp.textContent="⏱ "+mmss(left/1000)+" متبقية";if(left<=0)sesEnd()}
+  else{const d=memN()-SS.m0;ssp.textContent="📖 "+ar(Math.max(0,d))+" من "+ar(SS.n)+" أبيات";if(d>=SS.n)sesEnd()}}
+ else if(SS.ph=="b"){const left=SS.b0+SS.b*60000-now;ssp.className="ssp brk";ssp.textContent="☕ استراحة "+mmss(left/1000);if(left<=0){SS={ph:"end"};sesSave();notify("انتهت الاستراحة","عُد إلى حفظك، بارك الله فيك.");toast("انتهت الاستراحة، يمكنك بدء جلسة جديدة.")}}
+ else{ssp.className="ssp end";ssp.textContent="✓ انتهت الجلسة · اضغط للإخفاء"}}
+function sesEnd(){const b=SS.b;notify("انتهت جلسة المذاكرة",b?"خذ استراحة "+ar(b)+" دقائق.":"أحسنت!");toast(b?"🎉 انتهت الجلسة. خذ استراحة "+ar(b)+" دقائق.":"🎉 انتهت جلسة المذاكرة، أحسنت!");SS=b?{ph:"b",b,b0:Date.now()}:{ph:"end"};sesSave()}
+ssp.onclick=()=>{if(SS&&SS.ph=="end"){SS=null;localStorage.removeItem("jzss");sesTick();if((location.hash||"#home")=="#home")home(true);return}if(!ssp.dataset.c){ssp.dataset.c=1;const o=ssp.textContent;ssp.textContent="اضغط مرة أخرى لإنهاء الجلسة";setTimeout(()=>{delete ssp.dataset.c},3000);return}delete ssp.dataset.c;SS=null;localStorage.removeItem("jzss");sesTick();if((location.hash||"#home")=="#home")home(true)};
+setInterval(sesTick,1000);sesTick();
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#sesc"))return;const S=st.ses=st.ses||{k:"t",n:25,b:5};
+ if(t.matches("[name=sesk]")){S.k=t.value;save();return home(true)}
+ if(t.closest("#sesns")){const n=numIn(document.getElementById("sesn").value);if(n<1||n>999){toast("اكتب عددًا من ١ إلى ٩٩٩");return}S.n=n;save();return home(true)}
+ if(t.closest("#sesbs")){const n=numIn(document.getElementById("sesb").value);if(n>120){toast("الاستراحة حتى ١٢٠ دقيقة");return}S.b=n;save();return home(true)}
+ if(t.closest("#sesgo")){SS={ph:"w",k:S.k,n:S.n,b:S.b,t0:Date.now(),m0:memN()};sesSave();sesTick();if(S.k=="v")toast("بدأت الجلسة: احفظ "+ar(S.n)+" أبيات واضغط ✓ بعد كل بيت.");else toast("بدأت الجلسة: "+ar(S.n)+" دقيقة.");return home(true)}
+ if(t.closest("#sesx")){SS=null;localStorage.removeItem("jzss");sesTick();return home(true)}});
+/* مشاركة الموقع برمز QR */
+function sharePage(){renderNav(-15);const u=location.origin+location.pathname;
+ app.innerHTML=`<section class="band"><div class="wrap qrp"><h2 class="sec">شارك الموقع</h2><p class="hint noprint">امسح الرمز بكاميرا الجوال لفتح الموقع. يمكنك طباعته وتعليقه في الحلقة أو الفصل.</p>
+ <h3 style="font-family:Amiri,serif;font-size:32px;margin:10px 0">شرح المقدمة الجزرية</h3><img src="qr.svg" alt="رمز QR لرابط الموقع"><p dir="ltr" style="word-break:break-all">${esc(u)}</p><p class="hint">شرح وتلاوة وحفظ واختبارات لمتن الجزرية</p>
+ <div class="syr"><button class="cta sm2" id="qrpr">طباعة</button><a class="tbtn" href="qr.svg" download="jazariyya-qr.svg" style="text-decoration:none">تنزيل الرمز</a><button class="tbtn" id="qrcp">نسخ الرابط</button>${navigator.share?`<button class="tbtn" id="qrsh">مشاركة</button>`:""}</div><small id="qrm" role="status"></small></div></section>`;
+ document.getElementById("qrpr").onclick=()=>print();document.getElementById("qrcp").onclick=async()=>{try{await navigator.clipboard.writeText(u);document.getElementById("qrm").textContent="نُسخ الرابط."}catch(e){}};
+ const sh=document.getElementById("qrsh");if(sh)sh.onclick=()=>navigator.share({title:"شرح المقدمة الجزرية",url:u}).catch(()=>{});scrollTo(0,0)}
+const _route1=route;
+route=function(){const h=location.hash;document.body.classList.remove("quiet");
+ if(h=="#notes")return notesPage();if(h=="#read")return readPage(0);if(h.startsWith("#read-"))return readPage(+h.slice(6));if(h=="#start")return startPage();if(h=="#share")return sharePage();
+ return _route1()};
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
