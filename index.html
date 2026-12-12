@@ -383,7 +383,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
   </details>
   <details class="sgrp"><summary>💾 البيانات والمزامنة</summary>
     <div class="sync" id="fbx" hidden><b>المزامنة بين الأجهزة</b><small id="fbs" role="status">سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.</small>
-   <div class="syr"><button class="tbtn" id="fbi">الدخول بحساب Google</button><button class="tbtn" id="fbr" hidden>طريقة دخول أخرى</button><button class="tbtn" id="fbo" hidden>تسجيل الخروج</button></div><small id="fbw" class="fbw" hidden></small></div>
+   <div class="syr"><button class="tbtn" id="fbi">الدخول بحساب Google</button><button class="tbtn" id="fbr" hidden>طريقة دخول أخرى</button><button class="tbtn" id="fbo" hidden>تسجيل الخروج</button><button class="tbtn danger" id="fbd" hidden>حذف حسابي من السحابة</button></div><small id="fbw" class="fbw" hidden></small></div>
   <div class="sync"><b>إعادة ضبط التقدّم</b><small>يمحو المحفوظ ونتائج الاختبارات والخطة والمراجعة من هذا الجهاز. صدّر ملفًا أولًا إن أردت الاحتفاظ بنسخة.</small>
    <div class="syr"><button class="tbtn danger" id="rst">إعادة الضبط</button><small id="rss" role="status"></small></div></div>
   <details class="more"><summary>خيارات أخرى: ملف التقدّم ورمز النقل</summary>
@@ -399,6 +399,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
     <div class="srow2" id="insr" hidden><span>التطبيق</span><button class="tbtn" id="inst">تثبيت على الجهاز</button></div>
   <div class="srow2"><span>أدوات</span><span class="slinks"><a class="tbtn" href="#map">الخريطة</a><a class="tbtn" href="#rules">الأحكام</a><a class="tbtn" href="#stats">الإحصاءات</a><a class="tbtn" href="#teacher">المعلّم</a></span></div>
   <div class="srow2"><span>المعجم</span><a class="tbtn" id="gll" href="#glossary" style="text-decoration:none;display:inline-flex;align-items:center">معجم المصطلحات</a></div>
+  <div class="srow2"><span>الخصوصية</span><a class="tbtn" href="privacy.html" style="text-decoration:none;display:inline-flex;align-items:center">سياسة الخصوصية</a></div>
   <div class="srow2"><span>الموقع</span><a class="tbtn" id="abl" href="#about" style="text-decoration:none;display:inline-flex;align-items:center">عن الموقع وطريقة الاستخدام</a></div>
   </details>
  </div>
@@ -1368,8 +1369,12 @@ document.getElementById("cdd").onclick=async()=>{const m=document.getElementById
    try{await A.signInWithPopup(auth,prov);done=true;clearTimeout(tm);fbw.hidden=true}catch(e){done=true;clearTimeout(tm);const c=e&&e.code||"";
     if(/popup-blocked|operation-not-supported|web-storage/.test(c)){viaRedirect();return}showErr(e)}};
   fbo.onclick=()=>A.signOut(auth);
+  const fbd=document.getElementById("fbd");let fbdN=0;
+  fbd.onclick=async()=>{const u=auth.currentUser;if(!u)return;if(!fbdN++){fbd.textContent="اضغط مرة أخرى لتأكيد الحذف";setTimeout(()=>{fbdN=0;fbd.textContent="حذف حسابي من السحابة"},5000);return}
+   fbs.textContent="جارٍ حذف بياناتك…";try{await F.deleteDoc(F.doc(db,"users",u.uid));await u.delete();fbs.textContent="حُذف حسابك وبياناتك من السحابة. تقدّمك على هذا الجهاز باقٍ."}
+   catch(e){fbs.textContent=e&&e.code=="auth/requires-recent-login"?"حُذفت بياناتك. لحذف الحساب نفسه سجّل الخروج ثم ادخل من جديد وكرّر الحذف.":"تعذّر الحذف، حاول مرة أخرى."}fbdN=0;fbd.textContent="حذف حسابي من السحابة"};
   let unsub=null;
-  A.onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;fbo.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
+  A.onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
    if(!u)return;
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
