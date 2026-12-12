@@ -1,5 +1,5 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v5";
+const VERSION = "v6";
 const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime";
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "audio/matn.mp3",
@@ -53,4 +53,14 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(n => {
       if (n.ok || n.type === "opaque") { const c = n.clone(); caches.open(RUNTIME).then(x => x.put(req, c)); } return n; })));
   }
+});
+
+/* فتح الموقع عند الضغط على تنبيه الورد */
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
+    for (const w of ws) if (w.url.startsWith(self.registration.scope) && "focus" in w) { w.navigate(url).catch(() => {}); return w.focus(); }
+    return clients.openWindow(url);
+  }));
 });
