@@ -30,12 +30,12 @@ self.addEventListener("fetch", e => {
   if (url.origin === location.origin) {
     if (req.mode === "navigate") {
       /* الصفحة: من الشبكة أولًا لتصل التحديثات، ومن المخزّن دون إنترنت */
-      e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("index.html", c)); return r; })
+      e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("index.html", c)); return r; })
         .catch(() => caches.match("index.html")));
       return;
     }
     if (url.pathname.endsWith("/firebase-config.js")) {
-      e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("firebase-config.js", c)); return r; })
+      e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("firebase-config.js", c)); return r; })
         .catch(() => caches.match("firebase-config.js")));
       return;
     }
