@@ -127,6 +127,17 @@ th{color:var(--mute);font-weight:500}
 .q .note{font-size:15px;opacity:.9;margin:4px 0 0}
 .score{font-size:20px;margin-top:16px}
 .score b{color:var(--gold);font-size:30px;font-family:Amiri,serif}
+.hmore{margin-top:14px}.hmore>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-weight:700;min-height:52px}.hmore>summary::-webkit-details-marker{display:none}
+.hmore>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.hmore[open]>summary::after{transform:rotate(-135deg)}.hmore>.dash{margin-top:14px}
+.hall{margin:18px 0 0;text-align:center}.hall .tbtn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.hlinks:not(.all) a:nth-of-type(n+7){display:none}.hlm{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed #ffffff55;background:none;color:inherit;cursor:pointer}
+.rec{margin:8px 0}.rec .syr{gap:6px}.ndot{position:relative}.ndot::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--band)}
+.nbad{font-size:12px;background:var(--gold);color:#1d1615;border-radius:999px;padding:2px 10px;vertical-align:middle;font-family:"IBM Plex Sans Arabic",sans-serif}.nws{display:grid;gap:12px;max-width:820px}.nws ul{margin:6px 0 0;padding-inline-start:20px}
+.faq{max-width:820px}.faq .mmi{margin-bottom:8px}.faq .mmi p{margin:0;padding:0 16px 14px;line-height:1.9}.faq h2.sec{margin:18px 0 10px}
+@media print{body.prch header,body.prch nav,body.prch footer,body.prch .tools,body.prch .act,body.prch .quiz,body.prch .fcband,body.prch .slband,body.prch .pager,body.prch .rpl,body.prch .vnote,body.prch .rec,body.prch .shp,body.prch .tjn,body.prch .tjleg,body.prch .hint,body.prch .pl,body.prch #set,body.prch .stb,body.prch .toast,body.prch .ssp,body.prch .mk{display:none!important}
+ body.prch{padding:0!important;background:#fff!important;color:#000!important;font-size:12pt}body.prch .band{padding:6px 0!important;background:none!important}body.prch .chhead{color:#000!important;border-bottom:2px solid #5b1a24}body.prch .chhead h2{color:#5b1a24}
+ body.prch .v{break-inside:avoid;border:1px solid #ccc!important;box-shadow:none!important;margin-bottom:6px}body.prch .v .sh{display:block!important;padding-inline-start:16px!important}body.prch .v .txt span{visibility:visible!important;opacity:1!important;filter:none!important;color:#5b1a24!important}
+ body.prch .cols{display:block!important}body.prch aside>*:not(.box){display:none!important}body.prch aside{margin-top:10px}body.prch .box,body.prch .tree,body.prch figure{break-inside:avoid}body.prch *{box-shadow:none!important}}
 .chhead p a{color:var(--verse)}.ico{flex:none;vertical-align:-4px;margin-inline-end:6px}summary .ico,.tc b .ico,h3 .ico{color:var(--gold)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
 .pager a{color:var(--bandInk);min-height:44px;display:inline-flex;align-items:center}
@@ -300,7 +311,7 @@ body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none
 .qrp{text-align:center}.qrp img{width:min(320px,80vw);background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}.qrp .syr{justify-content:center}
 .kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}.kbd kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;background:var(--bg);text-align:center}
 .ntl a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.ntl small{color:var(--mute)}.ntl b{font-family:Amiri,serif;color:var(--verse);display:block}
-@media print{body *{visibility:hidden}.qrp,.qrp *{visibility:visible}.qrp{position:fixed;inset:0;padding-top:40px}.qrp .syr,.qrp .noprint{display:none}}
+@media print{body:has(.qrp) *{visibility:hidden}body:has(.qrp) .qrp,body:has(.qrp) .qrp *{visibility:visible}.qrp{position:fixed;inset:0;padding-top:40px}.qrp .syr,.qrp .noprint{display:none}}
 .dco{display:grid;gap:8px;margin-top:8px}.dco button{text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.dco button.ok{background:#2e6b4f;color:#fff;border-color:#2e6b4f}.dco button.bad{background:#a33;color:#fff;border-color:#a33}.dco.am button{font-family:Amiri,serif;font-size:19px}.dcq{font-weight:700;margin:6px 0}.dcq.am{font-family:Amiri,serif;font-size:20px;line-height:1.9}
 .lvl{display:flex;gap:12px;align-items:center}.lvl i{font-style:normal;font-size:40px}.lvl b{font-size:22px;color:var(--verse);font-family:Amiri,serif}.lvs{display:flex;gap:6px;margin-top:10px}.lvs span{flex:1;text-align:center;font-size:13px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);color:var(--mute)}.lvs span.on{background:var(--gold);color:#1d1615;border-color:var(--gold);font-weight:700}
 .heat{width:100%;height:auto;direction:ltr}.heat rect.d{rx:2}.hleg{display:flex;gap:4px;align-items:center;justify-content:flex-start;font-size:12px;color:var(--mute);margin-top:6px}.hleg i{width:12px;height:12px;border-radius:2px;display:inline-block}
@@ -1376,10 +1387,10 @@ function home(keep){renderNav(-1);
  <div class="stats"><div><b>${ar(tot)}</b><span>بيتًا</span></div><div><b>${ar(ALL.length)}</b><span>بابًا</span></div><div><b>${ar(Object.keys(st.mem||{}).length)}</b><span>محفوظ</span></div></div>
  <div class="ctas"><a class="cta" href="#ch${(st.last??0)+1}">${st.last!=null?"تابع من حيث توقفت":"ابدأ من الباب الأول"}</a><a class="cta ghost" href="#matn">استمع للمتن</a></div><p class="hlinks"><a href="#map">الخريطة الذهنية</a><a href="#rules">فهرس الأحكام</a><a href="#stats">إحصاءاتي</a><a href="#glossary">معجم المصطلحات</a><a href="#start">ابدأ من هنا</a><a href="#read">قراءة هادئة</a><a href="#notes">ملاحظاتي</a><a href="#share">شارك الموقع</a><a href="#about">عن الموقع</a><a href="#" data-rep="g">تواصل معنا</a></p><p hidden><a href="#glossary" style="color:inherit">معجم المصطلحات ←</a> &nbsp; <a href="#about" style="color:inherit">عن الموقع وطريقة الاستخدام ←</a></p></div>
  <div class="side"><div class="rw">${rosette()}</div><div class="open-verse">يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ<br>مُحَمَّدُ بْنُ الْجَزَرِيِّ الشَّافِعِي</div></div></div></section>
- ${startBanner()}<section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${dchHtml()}${lvlHtml()}${sesHtml()}${certHtml()}${badgeHtml()}</div></section>
- <section class="band"><div class="wrap"><h2 style="font-family:Amiri,serif;font-size:34px">الأبواب</h2>
- ${gridHtml()}</div></section>`;
- bindDash();if(!keep)scrollTo(0,0);else{const x=app.querySelector(".srv");if(x)x.scrollIntoView({block:"nearest"})}}
+ ${startBanner()}<section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${dchHtml()}</div>
+ <details class="hmore" id="hmore"${sessionStorage.getItem("jzhm")?" open":""}><summary>مستواك، وجلسة المذاكرة، والشهادات، والأوسمة</summary><div class="dash">${lvlHtml()}${sesHtml()}${certHtml()}${badgeHtml()}</div></details>
+ <p class="hall"><a class="tbtn" href="#abwab">تصفّح الأبواب الخمسة عشر ←</a></p></div></section>`;
+ {const hm=document.getElementById("hmore");hm.ontoggle=()=>{if(hm.open)sessionStorage.setItem("jzhm",1);else sessionStorage.removeItem("jzhm")};hm.querySelector(".dash").onclick=e=>{const d=app.querySelector(".dash");if(d&&d.onclick)d.onclick(e)};hm.querySelector(".dash").onkeydown=e=>{const d=app.querySelector(".dash");if(d&&d.onkeydown)d.onkeydown(e)}}bindDash();if(!keep)scrollTo(0,0);else{const x=app.querySelector(".srv");if(x)x.scrollIntoView({block:"nearest"})}}
 const numIn=v=>{const t=String(v??"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[^\d]/g,"");return t?+t:0};
 const TOTV=()=>ALL.reduce((a,c)=>a+c.v.length,0);
 function etaTxt(n){const T=TOTV();if(n>T)return `<span class="warn">الحد الأقصى ${ar(T)} بيتًا، وهو عدد أبيات المتن كله.</span>`;if(!n)return "";
@@ -1850,6 +1861,88 @@ function voiceRun(ci,k){const box=document.getElementById("tq"),c=C[ci];if(k>=c.
  document.getElementById("vch").onclick=()=>{document.getElementById("vchx").hidden=false};
  document.getElementById("vpr").onclick=()=>{rec&&rec.abort();voiceRun(ci,k-1)};document.getElementById("vnx").onclick=()=>{rec&&rec.abort();voiceRun(ci,k+1)};
  box.querySelector("[data-play-v]").onclick=()=>playList([v[0]]);box.scrollIntoView({block:"start"})}
+/* ===== سجّل تلاوتك، بطاقة البيت، ما الجديد، الطباعة، الأسئلة الشائعة ===== */
+/* ٣٥ سجّل تلاوتك: يبقى التسجيل على الجهاز فقط ولا يُرفع إلى أي مكان */
+const RECS={};let recM=null,recN=0,recCh=[];
+const recUI=n=>{const b=document.querySelector(`.rec[data-rec="${n}"]`);if(!b)return;const r=RECS[n],on=recM&&recN==n;
+ b.innerHTML=`<div class="syr">${on?`<button class="tbtn danger" data-rq="stop">■ إيقاف التسجيل</button><small class="hint">جارٍ التسجيل…</small>`:`<button class="tbtn" data-rq="rec" data-n="${n}">● ${r?"أعد التسجيل":"سجّل تلاوتك"}</button>`}
+ ${r&&!on?`<button class="tbtn" data-rq="me" data-n="${n}">▶ تلاوتي</button><button class="tbtn" data-rq="cmp" data-n="${n}">قارن: الشيخ ثم أنا</button><a class="tbtn" href="${r}" download="tilawati-${n}.webm" style="text-decoration:none;display:inline-flex;align-items:center">تنزيل</a>`:""}</div>${r||on?"":`<small class="hint sm">سجّل قراءتك للبيت ثم استمع إليها بجانب تلاوة الشيخ. يبقى التسجيل على جهازك ولا يُرسل إلى أي مكان.</small>`}`};
+const recPlay=n=>{const a=new Audio(RECS[n]);a.play().catch(()=>{});return a};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-rq]");if(!b)return;e.stopPropagation();const k=b.dataset.rq,n=+b.dataset.n;
+ if(k=="stop"){if(recM)recM.stop();return}
+ if(k=="me"){recPlay(n);return}
+ if(k=="cmp"){playList([n]);let st0=Date.now();const iv=setInterval(()=>{if(Date.now()-st0>800&&au.paused&&!gapT){clearInterval(iv);setTimeout(()=>recPlay(n),400)}if(Date.now()-st0>120000)clearInterval(iv)},250);return}
+ if(k=="rec"){if(!navigator.mediaDevices||!window.MediaRecorder){toast("متصفحك لا يدعم التسجيل الصوتي.");return}
+  if(recM)recM.stop();
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});try{document.getElementById("pls").click()}catch(x){}au.pause();
+   recM=new MediaRecorder(s);recN=n;recCh=[];recM.ondataavailable=ev=>{if(ev.data.size)recCh.push(ev.data)};
+   recM.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(RECS[n])URL.revokeObjectURL(RECS[n]);RECS[n]=URL.createObjectURL(new Blob(recCh,{type:recM.mimeType||"audio/webm"}));const m=recN;recM=null;recN=0;recUI(m)};
+   recM.start();recUI(n);setTimeout(()=>{if(recM&&recN==n)recM.stop()},120000)}
+  catch(x){toast(x&&x.name=="NotAllowedError"?"لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح.":"تعذّر تشغيل الميكروفون.")}}},true);
+const _ch2=chapter;chapter=function(i){_ch2(i);document.querySelectorAll(".v .sh").forEach(sh=>{const n=+sh.closest(".v").id.slice(1);if(sh.querySelector(".rec"))return;const d=document.createElement("div");d.className="rec";d.dataset.rec=n;const nt=sh.querySelector(".vnote");sh.insertBefore(d,nt||null);recUI(n)});
+ const t=app.querySelector(".chhead .tools");if(t&&!t.querySelector("#prc"))t.insertAdjacentHTML("beforeend",`<button class="tbtn" id="prc">${ICP}طباعة الباب</button>`);const p=document.getElementById("prc");if(p)p.onclick=()=>printCh()};
+/* ٣٩ بطاقة البيت صورةً */
+const wrapT=(x,t,w)=>{const W=t.split(/\s+/),L=[];let l="";for(const s of W){const c=l?l+" "+s:s;if(x.measureText(c).width>w&&l){L.push(l);l=s}else l=c}if(l)L.push(l);return L};
+async function verseImg(n){try{await Promise.all([document.fonts.load('700 60px Amiri'),document.fonts.load('400 34px "IBM Plex Sans Arabic"')])}catch(e){}
+ const v=VT[n],c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d"),G="#e0b04e",I="#fbeee6";
+ x.fillStyle="#5b1a24";x.fillRect(0,0,1080,1350);x.strokeStyle=G;x.lineWidth=5;x.strokeRect(40,40,1000,1270);x.lineWidth=1.5;x.strokeRect(56,56,968,1238);
+ x.save();x.translate(540,165);for(let k=0;k<2;k++){x.save();x.rotate(k*Math.PI/4);x.strokeStyle=G;x.lineWidth=3;x.strokeRect(-42,-42,84,84);x.restore()}x.beginPath();x.arc(0,0,14,0,7);x.stroke();x.restore();
+ x.direction="rtl";x.textAlign="center";x.fillStyle=G;x.font="700 40px Amiri";x.fillText("المقدمة الجزرية · البيت "+ar(n),540,275);
+ const ci=C.findIndex(q=>q.v.some(y=>y[0]==n));x.fillStyle=I;x.globalAlpha=.75;x.font="400 30px Amiri";if(ci>=0)x.fillText("الباب "+ar(ci+1)+": "+C[ci].t,540,322);x.globalAlpha=1;
+ x.fillStyle=I;let y=440;x.font="700 62px Amiri";for(const h of [v[1],v[2]]){for(const l of wrapT(x,h,880)){x.fillText(l,540,y);y+=92}y+=8}
+ x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(380,y);x.lineTo(700,y);x.stroke();y+=70;
+ const ex=v[3].replace(/\s+/g," ");x.font="400 34px 'IBM Plex Sans Arabic', Tahoma, sans-serif";x.fillStyle=I;let L=wrapT(x,ex,860);const room=Math.max(1,Math.floor((1180-y)/56));if(L.length>room){L=L.slice(0,room);L[room-1]=L[room-1].replace(/\s*\S*$/,"")+" …"}
+ for(const l of L){x.fillText(l,540,y);y+=56}
+ x.fillStyle=G;x.globalAlpha=.9;x.font="400 28px Amiri";x.fillText("شرح المقدمة الجزرية · "+location.host+location.pathname.replace(/\/$/,""),540,1262);x.globalAlpha=1;
+ return await new Promise(r=>c.toBlob(r,"image/png"))}
+async function shareImg(n,b){if(b)b.disabled=true;try{const bl=await verseImg(n),f=new File([bl],"bayt-"+n+".png",{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"المقدمة الجزرية: البيت "+ar(n),text:verseUrl(n)})}catch(x){}}
+ else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("نُزّلت صورة البيت.")}}finally{if(b)b.disabled=false}}
+shareVerse=async function(n){const box=document.querySelector("#b"+n+" .shp");if(!box)return;if(!box.hidden){box.hidden=true;return}const t=verseText(n);
+ box.innerHTML=`<button class="tbtn" data-vimg="${n}">صورة البيت</button>${navigator.share?`<button class="tbtn" data-vtxt="${n}">مشاركة نصًّا</button>`:""}<button class="tbtn" data-do="copy">نسخ البيت وشرحه</button><a class="tbtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">إرسال بواتساب</a><small role="status"></small>`;box.hidden=false};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-vimg],[data-vtxt]");if(!b)return;e.stopPropagation();
+ if(b.dataset.vimg)shareImg(+b.dataset.vimg,b);else{const n=+b.dataset.vtxt;navigator.share({title:"المقدمة الجزرية: البيت "+ar(n),text:verseText(n)}).catch(()=>{})}},true);
+/* ٤٠ طباعة الباب */
+const ICP='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
+function printCh(){document.body.classList.add("prch");const done=()=>{document.body.classList.remove("prch");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)}
+/* ٣٨ ما الجديد */
+const NEWS=[
+ ["2026-12-12c","تحسينات الاحترافية",["تنزيل التلاوة للاستماع دون إنترنت من الإعدادات، بدل تنزيلها تلقائيًا","الخريطة الذهنية تظهر قائمة مقروءة على الجوال","شريط تنقل علوي على الحاسوب","سجّل تلاوتك وقارنها بتلاوة الشيخ","بطاقة البيت صورةً للمشاركة","طباعة الباب بضغطة","صفحة الأسئلة الشائعة وصفحة «ما الجديد»"]],
+ ["2026-12-12b","تدريب أعمق",["وضع الامتحان بوقت محدد وتقرير مفصل","أكمل البيت سماعًا","التسميع الصوتي بالميكروفون","الاستماع المتواصل والتحكم من شاشة القفل","التحدي اليومي ومستوى الطالب وتقويم الإنجاز","قارئ ثانٍ: الشيخ سعد الغامدي"]],
+ ["2026-12-12a","الحلقات والتواصل",["حلقات الحفظ ولوحة الصدارة للمعلّم وطلابه","نموذج «تواصل معنا» والإبلاغ عن خطأ في بيت أو باب","ملاحظات شخصية لكل بيت، وقراءة هادئة، وجلسة مذاكرة"]],
+ ["2026-12-11","الأبواب كاملة",["الأبواب الخمسة عشر بشرحها وشرائحها واختباراتها","أمثلة قرآنية وفهرس الأحكام ومعجم المصطلحات","خطة الحفظ اليومية والمراجعة المتباعدة والأوسمة","المزامنة بين الأجهزة بحساب Google"]]];
+const newsNew=()=>localStorage.getItem("jznews")!=NEWS[0][0];
+const newsDot=()=>{document.querySelectorAll('a[href="#news"]').forEach(a=>a.classList.toggle("ndot",newsNew()))};
+function newsPage(){renderNav(-20);localStorage.setItem("jznews",NEWS[0][0]);
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">سجل التحديثات</div><h2>ما الجديد</h2><p>أحدث ما أُضيف إلى الموقع والتطبيق. اقترح ما تريد من <a href="#" data-rep="g">تواصل معنا</a>.</p></div></section>
+ <section class="band"><div class="wrap nws">${NEWS.map(([d,t,L],k)=>`<article class="dc"><h3>${t}${k==0?' <span class="nbad">جديد</span>':""}</h3><ul>${L.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div></section>`;newsDot();scrollTo(0,0)}
+/* ٤١ الأسئلة الشائعة */
+const FAQ=[["عن الموقع",[
+ ["هل الموقع مجاني؟","نعم، الموقع والتطبيق مجانيان بالكامل ودون إعلانات."],
+ ["من أين أُخذ الشرح؟","الشرح مأخوذ باختصار من ملفات شرح الأبواب الخمسة عشر، والصور من شرائحها كما هي، والأمثلة القرآنية بالرسم العثماني من مصادر موثوقة. إن وجدت خطأ فأبلغنا من زر «الإبلاغ عن خطأ» تحت البيت أو الباب."],
+ ["هل يعمل دون إنترنت؟","نعم بعد أول زيارة تعمل الصفحات والشرح والاختبارات دون اتصال. أما التلاوة فنزّلها مرة واحدة من الإعدادات ← التلاوة ← «تنزيل التلاوة». الحلقات والمزامنة وإرسال الرسائل تحتاج اتصالًا."],
+ ["أين يُحفظ تقدّمي؟","على جهازك في المتصفح. وإن سجّلت الدخول بحساب Google من الإعدادات ← البيانات والمزامنة، يُزامن تقدّمك بين أجهزتك. ويمكنك أيضًا تصدير ملف للتقدّم أو حذف حسابك من السحابة متى شئت."],
+ ["هل يُرسل تسجيل صوتي أو صوتي في التسميع إلى أحد؟","تسجيل «سجّل تلاوتك» يبقى على جهازك فقط. أما «التسميع الصوتي» فيعتمد على خدمة التعرّف على الكلام في متصفحك، وقد يرسل المتصفح الصوت إلى خدمته لتحويله إلى نص."],
+ ["كيف أحفظ المتن بالموقع؟","ضع خطة يومية في الرئيسية (عدد الأبيات)، واحفظ البيت بالاستماع والتكرار، ثم اضغط ✓ بجانبه. يعرض لك الموقع كل يوم أبيات المراجعة المستحقة على فترات متباعدة حتى يثبت الحفظ."],
+ ["أنا معلّم، كيف أستفيد؟","من الاختبارات ← وضع المعلّم أنشئ اختبارًا موحّدًا وأرسل رابطه لطلابك وتحقق من رموز نتائجهم، أو أنشئ حلقة برمز وتابع حفظ طلابك ولوحة الصدارة."]]],
+ ["أساسيات التجويد",[
+ ["ما التجويد؟","التجويد لغةً: التحسين. واصطلاحًا: إخراج كل حرف من مخرجه وإعطاؤه حقه من الصفات اللازمة ومستحقه من الأحكام الناشئة عنها كالتفخيم والترقيق والإدغام والإخفاء."],
+ ["ما حكم التجويد؟","تعلّم قواعده النظرية فرض كفاية، وأما العمل به عند تلاوة القرآن فواجب على كل قارئ، وهذا معنى قول الناظم: «والأخذ بالتجويد حتم لازم، من لم يصحح القرآن آثم»."],
+ ["ما اللحن الجلي واللحن الخفي؟","اللحن الجلي: خطأ ظاهر يطرأ على اللفظ فيخل بعُرف القراءة، كإبدال حرف بحرف أو حركة بحركة، وقد يغيّر المعنى، وهو محرّم. واللحن الخفي: خطأ يخل بكمال النطق دون أن يغيّر بنية الكلمة، كترك الغنة أو نقص المد أو تفخيم المرقق، ولا يدركه غالبًا إلا المتقنون."],
+ ["من ابن الجزري؟","شمس الدين أبو الخير محمد بن محمد بن الجزري الدمشقي الشافعي (٧٥١–٨٣٣هـ)، إمام القراءات في عصره، وُلد في دمشق وتوفي في شيراز. من كتبه: النشر في القراءات العشر، وطيبة النشر، والمقدمة الجزرية."],
+ ["كم عدد أبيات المقدمة الجزرية؟","قال الناظم: «أبياتها قاف وزاي في العدد»، أي ١٠٧ أبيات بحساب الجُمَّل (ق=١٠٠، ز=٧). وفي كثير من النسخ بيتان في الختام بعدها، فتصير ١٠٩ كما في هذا الموقع. والمنظومة من بحر الرجز."],
+ ["ما الفرق بين المخرج والصفة؟","المخرج: موضع خروج الحرف الذي يتميز به عن غيره، والصفة: الكيفية التي يخرج بها الحرف من مخرجه كالجهر والهمس والشدة والرخاوة. فالحرفان قد يتحدان في المخرج ويتميزان بالصفات، كالطاء والتاء."],
+ ["كم مخرجًا للحروف؟","سبعة عشر مخرجًا على اختيار ابن الجزري، تجمعها خمسة مخارج عامة: الجوف، والحلق، واللسان، والشفتان، والخيشوم."],
+ ["هل يكفي الموقع لتعلّم التجويد؟","الموقع عون على الفهم والحفظ، لكن التجويد يؤخذ بالتلقّي والمشافهة، فاقرأ على شيخ متقن يصحّح لك النطق."]]]];
+function faqPage(){renderNav(-21);
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">أسئلة وأجوبة</div><h2>الأسئلة الشائعة</h2><p>عن استخدام الموقع، وعن أساسيات علم التجويد. لم تجد جواب سؤالك؟ <a href="#" data-rep="g">اسألنا</a>.</p></div></section>
+ <section class="band"><div class="wrap faq">${FAQ.map(([h,L])=>`<h2 class="sec">${h}</h2>${L.map(([q,a])=>`<details class="mmi"><summary><b>${q}</b></summary><p>${a}</p></details>`).join("")}`).join("")}</div></section>`;scrollTo(0,0)}
+const _route2=route;
+route=function(){const h=location.hash;if(h=="#news")return newsPage();if(h=="#faq")return faqPage();const r=_route2();newsDot();return r};
+{const hl=()=>{const p=app.querySelector(".hlinks");if(p&&!p.querySelector('[href="#news"]')){p.insertAdjacentHTML("afterbegin",'<a href="#news">ما الجديد</a>');p.insertAdjacentHTML("beforeend",'<a href="#faq">الأسئلة الشائعة</a>');
+  if(p.children.length>6){p.insertAdjacentHTML("beforeend",'<button type="button" class="hlm">المزيد</button>');p.querySelector(".hlm").onclick=e=>{p.classList.add("all");e.currentTarget.remove()}}}newsDot()};
+ const _home2=home;home=function(...a){const r=_home2(...a);hl();return r};
+ const ab=document.getElementById("abl");if(ab)ab.closest(".srow2").insertAdjacentHTML("afterend",'<div class="srow2"><span>جديد</span><a class="tbtn" href="#news" style="text-decoration:none;display:inline-flex;align-items:center">ما الجديد</a><a class="tbtn" href="#faq" style="text-decoration:none;display:inline-flex;align-items:center">الأسئلة الشائعة</a></div>');}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
