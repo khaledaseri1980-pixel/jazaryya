@@ -1,5 +1,5 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v39";
+const VERSION = "v40";
 const SHELL = "jzb-shell-" + VERSION, RUNTIME = "jzb-runtime", AUDIO = "jz-audio";
 /* التلاوة الكاملة (٨ م.ب) لا تُنزَّل تلقائيًا: يُنزّلها المستخدم من الإعدادات إلى AUDIO، ولا تُحذف عند التحديث */
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",

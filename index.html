@@ -303,6 +303,9 @@ body{padding-bottom:64px}body.playing-bar{padding-bottom:140px}
  .pl{bottom:0!important}
  .set{bottom:auto;top:calc(var(--hh,60px) + 8px);inset-inline:auto;inset-inline-end:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px));width:440px;border-radius:18px!important;max-height:calc(100vh - 90px)}
 }
+.pl{gap:8px;padding:6px 12px;border-radius:14px 14px 0 0}.pl .pb{width:38px;height:38px;font-size:15px;flex:none}.pli{min-width:0;line-height:1.3}.pli b{font-size:13px;opacity:.85}.pli span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.plf{font-size:13px;flex:none}.plm{background:transparent!important;color:var(--bandInk)!important;font-size:20px!important}
+.pl.min{inset-inline-start:auto;inset-inline-end:12px;margin-bottom:8px;border-radius:999px;padding:4px 6px;gap:6px}.pl.min .pli span,.pl.min .plf,.pl.min #plr,.pl.min #plo,.pl.min #pls{display:none}.pl.min .pli{flex:none}.pl.min .plm{transform:rotate(180deg)}
+body.playing-bar.plmin{padding-bottom:64px}@media(max-width:1023px){body.playing-bar{padding-bottom:120px}body.playing-bar.plmin{padding-bottom:120px}}
 body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none!important}body.quiet{padding-bottom:0!important}
 .qr-top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.qr-top select{font:inherit;max-width:60vw}.qr-top .seg button{color:var(--ink);border:1px solid var(--line);background:var(--panel);min-width:40px;min-height:36px;border-radius:10px}.qr-top a{white-space:nowrap}body.quiet .ssp{top:auto;bottom:16px}
 .qread{max-width:760px;margin:0 auto;padding:24px 18px 80px;text-align:center}.qread h2{font-family:Amiri,serif;color:var(--verse);font-size:30px;margin:28px 0 14px}.qread p{font-family:var(--vf),Amiri,serif;font-size:calc(26px*var(--fs,1));line-height:2.1;margin:0 0 18px;color:var(--ink)}.qread p span{display:block}.qread p small{font-family:inherit;font-size:14px;color:var(--mute)}
@@ -440,7 +443,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
  <label class="cdl">بريدك أو رقمك (اختياري، لنرد عليك)<input id="rpc" class="srch" maxlength="100" placeholder="example@mail.com"></label>
  <div class="cda"><button class="cta" id="rps" type="submit">إرسال</button><small id="rpm2"></small></div></form></div>
 <div id="lb" class="lb" hidden onclick="this.hidden=true"><img alt=""><p></p><span>اضغط في أي مكان للإغلاق</span></div>
-<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf"><input type="checkbox" id="plf" checked> تتبّع البيت</label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="plo" class="pb" aria-label="تكرار متواصل" aria-pressed="false" title="استماع متواصل: يعيد القائمة بلا توقف" style="width:auto;padding:0 10px;font-size:16px">🔁</button><button id="pls" class="pb" aria-label="إيقاف">■</button></div>
+<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf" title="تتبّع البيت"><input type="checkbox" id="plf" checked> <span>تتبّع</span></label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="plo" class="pb" aria-label="تكرار متواصل" aria-pressed="false" title="استماع متواصل: يعيد القائمة بلا توقف" style="width:auto;padding:0 10px;font-size:16px">🔁</button><button id="pls" class="pb" aria-label="إيقاف">■</button><button id="plm" class="pb plm" aria-label="تصغير الشريط" title="تصغير/تكبير">⌄</button></div>
 <button id="ssp" class="ssp" hidden aria-live="polite"></button>
 <main id="app"><p class="band">جارٍ التحميل…</p></main>
  <div class="set" id="set" hidden><div class="seth"><b>الإعدادات</b><button class="ib sm" id="setx" aria-label="إغلاق">✕</button></div>
@@ -2042,6 +2045,7 @@ const ICP='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidd
 function printCh(){document.body.classList.add("prch");const done=()=>{document.body.classList.remove("prch");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)}
 /* ٣٨ ما الجديد */
 const NEWS=[
+ ["2026-12-12f","شريط استماع أصغر",["شريط الاستماع صار أصغر وأرتب، وبزر ⌄ تصغّره إلى زر صغير وتكبّره متى شئت"]],
  ["2026-12-12e","جولة تعريفية",["جولة قصيرة تعرّفك بالموقع في دقيقة، وتعيدها من الإعدادات ← المساعدة"]],
  ["2026-12-12d","التعمّق في الأحكام",["تلوين أحكام التجويد في الآيات على طريقة مصحف التجويد","جداول مقارنة الأحكام المتشابهة","الأخطاء الشائعة في كل باب","تراجم الناظم والقرّاء","بحث متقدم في الأبيات والشروح والأمثلة القرآنية والأحكام","قارئان جديدان: عبد العزيز محمد أنور، وعكاشة كميني","وضع الصغار: خط كبير وألوان ونجمة لكل بيت محفوظ (من الإعدادات ← العرض)"]],
  ["2026-12-12c","تحسينات الاحترافية",["تنزيل التلاوة للاستماع دون إنترنت من الإعدادات، بدل تنزيلها تلقائيًا","الخريطة الذهنية تظهر قائمة مقروءة على الجوال","شريط تنقل علوي على الحاسوب","سجّل تلاوتك وقارنها بتلاوة الشيخ","بطاقة البيت صورةً للمشاركة","طباعة الباب بضغطة","صفحة الأسئلة الشائعة وصفحة «ما الجديد»"]],
@@ -2128,6 +2132,7 @@ function tourOpen(){if(!tEl){tEl=document.createElement("div");tEl.className="to
   tEl.addEventListener("click",e=>{if(e.target==tEl)tourClose()});let x0=null;tEl.addEventListener("pointerdown",e=>{x0=e.clientX});tEl.addEventListener("pointerup",e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)tourGo(tI+(d<0?1:-1))})}
  tEl.hidden=false;tI=0;tourGo(0,false);requestAnimationFrame(()=>tEl.classList.add("on"));document.addEventListener("keydown",tourKey,true)}
 if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!location.hash.startsWith("#t="))setTimeout(tourOpen,700);
+{const P=document.getElementById("pl"),M=document.getElementById("plm"),ap=m=>{P.classList.toggle("min",m);document.body.classList.toggle("plmin",m);M.setAttribute("aria-label",m?"تكبير الشريط":"تصغير الشريط")};ap(localStorage.jzplm=="1");M.onclick=()=>{const m=!P.classList.contains("min");localStorage.jzplm=m?"1":"0";ap(m)}}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
