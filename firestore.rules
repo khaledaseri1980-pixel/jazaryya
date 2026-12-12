@@ -17,5 +17,36 @@ service cloud.firestore {
         && request.resource.data.page is string && request.resource.data.page.size() <= 60
         && request.resource.data.at == request.time;
     }
+    // الحلقات: يقرأ الحلقةَ برمزها من سجّل دخوله، ويعدّلها أو يحذفها المعلّم وحده
+    match /halaqat/{code} {
+      allow get: if request.auth != null;
+      allow list: if request.auth != null && resource.data.own == request.auth.uid;
+      allow create: if request.auth != null && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['nm','own','at'])
+        && request.resource.data.own == request.auth.uid
+        && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 60
+        && request.resource.data.at == request.time;
+      allow update: if false;
+      allow delete: if request.auth != null && resource.data.own == request.auth.uid;
+
+      // الطالب يكتب سجلّه فقط. يراه هو ومعلّم الحلقة، ويرى أعضاءُ الحلقة من اختار الظهور في لوحة الصدارة فقط
+      match /members/{uid} {
+        function isOwner() { return get(/databases/$(database)/documents/halaqat/$(code)).data.own == request.auth.uid; }
+        allow read: if request.auth != null && (request.auth.uid == uid || isOwner()
+          || (resource.data.show == true && exists(/databases/$(database)/documents/halaqat/$(code)/members/$(request.auth.uid))));
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/halaqat/$(code))
+          && request.resource.data.keys().hasOnly(['nm','show','mem','str','tc','av','ld','at'])
+          && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 40
+          && request.resource.data.show is bool
+          && request.resource.data.mem is int && request.resource.data.mem >= 0 && request.resource.data.mem <= 200
+          && request.resource.data.str is int && request.resource.data.str >= 0
+          && request.resource.data.tc is int && request.resource.data.tc >= 0
+          && request.resource.data.av is int && request.resource.data.av >= 0 && request.resource.data.av <= 100
+          && request.resource.data.ld is int
+          && request.resource.data.at == request.time;
+        allow delete: if request.auth != null && (request.auth.uid == uid || isOwner());
+      }
+    }
   }
 }

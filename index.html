@@ -407,7 +407,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
   </details>
   <details class="sgrp"><summary>ℹ️ عن الموقع</summary>
     <div class="srow2" id="insr" hidden><span>التطبيق</span><button class="tbtn" id="inst">تثبيت على الجهاز</button></div>
-  <div class="srow2"><span>أدوات</span><span class="slinks"><a class="tbtn" href="#map">الخريطة</a><a class="tbtn" href="#rules">الأحكام</a><a class="tbtn" href="#stats">الإحصاءات</a><a class="tbtn" href="#teacher">المعلّم</a></span></div>
+  <div class="srow2"><span>أدوات</span><span class="slinks"><a class="tbtn" href="#map">الخريطة</a><a class="tbtn" href="#rules">الأحكام</a><a class="tbtn" href="#stats">الإحصاءات</a><a class="tbtn" href="#teacher">المعلّم</a><a class="tbtn" href="#halaqa">الحلقات</a></span></div>
   <div class="srow2"><span>المعجم</span><a class="tbtn" id="gll" href="#glossary" style="text-decoration:none;display:inline-flex;align-items:center">معجم المصطلحات</a></div>
   <div class="srow2"><span>تواصل</span><button class="tbtn" data-rep="g">تواصل معنا: اقتراح أو استفسار أو شكوى</button></div>
   <div class="srow2"><span>الخصوصية</span><a class="tbtn" href="privacy.html" style="text-decoration:none;display:inline-flex;align-items:center">سياسة الخصوصية</a></div>
@@ -746,7 +746,7 @@ let st={};try{st=JSON.parse(localStorage.getItem("jz")||"{}")}catch(e){}
 let push=()=>{};const store=()=>{try{localStorage.setItem("jz",JSON.stringify(st))}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl"];
+const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq"];
 const exportCode=()=>{const o=snapObj();return "JZ1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 const importCode=c=>{const t=c.trim().replace(/^JZ1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1)throw 0;merge(o);save()};
 const merge=o=>{
@@ -755,6 +755,7 @@ const merge=o=>{
  for(const k of["q","tq"]){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]||{}))if(typeof b=="number")st[k][a]=Math.max(st[k][a]??0,b)}
  if(Number.isInteger(o.plan))st.plan=o.plan;if(Number.isInteger(o.last))st.last=o.last;if(typeof o.name=="string")st.name=o.name.slice(0,40);
  if(Number.isFinite(o.srn))st.srn=Math.max(st.srn||0,o.srn);if(Array.isArray(o.th)){const m=new Map((st.th||[]).map(x=>[JSON.stringify(x),x]));o.th.forEach(x=>{if(Array.isArray(x)&&x.length==3)m.set(JSON.stringify(x),x)});st.th=[...m.values()].sort((a,b)=>a[0]-b[0]).slice(-500)}
+ if(Array.isArray(o.hq)){const m=new Map((st.hq||[]).map(h=>[h.c,h]));o.hq.forEach(h=>{if(h&&typeof h.c=="string"&&/^[A-Z0-9]{4,8}$/.test(h.c)&&typeof h.d=="string"&&!m.has(h.c))m.set(h.c,{c:h.c,n:String(h.n||"").slice(0,60),d:h.d.slice(0,40),s:!!h.s})});st.hq=[...m.values()].slice(0,20)}
  if(o.sr&&typeof o.sr=="object"){st.sr=st.sr||{};for(const[k,v]of Object.entries(o.sr))if(Array.isArray(v)&&v.length==2&&v.every(Number.isFinite)&&(!st.sr[k]||v[0]>st.sr[k][0]))st.sr[k]=v}
  for(const k of["rep","tj","theme","fs","alln","spd","acc","vf","lh","adv","gap","sri","ntsh","exo","srl"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k]};
 const snapObj=()=>{const o={v:1};KEYS.forEach(k=>{if(st[k]!=null)o[k]=st[k]});if(o.mem)o.mem=Object.keys(o.mem).map(Number);return o};
@@ -1000,7 +1001,7 @@ function genQ(t){
 const MIX=["mcq","tf","cmp","gap","rule"];
 function tests(){renderNav(-5);const bt=st.tq||{};
  app.innerHTML=`<section class="band"><div class="wrap"><h2 class="sec">الاختبارات</h2><p class="hint">اختر نوع الاختبار. الأسئلة من الأبواب المنشورة، وتتغير في كل مرة، وأفضل نتائجك محفوظة في هذا المتصفح.</p>
- <p><a class="tc" href="#teacher" style="max-width:420px"><b>👨‍🏫 وضع المعلّم</b><span>أنشئ اختبارًا مخصّصًا وأرسل رابطه لطلابك، ثم تحقّق من نتائجهم.</span></a></p><div class="tl">${TT.map(([id,t,d,n])=>`<button class="tc" data-t="${id}"><b>${t}</b><span>${id=="all"?d+(bt.all!=null?" · أفضل نتيجة "+ar(bt.all)+"٪":""):`${d} · ${ar(n)} ${n>5?"أسئلة":"جولات"}${bt[id]!=null?" · أفضل نتيجة "+ar(bt[id])+" من "+ar(n):""}`}</span></button>`).join("")}</div><div id="tq"></div></div></section>`;
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="tc" href="#teacher" style="max-width:420px"><b>👨‍🏫 وضع المعلّم</b><span>أنشئ اختبارًا مخصّصًا وأرسل رابطه لطلابك، ثم تحقّق من نتائجهم.</span></a><a class="tc" href="#halaqa" style="max-width:420px"><b>🏆 الحلقات ولوحة الصدارة</b><span>أنشئ حلقة لطلابك وتابع حفظهم، أو انضمّ إلى حلقة معلّمك برمزها.</span></a></p><div class="tl">${TT.map(([id,t,d,n])=>`<button class="tc" data-t="${id}"><b>${t}</b><span>${id=="all"?d+(bt.all!=null?" · أفضل نتيجة "+ar(bt.all)+"٪":""):`${d} · ${ar(n)} ${n>5?"أسئلة":"جولات"}${bt[id]!=null?" · أفضل نتيجة "+ar(bt[id])+" من "+ar(n):""}`}</span></button>`).join("")}</div><div id="tq"></div></div></section>`;
  app.querySelector(".tl").onclick=e=>{const b=e.target.closest(".tc");if(!b)return;if(b.dataset.t=="all")allSetup();else run(b.dataset.t)};scrollTo(0,0)}
 function allSetup(){const box=document.getElementById("tq");const last=st.alln||20;
  box.innerHTML=`<div class="mq"><h3 class="tqh">الاختبار الشامل</h3><p class="qp">أسئلة عشوائية من الأبواب الخمسة عشر بأنواع مختلفة. كم سؤالًا تريد؟</p>
@@ -1374,13 +1375,76 @@ let fbAdd=null;
   try{await fbAdd({type:t.value,loc:loc.slice(0,200),msg:msg.slice(0,1500),name:document.getElementById("rpn").value.trim().slice(0,60),contact:document.getElementById("rpc").value.trim().slice(0,100),page:(location.hash||"#home").slice(0,60)});
    localStorage.setItem("jzrp",Date.now());m.value="";ms.textContent="وصلت رسالتك، جزاك الله خيرًا.";setTimeout(()=>{d.hidden=true},1800)}
   catch(err){sb.disabled=false;ms.textContent="تعذّر الإرسال"+(err&&err.code?" ("+err.code+")":"")+". حاول لاحقًا."}}}
+/* الحلقات ولوحة الصدارة: المعلم ينشئ حلقة برمز، ويدخل الطلاب بالرمز بعد تسجيل الدخول (Firestore: halaqat/<رمز>/members/<uid>) */
+let FB=null;
+const hqStats=()=>{const th=(st.th||[]).slice(-20);return{mem:Object.keys(st.mem||{}).length,str:streak(),tc:(st.th||[]).length,av:th.length?Math.round(th.reduce((a,x)=>a+x[2],0)/th.length):0,ld:dnum()}};
+async function hqPush(){if(!FB||!FB.auth.currentUser||!(st.hq||[]).length)return;const{F,db,auth}=FB,u=auth.currentUser,s=hqStats();
+ for(const h of st.hq){try{await F.setDoc(F.doc(db,"halaqat",h.c,"members",u.uid),{nm:h.d,show:!!h.s,...s,at:F.serverTimestamp()})}catch(e){}}}
+const hqAgo=d=>{const n=dnum()-(d||0);return n<=0?"اليوم":n==1?"أمس":n>3650?"—":"منذ "+ar(n)+" يومًا"};
+const hqLink=c=>location.origin+location.pathname+"#join="+c;
+function hqPage(pre){renderNav(-12);
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">الحلقات</div><h2>حلقات الحفظ ولوحة الصدارة</h2><p>ينشئ المعلّم حلقة فيحصل على رمز يرسله لطلابه، فيتابع حفظ كل طالب وسلسلة أيامه ونتائج اختباراته، ويرى الطلاب ترتيبهم في الحلقة.</p></div></section>
+ <section class="band"><div class="wrap tchr" id="hqw"><div class="dc"><p class="hint">جارٍ التحميل…</p></div></div></section>`;
+ const w=document.getElementById("hqw");
+ if(!window.FIREBASE_CONFIG||!FB){w.innerHTML=`<div class="dc"><p>الحلقات تحتاج اتصالًا بالإنترنت.</p></div>`;if(window.FIREBASE_CONFIG)setTimeout(()=>{if(location.hash.startsWith("#halaqa")||location.hash.startsWith("#join="))route()},1500);return}
+ const{F,db,auth}=FB,u=auth.currentUser;
+ if(!u){w.innerHTML=`<div class="dc"><h3>سجّل الدخول أولًا</h3><p class="hint">الحلقات تحتاج حساب Google ليعرف المعلّم طلابه، ولتُحفظ بياناتك.</p><button class="cta" id="hqin">الدخول بحساب Google</button></div>`;
+  document.getElementById("hqin").onclick=()=>document.getElementById("fbi").click();return}
+ const mine=st.hq||[];
+ w.innerHTML=`<div class="dc"><h3>انضمّ إلى حلقة</h3><p class="hint">اكتب الرمز الذي أعطاك إياه معلّمك.</p>
+  <input id="hjc" class="srch" maxlength="8" placeholder="رمز الحلقة" value="${esc(pre||"")}" style="direction:ltr;text-align:center;letter-spacing:3px">
+  <input id="hjn" class="srch" maxlength="40" placeholder="اسمك كما يراه المعلّم" value="${esc(st.name||u.displayName||"")}" style="margin-top:8px">
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="hjs" checked> أظهر اسمي في لوحة الصدارة لزملائي</label>
+  <button class="cta" id="hjb" style="margin-top:10px">انضمام</button><p class="hint" id="hjm" role="status"></p></div>
+  ${mine.map(h=>`<div class="dc" data-hq="${esc(h.c)}"><h3>${esc(h.n)}</h3><p class="hint">رمز الحلقة ${esc(h.c)} · تظهر باسم «${esc(h.d)}»</p><div class="tbl hqb"><p class="hint">جارٍ تحميل لوحة الصدارة…</p></div>
+   <div class="syr" style="margin-top:8px"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-hs ${h.s?"checked":""}> أظهرني في اللوحة</label><button class="tbtn danger" data-hl>مغادرة الحلقة</button></div></div>`).join("")}
+  <div class="dc"><h3>👨‍🏫 حلقات أدرّسها</h3><input id="hcn" class="srch" maxlength="60" placeholder="اسم الحلقة الجديدة، مثال: حلقة الفجر"><button class="cta" id="hcb" style="margin-top:8px">أنشئ حلقة</button><p class="hint" id="hcm" role="status"></p><div id="hown"><p class="hint">جارٍ التحميل…</p></div></div>`;
+ hqPush();
+ const row=(m,i,me)=>`<tr${me?' style="font-weight:700"':""}><td>${ar(i+1)}</td><td>${esc(m.nm)}</td><td>${ar(m.mem||0)}</td><td>${ar(m.str||0)}</td><td>${ar(m.av||0)}٪ <small>(${ar(m.tc||0)})</small></td><td>${hqAgo(m.ld)}</td></tr>`;
+ const head=`<tr><th>#</th><th>الاسم</th><th>المحفوظ</th><th>السلسلة</th><th>الاختبارات</th><th>آخر نشاط</th></tr>`;
+ const sortM=a=>a.sort((x,y)=>(y.mem||0)-(x.mem||0)||(y.str||0)-(x.str||0)||(y.av||0)-(x.av||0));
+ mine.forEach(h=>{const box=w.querySelector(`[data-hq="${h.c}"]`),b=box.querySelector(".hqb");
+  F.getDocs(F.query(F.collection(db,"halaqat",h.c,"members"),F.where("show","==",true))).then(q=>{const a=sortM(q.docs.map(d=>({id:d.id,...d.data()})));
+   b.innerHTML=a.length?`<table>${head}${a.map((m,i)=>row(m,i,m.id==u.uid)).join("")}</table>`+(h.s?"":`<p class="hint">أنت غير ظاهر في اللوحة.</p>`):`<p class="hint">لا أحد في لوحة الصدارة بعد.</p>`})
+   .catch(e=>{b.innerHTML=`<p class="hint">تعذّر تحميل اللوحة${e&&e.code=="permission-denied"?": ربما حذف المعلّم الحلقة أو أخرجك منها.":"."}</p>`});
+  box.querySelector("[data-hs]").onchange=async e=>{h.s=e.target.checked;save();await hqPush();hqPage()};
+  box.querySelector("[data-hl]").onclick=async()=>{try{await F.deleteDoc(F.doc(db,"halaqat",h.c,"members",u.uid))}catch(e){}st.hq=st.hq.filter(x=>x.c!=h.c);save();hqPage()}});
+ document.getElementById("hjb").onclick=async()=>{const m=document.getElementById("hjm"),c=document.getElementById("hjc").value.trim().toUpperCase(),d=document.getElementById("hjn").value.trim().slice(0,40);
+  if(!/^[A-Z0-9]{4,8}$/.test(c)){m.textContent="اكتب رمز الحلقة صحيحًا.";return}if(!d){m.textContent="اكتب اسمك.";return}
+  if(mine.some(h=>h.c==c)){m.textContent="أنت في هذه الحلقة.";return}m.textContent="جارٍ الانضمام…";
+  try{const s=await F.getDoc(F.doc(db,"halaqat",c));if(!s.exists()){m.textContent="لا توجد حلقة بهذا الرمز.";return}
+   const h={c,n:s.data().nm,d,s:document.getElementById("hjs").checked};await F.setDoc(F.doc(db,"halaqat",c,"members",u.uid),{nm:d,show:h.s,...hqStats(),at:F.serverTimestamp()});
+   st.hq=[...(st.hq||[]),h];save();if(location.hash!="#halaqa")history.replaceState(null,"","#halaqa");hqPage()}catch(e){m.textContent="تعذّر الانضمام"+(e&&e.code?" ("+e.code+")":"")+"."}};
+ const own=document.getElementById("hown");
+ const loadOwn=async()=>{try{const q=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid)));
+  if(q.empty){own.innerHTML=`<p class="hint">لم تنشئ حلقة بعد.</p>`;return}
+  own.innerHTML=q.docs.map(d=>`<div class="hqo" data-c="${d.id}" style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><b>${esc(d.data().nm)}</b> · الرمز <b style="direction:ltr;letter-spacing:2px">${d.id}</b>
+   <div class="syr" style="margin-top:6px"><button class="tbtn" data-cp>نسخ رابط الانضمام</button><a class="tbtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("انضم إلى «"+d.data().nm+"» في موقع شرح الجزرية: "+hqLink(d.id))}">إرسال عبر واتساب</a><button class="tbtn danger" data-del>حذف الحلقة</button></div>
+   <div class="tbl hqs"><p class="hint">جارٍ تحميل الطلاب…</p></div></div>`).join("");
+  own.querySelectorAll(".hqo").forEach(el=>{const c=el.dataset.c,t=el.querySelector(".hqs");let ms=[];
+   el.querySelector("[data-cp]").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(hqLink(c));e.target.textContent="نُسخ ✓"};
+   let n=0;el.querySelector("[data-del]").onclick=async e=>{if(!n++){e.target.textContent="اضغط مرة أخرى لتأكيد الحذف";setTimeout(()=>{n=0;e.target.textContent="حذف الحلقة"},5000);return}
+    try{for(const m of ms)await F.deleteDoc(F.doc(db,"halaqat",c,"members",m.id));await F.deleteDoc(F.doc(db,"halaqat",c));loadOwn()}catch(err){e.target.textContent="تعذّر الحذف"}};
+   const draw=()=>{t.innerHTML=ms.length?`<table>${head.replace("</tr>","<th></th></tr>")}${ms.map((m,i)=>row(m,i).replace("</tr>",`<td><button class="tbtn danger" data-rm="${m.id}" style="padding:2px 8px">إخراج</button></td></tr>`)).join("")}</table><p class="hint">${ar(ms.length)} طالب · من أخفى اسمه عن زملائه يظهر لك أنت فقط.</p>`:`<p class="hint">لم ينضم أحد بعد. أرسل الرمز أو الرابط لطلابك.</p>`;
+    t.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{try{await F.deleteDoc(F.doc(db,"halaqat",c,"members",b.dataset.rm));ms=ms.filter(m=>m.id!=b.dataset.rm);draw()}catch(e){}})};
+   F.getDocs(F.collection(db,"halaqat",c,"members")).then(q=>{ms=sortM(q.docs.map(d=>({id:d.id,...d.data()})));draw()}).catch(()=>{t.innerHTML=`<p class="hint">تعذّر التحميل. تأكد من قواعد Firestore.</p>`})})}
+  catch(e){own.innerHTML=`<p class="hint">تعذّر التحميل${e&&e.code?" ("+e.code+")":""}. تأكد من تحديث قواعد Firestore.</p>`}};
+ loadOwn();
+ document.getElementById("hcb").onclick=async()=>{const m=document.getElementById("hcm"),nm=document.getElementById("hcn").value.trim().slice(0,60);if(!nm){m.textContent="اكتب اسم الحلقة.";return}
+  const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";m.textContent="جارٍ الإنشاء…";
+  for(let k=0;k<5;k++){let c="";const r=crypto.getRandomValues(new Uint32Array(6));r.forEach(x=>c+=A[x%A.length]);
+   try{if((await F.getDoc(F.doc(db,"halaqat",c))).exists())continue}catch(e){}
+   try{await F.setDoc(F.doc(db,"halaqat",c),{nm,own:u.uid,at:F.serverTimestamp()});document.getElementById("hcn").value="";m.textContent="أُنشئت الحلقة. رمزها "+c;loadOwn();return}
+   catch(e){m.textContent="تعذّر الإنشاء"+(e&&e.code?" ("+e.code+")":"")+". تأكد من تحديث قواعد Firestore.";return}}
+  m.textContent="تعذّر الإنشاء، حاول مرة أخرى."}}
+
 /* مزامنة تلقائية عبر Firebase: الدخول بـ Google وحفظ التقدّم في Firestore (users/<uid>) */
 (async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||!cfg.apiKey)return;document.getElementById("fbx").hidden=false;
  const fbs=document.getElementById("fbs"),fbi=document.getElementById("fbi"),fbo=document.getElementById("fbo");
  const B="https://www.gstatic.com/firebasejs/13.5.0/";
  try{const[{initializeApp},A,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
   const fa=initializeApp(cfg),auth=A.getAuth(fa),db=F.getFirestore(fa),prov=new A.GoogleAuthProvider();
-  fbAdd=d=>F.addDoc(F.collection(db,"feedback"),{...d,at:F.serverTimestamp()});
+  FB={F,db,auth};fbAdd=d=>F.addDoc(F.collection(db,"feedback"),{...d,at:F.serverTimestamp()});
   const fbr=document.getElementById("fbr"),fbw=document.getElementById("fbw");
   const ERR={"auth/unauthorized-domain":"هذا النطاق غير مصرّح به في Firebase. أضف khaledaseri1980-pixel.github.io في Authentication ← Settings ← Authorized domains.","auth/operation-not-allowed":"الدخول بحساب Google غير مفعّل في Firebase (Authentication ← Sign-in method).","auth/popup-blocked":"المتصفح منع نافذة الدخول.","auth/popup-closed-by-user":"أُغلقت نافذة الدخول قبل إتمامه.","auth/cancelled-popup-request":"أُلغيت محاولة الدخول.","auth/network-request-failed":"تعذّر الاتصال بالإنترنت.","auth/web-storage-unsupported":"المتصفح يمنع التخزين اللازم للدخول.","auth/operation-not-supported-in-this-environment":"هذا المتصفح لا يدعم الدخول.","auth/internal-error":"خطأ داخلي في الدخول."};
   const ua=navigator.userAgent,inApp=/; wv\)|FBAN|FBAV|Instagram|Line\/|Snapchat|Twitter|TikTok|musical_ly|GSA\/|WhatsApp|Telegram|MicroMessenger/i.test(ua);
@@ -1397,14 +1461,14 @@ let fbAdd=null;
   fbo.onclick=()=>A.signOut(auth);
   const fbd=document.getElementById("fbd");let fbdN=0;
   fbd.onclick=async()=>{const u=auth.currentUser;if(!u)return;if(!fbdN++){fbd.textContent="اضغط مرة أخرى لتأكيد الحذف";setTimeout(()=>{fbdN=0;fbd.textContent="حذف حسابي من السحابة"},5000);return}
-   fbs.textContent="جارٍ حذف بياناتك…";try{await F.deleteDoc(F.doc(db,"users",u.uid));await u.delete();fbs.textContent="حُذف حسابك وبياناتك من السحابة. تقدّمك على هذا الجهاز باقٍ."}
+   fbs.textContent="جارٍ حذف بياناتك…";try{for(const h of st.hq||[])await F.deleteDoc(F.doc(db,"halaqat",h.c,"members",u.uid)).catch(()=>{});const oq=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid))).catch(()=>null);if(oq)for(const d of oq.docs){const mq=await F.getDocs(F.collection(db,"halaqat",d.id,"members")).catch(()=>null);if(mq)for(const x of mq.docs)await F.deleteDoc(x.ref).catch(()=>{});await F.deleteDoc(d.ref).catch(()=>{})}st.hq=[];store();await F.deleteDoc(F.doc(db,"users",u.uid));await u.delete();fbs.textContent="حُذف حسابك وبياناتك من السحابة. تقدّمك على هذا الجهاز باقٍ."}
    catch(e){fbs.textContent=e&&e.code=="auth/requires-recent-login"?"حُذفت بياناتك. لحذف الحساب نفسه سجّل الخروج ثم ادخل من جديد وكرّر الحذف.":"تعذّر الحذف، حاول مرة أخرى."}fbdN=0;fbd.textContent="حذف حسابي من السحابة"};
   let unsub=null;
   A.onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
-   if(!u)return;
+   if(/^#(halaqa|join=)/.test(location.hash))route();if(!u)return;
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
-   const send=async()=>{if(busy){again=true;return}busy=true;try{await F.setDoc(ref,{p:JSON.stringify(snapObj()),t:st.t||Date.now()})}catch(e){}busy=false;if(again){again=false;send()}};
+   const send=async()=>{if(busy){again=true;return}busy=true;try{await F.setDoc(ref,{p:JSON.stringify(snapObj()),t:st.t||Date.now()})}catch(e){}hqPush();busy=false;if(again){again=false;send()}};
    push=()=>{if(first)return;clearTimeout(T);T=setTimeout(send,1500)};
    unsub=F.onSnapshot(ref,sn=>{if(sn.metadata.hasPendingWrites||sn.metadata.fromCache)return;
     const r=sn.exists()?sn.data():null;let o=null;if(r)try{o=JSON.parse(r.p)}catch(e){}
@@ -1480,7 +1544,7 @@ function bindChapter(i){const c=C[i],vs=document.getElementById("vs");
  const slb=document.querySelector(".slband");if(slb)slb.onclick=e=>{const a=e.target.closest("[data-sg]");if(a){e.preventDefault();document.getElementById("sg"+a.dataset.sg).scrollIntoView({behavior:"smooth",block:"start"});return}const im=e.target.closest("img");if(!im)return;const lb=document.getElementById("lb");lb.querySelector("img").src=im.src;lb.querySelector("p").textContent=im.alt;lb.hidden=false};
  const lt=document.getElementById("lt");if(lt){const show=l=>{lt.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.l==l));document.getElementById("sfo").innerHTML=sifat(l).map(([s,x])=>`<span class="${x?"s":""}">${s}</span>`).join("")};show("ق");lt.onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.l)}}}
 
-function route(){if(location.hash=="#matn")return matn();if(location.hash=="#abwab")return abwab();if(location.hash=="#tests")return tests();if(location.hash=="#about")return about();if(location.hash=="#glossary")return glossary();if(location.hash=="#map")return mapPage();if(location.hash=="#rules")return rulesPage();if(location.hash.startsWith("#rule-"))return rulesPage(location.hash.slice(6));if(location.hash=="#stats")return statsPage();if(location.hash=="#teacher")return teacherPage();if(location.hash.startsWith("#t="))return studentTest(location.hash.slice(3));const mb=location.hash.match(/^#b(\d+)$/);if(mb){const n=+mb[1],k=C.findIndex(c=>c.v.some(v=>v[0]==n));if(k>=0){st.goto="b"+n;st.openv=n;return chapter(k)}}
+function route(){if(location.hash=="#matn")return matn();if(location.hash=="#abwab")return abwab();if(location.hash=="#tests")return tests();if(location.hash=="#about")return about();if(location.hash=="#glossary")return glossary();if(location.hash=="#map")return mapPage();if(location.hash=="#rules")return rulesPage();if(location.hash.startsWith("#rule-"))return rulesPage(location.hash.slice(6));if(location.hash=="#stats")return statsPage();if(location.hash=="#teacher")return teacherPage();if(location.hash=="#halaqa")return hqPage();if(location.hash.startsWith("#join="))return hqPage(decodeURIComponent(location.hash.slice(6)).toUpperCase());if(location.hash.startsWith("#t="))return studentTest(location.hash.slice(3));const mb=location.hash.match(/^#b(\d+)$/);if(mb){const n=+mb[1],k=C.findIndex(c=>c.v.some(v=>v[0]==n));if(k>=0){st.goto="b"+n;st.openv=n;return chapter(k)}}
  const m=location.hash.match(/^#ch(\d+)$/);const i=m?+m[1]-1:-1;if(i>=0&&i<C.length)chapter(i);else if(location.hash!="#q"&&!/^#g\d/.test(location.hash))home()}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
