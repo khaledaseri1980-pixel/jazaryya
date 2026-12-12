@@ -281,6 +281,9 @@ body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none
 .kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}.kbd kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 8px;background:var(--bg);text-align:center}
 .ntl a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.ntl small{color:var(--mute)}.ntl b{font-family:Amiri,serif;color:var(--verse);display:block}
 @media print{body *{visibility:hidden}.qrp,.qrp *{visibility:visible}.qrp{position:fixed;inset:0;padding-top:40px}.qrp .syr,.qrp .noprint{display:none}}
+.dco{display:grid;gap:8px;margin-top:8px}.dco button{text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.dco button.ok{background:#2e6b4f;color:#fff;border-color:#2e6b4f}.dco button.bad{background:#a33;color:#fff;border-color:#a33}.dco.am button{font-family:Amiri,serif;font-size:19px}.dcq{font-weight:700;margin:6px 0}.dcq.am{font-family:Amiri,serif;font-size:20px;line-height:1.9}
+.lvl{display:flex;gap:12px;align-items:center}.lvl i{font-style:normal;font-size:40px}.lvl b{font-size:22px;color:var(--verse);font-family:Amiri,serif}.lvs{display:flex;gap:6px;margin-top:10px}.lvs span{flex:1;text-align:center;font-size:13px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);color:var(--mute)}.lvs span.on{background:var(--gold);color:#1d1615;border-color:var(--gold);font-weight:700}
+.heat{width:100%;height:auto;direction:ltr}.heat rect.d{rx:2}.hleg{display:flex;gap:4px;align-items:center;justify-content:flex-start;font-size:12px;color:var(--mute);margin-top:6px}.hleg i{width:12px;height:12px;border-radius:2px;display:inline-block}
 .cdlg{position:fixed;inset:0;z-index:30;background:#000000b3;display:grid;place-items:center;padding:12px}.cdlg[hidden]{display:none}
 .cdb{background:var(--panel);color:var(--ink);border-radius:16px;padding:14px;width:min(100%,720px);max-height:94vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
 .cdl{display:flex;flex-direction:column;gap:6px;font-size:14px}.cdb img{width:100%;border-radius:8px;border:1px solid var(--line)}.cda{display:flex;flex-direction:column;gap:6px;align-items:center}.cda small{color:var(--mute)}
@@ -769,7 +772,7 @@ let st={};try{st=JSON.parse(localStorage.getItem("jz")||"{}")}catch(e){}
 let push=()=>{};const store=()=>{try{localStorage.setItem("jz",JSON.stringify(st))}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","nt","ses","kid","dch","rc"];
+const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","nt","ses","kid","dch","rc","rvd"];
 const exportCode=()=>{const o=snapObj();return "JZ1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 const importCode=c=>{const t=c.trim().replace(/^JZ1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1)throw 0;merge(o);save()};
 const merge=o=>{
@@ -783,6 +786,7 @@ const merge=o=>{
  if(o.nt&&typeof o.nt=="object"){st.nt=st.nt||{};for(const[k,v]of Object.entries(o.nt))if(typeof v=="string"&&/^\d+$/.test(k)&&!st.nt[k])st.nt[k]=v.slice(0,1000)}
  if(o.ses&&typeof o.ses=="object")st.ses={k:o.ses.k=="v"?"v":"t",n:clampI(o.ses.n,1,999),b:clampI(o.ses.b,0,120)};
  if(o.dch&&typeof o.dch=="object"&&Number.isFinite(o.dch.d)&&(!st.dch||o.dch.d>=st.dch.d))st.dch={d:o.dch.d,ok:!!o.dch.ok,s:clampI(o.dch.s,0,9999),b:clampI(o.dch.b,0,9999),n:clampI(o.dch.n,0,99999)};
+ if(o.rvd&&typeof o.rvd=="object"){st.rvd=st.rvd||{};for(const[k,v]of Object.entries(o.rvd))if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)&&+v>=0)st.rvd[k]=Math.max(st.rvd[k]||0,+v)}
  for(const k of["kid","rc"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k];
  for(const k of["rep","tj","theme","fs","alln","spd","acc","vf","lh","adv","gap","sri","ntsh","exo","srl"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k]};
 const snapObj=()=>{const o={v:1};KEYS.forEach(k=>{if(st[k]!=null)o[k]=st[k]});if(o.mem)o.mem=Object.keys(o.mem).map(Number);return o};
@@ -1112,7 +1116,7 @@ function srHtml(){const D0=srDue(),T=Object.keys(st.sr||{}).length,dn0=st.srd&&s
  <p class="hint sm">الباب ${ar(i+1)}: ${esc(C[i].t)} · البيت ${ar(n)}</p>
  <p class="srt">${NT(v[1])}<br>${srShow?NT(v[2]):`<span class="srh">اقرأ الشطر الثاني من حفظك</span>`}</p>
  ${srShow?`<div class="syr"><button class="cta sm2" data-sr="1">سهل</button><button class="cta ghost sm2" data-sr="0">صعب</button><button class="tbtn" data-srp="${n}">▶ استمع</button></div><p class="hint sm">«سهل» يؤخّر المراجعة إلى ${ar(SRI_()[Math.min((st.sr[n][1]||0)+1,5)])} أيام، و«صعب» يعيده غدًا.</p>`:`<div class="syr"><button class="cta sm2" id="srs">أظهر الشطر الثاني</button><button class="tbtn" data-srp="${n}">▶ استمع</button></div>`}</div>`}
-function srRate(easy){const D=srDue();if(!D.length)return;const n=D[0],e=st.sr[n],t=dnum();if(easy){const k=Math.min((e[1]||0)+1,5);st.sr[n]=[t+SRI_()[k],k]}else st.sr[n]=[t+1,0];st.srn=(st.srn||0)+1;st.srd=[t,(st.srd&&st.srd[0]==t?st.srd[1]:0)+1];srShow=false;save()}
+function srRate(easy){const D=srDue();if(!D.length)return;const n=D[0],e=st.sr[n],t=dnum();if(easy){const k=Math.min((e[1]||0)+1,5);st.sr[n]=[t+SRI_()[k],k]}else st.sr[n]=[t+1,0];st.srn=(st.srn||0)+1;st.rvd=st.rvd||{};{const k=dk(new Date());st.rvd[k]=(st.rvd[k]||0)+1}st.srd=[t,(st.srd&&st.srd[0]==t?st.srd[1]:0)+1];srShow=false;save()}
 /* الأوسمة */
 const memN=()=>Object.keys(st.mem||{}).length;
 const BADGES=[["b1","🌱","البداية","احفظ أول بيت",()=>memN()>=1],["b25","📜","ربع المتن","احفظ ٢٥ بيتًا",()=>memN()>=25],["b54","📖","نصف المتن","احفظ ٥٤ بيتًا",()=>memN()>=54],["ball","👑","حافظ المقدمة","احفظ المتن كاملًا",()=>ALL.every((c,i)=>chDone(i))],
@@ -1143,7 +1147,7 @@ document.getElementById("rmi").onclick=()=>{const[h,m]=(rmT.value||st.rmt||"20:0
 rmState();
 /* سجل الاختبارات للإحصاءات */
 function logT(id,p){st.th=st.th||[];st.th.push([dnum(),id,Math.round(p)]);if(st.th.length>500)st.th=st.th.slice(-500)}
-const tName=id=>id=="teacher"?"اختبار المعلّم":id[0]=="c"?"اختبار الباب "+ar(+id.slice(1)+1):(TT.find(x=>x[0]==id)||[,"اختبار"])[1];
+const tName=id=>id=="dch"?"التحدي اليومي":id=="exam"?"وضع الامتحان":id=="hm"?"أكمل البيت سماعًا":id=="voice"?"التسميع الصوتي":id=="teacher"?"اختبار المعلّم":id[0]=="c"?"اختبار الباب "+ar(+id.slice(1)+1):(TT.find(x=>x[0]==id)||[,"اختبار"])[1];
 const cnt=(n,one,two,pl,acc)=>n==1?one:n==2?two:ar(n)+" "+(n%100>=3&&n%100<=10?pl:acc);
 /* فهرس الأحكام */
 const RULES=[
@@ -1308,10 +1312,11 @@ function statsPage(){renderNav(-10);const D=st.days||{},T=dnum(),dOf=n=>{const d
   <line x1="0" x2="${W}" y1="${H-pb}" y2="${H-pb}" class="base"/><text x="${X(0)}" y="${H-8}" class="ax" text-anchor="start">${fmt(L[0][0])}</text><text x="${X(L.length-1)}" y="${H-8}" class="ax" text-anchor="end">${fmt(L[L.length-1][0])}</text></svg>`};
  const M=C.map((c,i)=>{const m=c.v.filter(v=>mem(v[0])).length/c.v.length*100,b=best(i),q=b!=null?Math.min(100,b/c.q.length*100):null;return {i,t:c.t,m,q,s:q==null?m:(m+q)/2}}),srt=[...M].sort((a,b)=>b.s-a.s);
  const any=M.some(x=>x.s>0);
- app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">الإحصاءات</div><h2>تقدّمك بالأرقام</h2><p>كل البيانات من تقدّمك المحفوظ على هذا الجهاز.</p></div></section>
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">الإحصاءات</div><h2>تقدّمك بالأرقام</h2><p>كل البيانات من تقدّمك المحفوظ على هذا الجهاز.</p><p><button class="cta sm2" data-ach="-2">📤 شارك إنجازك صورة</button></p></div></section>
  <section class="band"><div class="wrap"><div class="kpi"><div><b>${ar(memN)}</b><span>بيتًا محفوظًا من ${ar(VS().length)}</span></div><div><b>${ar(act)}</b><span>يوم نشاط</span></div><div><b>${ar(maxStreak())}</b><span>أطول سلسلة</span></div><div><b>${ar(TH.length)}</b><span>اختبارًا أجريته</span></div></div>
  <div class="dash" style="margin-top:16px"><div class="dc"><h3>الحفظ اليومي <small class="hint">آخر ٣٠ يومًا</small></h3>${bars(day,"عدد الأبيات المحفوظة في كل يوم من آخر ٣٠ يومًا","بيت")}</div>
  <div class="dc"><h3>الحفظ الأسبوعي <small class="hint">آخر ١٢ أسبوعًا</small></h3>${bars(wk,"عدد الأبيات المحفوظة في كل أسبوع من آخر ١٢ أسبوعًا","بيت في الأسبوع المنتهي بهذا اليوم")}</div>
+ <div class="dc bdc"><h3>تقويم الإنجاز <small class="hint">أيام الحفظ والمراجعة والاختبارات</small></h3>${heatHtml()}</div>
  <div class="dc bdc"><h3>نتائج الاختبارات عبر الوقت</h3>${line()}</div>
  <div class="dc bdc"><h3>إتقان الأبواب <small class="hint">متوسط نسبة الحفظ ونسبة أفضل نتيجة في اختبار الباب</small></h3>${any?"":`<p class="hint">احفظ أبياتًا أو أجرِ اختبار باب ليظهر ترتيب الأبواب.</p>`}
  <div class="mst">${srt.map((x,k)=>`<a href="#ch${x.i+1}" class="msr"><span class="mn">${ar(x.i+1)}. ${x.t}${any&&k<3&&x.s>0?' <em class="tg up">الأقوى</em>':""}${any&&k>=srt.length-3?' <em class="tg dn">يحتاج مراجعة</em>':""}</span><span class="mb"><i style="width:${x.s.toFixed(1)}%"></i></span><span class="mv">${ar(Math.round(x.s))}٪<small>حفظ ${ar(Math.round(x.m))}٪${x.q!=null?" · اختبار "+ar(Math.round(x.q))+"٪":""}</small></span></a>`).join("")}</div></div></div></div></section><div id="tip" class="tip" hidden></div>`;
@@ -1348,7 +1353,7 @@ function home(keep){renderNav(-1);
  <div class="stats"><div><b>${ar(tot)}</b><span>بيتًا</span></div><div><b>${ar(ALL.length)}</b><span>بابًا</span></div><div><b>${ar(Object.keys(st.mem||{}).length)}</b><span>محفوظ</span></div></div>
  <div class="ctas"><a class="cta" href="#ch${(st.last??0)+1}">${st.last!=null?"تابع من حيث توقفت":"ابدأ من الباب الأول"}</a><a class="cta ghost" href="#matn">استمع للمتن</a></div><p class="hlinks"><a href="#map">الخريطة الذهنية</a><a href="#rules">فهرس الأحكام</a><a href="#stats">إحصاءاتي</a><a href="#glossary">معجم المصطلحات</a><a href="#start">ابدأ من هنا</a><a href="#read">قراءة هادئة</a><a href="#notes">ملاحظاتي</a><a href="#share">شارك الموقع</a><a href="#about">عن الموقع</a><a href="#" data-rep="g">تواصل معنا</a></p><p hidden><a href="#glossary" style="color:inherit">معجم المصطلحات ←</a> &nbsp; <a href="#about" style="color:inherit">عن الموقع وطريقة الاستخدام ←</a></p></div>
  <div class="side"><div class="rw">${rosette()}</div><div class="open-verse">يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ<br>مُحَمَّدُ بْنُ الْجَزَرِيِّ الشَّافِعِي</div></div></div></section>
- ${startBanner()}<section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${sesHtml()}${certHtml()}${badgeHtml()}</div></section>
+ ${startBanner()}<section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${dchHtml()}${lvlHtml()}${sesHtml()}${certHtml()}${badgeHtml()}</div></section>
  <section class="band"><div class="wrap"><h2 style="font-family:Amiri,serif;font-size:34px">الأبواب</h2>
  ${gridHtml()}</div></section>`;
  bindDash();if(!keep)scrollTo(0,0);else{const x=app.querySelector(".srv");if(x)x.scrollIntoView({block:"nearest"})}}
@@ -1371,8 +1376,8 @@ function planHtml(){const g=st.plan||0;
  <details class="pchg"><summary>تغيير عدد أبيات الورد (${ar(g)} في اليوم)</summary>${nbox("pcn",g,"عدد أبيات الورد اليومي","pcs")}<button class="lnk" id="pch">إيقاف الخطة</button></details></div>`}
 const chDone=i=>ALL[i].v.every(v=>mem(v[0]));
 function certHtml(){const all=ALL.every((c,i)=>chDone(i));
- return `<div class="dc"><h3>الشهادات</h3><p class="hint">تظهر شهادة الباب عند حفظ كل أبياته، وشهادة المتن عند حفظه كاملًا.</p><div class="cl">${C.map((c,i)=>{const k=c.v.filter(v=>mem(v[0])).length;return `<div><span>${esc(c.t)}</span>${chDone(i)?`<button class="cta sm2" data-cert="${i}">الشهادة</button>`:`<small>${ar(k)} / ${ar(c.v.length)}</small>`}</div>`}).join("")}
- <div><span>المتن كاملًا</span>${all?`<button class="cta sm2" data-cert="-1">الشهادة</button>`:`<small>${ar(Object.keys(st.mem||{}).length)} / ${ar(ALL.reduce((a,c)=>a+c.v.length,0))}</small>`}</div></div></div>`}
+ return `<div class="dc"><h3>الشهادات</h3><p class="hint">تظهر شهادة الباب عند حفظ كل أبياته، وشهادة المتن عند حفظه كاملًا.</p><div class="cl">${C.map((c,i)=>{const k=c.v.filter(v=>mem(v[0])).length;return `<div><span>${esc(c.t)}</span>${chDone(i)?`<span class="syr" style="gap:6px"><button class="cta sm2" data-cert="${i}">الشهادة</button><button class="tbtn" data-ach="${i}">مشاركة</button></span>`:`<small>${ar(k)} / ${ar(c.v.length)}</small>`}</div>`}).join("")}
+ <div><span>المتن كاملًا</span>${all?`<span class="syr" style="gap:6px"><button class="cta sm2" data-cert="-1">الشهادة</button><button class="tbtn" data-ach="-1">مشاركة</button></span>`:`<small>${ar(Object.keys(st.mem||{}).length)} / ${ar(ALL.reduce((a,c)=>a+c.v.length,0))}</small>`}</div></div></div>`}
 function bindDash(){const d=app.querySelector(".dash");d.onkeydown=e=>{if(e.key=="Enter"&&e.target.matches(".nb input"))e.target.nextElementSibling.click()};d.onclick=e=>{const t=e.target;
  if(t.closest("#srs")){srShow=true;return home(true)}
  const sr=t.closest("[data-sr]");if(sr){srRate(sr.dataset.sr=="1");return home(true)}
@@ -1683,6 +1688,51 @@ const _route1=route;
 route=function(){const h=location.hash;document.body.classList.remove("quiet");
  if(h=="#notes")return notesPage();if(h=="#read")return readPage(0);if(h.startsWith("#read-"))return readPage(+h.slice(6));if(h=="#start")return startPage();if(h=="#share")return sharePage();
  return _route1()};
+/* ===== الدفعة الثانية: التحدي اليومي، المستويات، تقويم الإنجاز، مشاركة الإنجاز ===== */
+const DCT=["mcq","rule","cmp","gap","tf","rule","mcq"];
+function dchQ(d){const R=Math.random;Math.random=rng(d*7919+17);try{let q=null,t=DCT[d%DCT.length];for(let k=0;k<5&&!q;k++){try{q=genQ(t)}catch(e){q=null}if(!q)t="mcq"}return q}finally{Math.random=R}}
+function dchHtml(){const d=dnum(),q=dchQ(d),S=st.dch||{},done=S.d==d,str=S.s&&(S.d==d||S.d==d-1)?S.s:0;if(!q)return "";
+ return `<div class="dc" id="dchc"><div class="dch"><h3>التحدي اليومي</h3><span class="sk">${str?"🎯 "+ar(str)+" "+(str>2&&str<11?"أيام":"يوم")+" متتالية":"سؤال واحد كل يوم"}</span></div>
+ <p class="dcq${q.big?" am":""}">${q.raw?q.p:esc(q.p)}</p><div class="dco${q.big?" am":""}">${q.o.map((o,k)=>`<button data-dk="${k}"${done?" disabled":""} class="${done&&k==q.a?"ok":done&&S.k==k&&!S.ok?"bad":""}">${esc(o)}</button>`).join("")}</div>
+ ${done?`<p class="hint">${S.ok?"✅ أحسنت! ":"❌ "}${esc(q.n||"")}<br>عُد غدًا لسؤال جديد. إجاباتك الصحيحة: ${ar(S.n||0)} · أطول سلسلة: ${ar(S.b||0)}.</p>`:""}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#dchc [data-dk]");if(!b||b.disabled)return;const d=dnum(),q=dchQ(d),S=st.dch||{};if(S.d==d)return;const k=+b.dataset.dk,ok=k==q.a;
+ const s2=S.d==d-1?(S.s||0)+1:1;st.dch={d,ok,k,s:s2,b:Math.max(S.b||0,s2),n:(S.n||0)+(ok?1:0)};logT("dch",ok?100:0);save();home(true);const c=document.getElementById("dchc");if(c)c.scrollIntoView({block:"nearest"})});
+/* مستوى الطالب: من نسبة الحفظ ومتوسط أفضل نتائج اختبارات الأبواب */
+const LV=[["🌱","مبتدئ",0],["📘","متوسط",35],["🏅","متقن",75]];
+function lvlScore(){const m=memN()/TOTV()*100;const qs=C.map((c,i)=>{const b=best(i);return b==null?0:Math.min(100,b/c.q.length*100)});const q=qs.reduce((a,x)=>a+x,0)/qs.length;return {m,q,s:Math.round(m*0.6+q*0.4)}}
+function lvlHtml(){const L=lvlScore(),k=LV.reduce((a,x,i)=>L.s>=x[2]?i:a,0),nx=LV[k+1];
+ return `<div class="dc"><h3>مستواك</h3><div class="lvl"><i>${LV[k][0]}</i><div><b>${LV[k][1]}</b><p class="hint sm" style="margin:2px 0">النقاط ${ar(L.s)} من ١٠٠ · الحفظ ${ar(Math.round(L.m))}٪ · اختبارات الأبواب ${ar(Math.round(L.q))}٪</p></div></div>
+ <div class="pbar"><i style="width:${L.s}%"></i></div><div class="lvs">${LV.map((x,i)=>`<span class="${i==k?"on":""}">${x[0]} ${x[1]}</span>`).join("")}</div>
+ <p class="hint sm">${nx?`تصل إلى «${nx[1]}» عند ${ar(nx[2])} نقطة. النقاط: ٦٠٪ من نسبة حفظك و٤٠٪ من نتائج اختبارات الأبواب.`:"بلغت أعلى مستوى، بارك الله فيك."}</p></div>`}
+/* تقويم الإنجاز: آخر ٥٣ أسبوعًا */
+function heatHtml(){const D=st.days||{},R=st.rvd||{},TQ={};(st.th||[]).forEach(x=>{TQ[x[0]]=(TQ[x[0]]||0)+1});const T=dnum(),cs=12,g=3,W=innerWidth<600?26:53;
+ const dOf=n=>{const d=new Date(n*864e5);return dk(new Date(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))};
+ const wd=new Date(T*864e5).getUTCDay(),end=T+(6-((wd+1)%7));/* الأسبوع يبدأ السبت */
+ let cells="",mx=1;const V=[];for(let w=0;w<W;w++)for(let r=0;r<7;r++){const n=end-(W-1-w)*7-(6-r);if(n>T)continue;const k=dOf(n),m=D[k]||0,rv=R[k]||0,tq=TQ[n]||0,v=m+rv+tq;mx=Math.max(mx,v);V.push([w,r,n,m,rv,tq,v])}
+ const lv=v=>v<=0?0:Math.min(4,Math.ceil(v/mx*4)),op=[0,.3,.5,.75,1];const fmt=n=>{const d=new Date(n*864e5);return ar(d.getUTCDate())+"/"+ar(d.getUTCMonth()+1)+"/"+ar(d.getUTCFullYear())};
+ V.forEach(([w,r,n,m,rv,tq,v])=>{const x=w*(cs+g),y=r*(cs+g),L=lv(v);cells+=`<g class="hit" data-tip="${fmt(n)}: حفظ ${ar(m)} · مراجعة ${ar(rv)} · اختبارات ${ar(tq)}"><rect class="d" x="${x}" y="${y}" width="${cs}" height="${cs}" fill="${L?"var(--verse)":"var(--line)"}" fill-opacity="${L?op[L]:.6}"/></g>`});
+ const act=V.filter(x=>x[6]>0).length;
+ return `<svg class="chart heat" viewBox="0 0 ${W*(cs+g)} ${7*(cs+g)}" role="img" aria-label="تقويم الإنجاز: ${ar(act)} يوم نشاط في آخر سنة. الأحدث في اليمين">${cells}</svg><div class="hleg"><span>أقل</span>${op.map((o,i)=>`<i style="background:${i?"var(--verse)":"var(--line)"};opacity:${i?o:.6}"></i>`).join("")}<span>أكثر</span><span style="margin-inline-start:auto">${ar(act)} يوم نشاط ${W<53?" في آخر ستة أشهر":" في آخر سنة"} · الأحدث في اليمين</span></div>`}
+/* مشاركة الإنجاز صورةً */
+async function achImg(i){try{await Promise.all([document.fonts.load('700 80px Amiri'),document.fonts.load('400 40px Amiri')])}catch(e){}
+ const c=document.createElement("canvas");c.width=c.height=1080;const x=c.getContext("2d"),band=getComputedStyle(root).getPropertyValue("--band").trim()||"#5b1a24";
+ x.fillStyle=band.startsWith("#")?band:"#5b1a24";x.fillRect(0,0,1080,1080);x.strokeStyle="#e0b04e";x.lineWidth=6;x.strokeRect(40,40,1000,1000);x.lineWidth=2;x.strokeRect(58,58,964,964);
+ for(let k=0;k<16;k++){x.save();x.translate(540,200);x.rotate(k*Math.PI/8);x.globalAlpha=k%2?.35:.7;x.strokeRect(-60,-60,120,120);x.restore()}x.globalAlpha=1;
+ x.direction="rtl";x.textAlign="center";x.fillStyle="#e0b04e";x.font="700 64px Amiri";x.fillText(i==-2?"تقدّمي في":"الحمد لله",540,370);
+ const tot=TOTV(),m=memN(),L=lvlScore(),k=LV.reduce((a,y,j)=>L.s>=y[2]?j:a,0);
+ x.fillStyle="#fbeee6";x.font="700 70px Amiri";
+ const title=i==-1?"أتممت حفظ المقدمة الجزرية":i==-2?"حفظ المقدمة الجزرية":"أتممت حفظ باب";x.fillText(title,540,470);
+ if(i>=0){x.fillStyle="#e0b04e";x.font="700 64px Amiri";x.fillText("«"+ALL[i].t+"»",540,565)}
+ x.fillStyle="#fbeee6";x.font="400 44px Amiri";
+ const lines=[`حفظت ${m?cnt(m,"بيتًا واحدًا","بيتين","أبيات","بيتًا"):"٠ بيت"} من ${ar(tot)}`,`المستوى: ${LV[k][1]} ${LV[k][0]}`,(maxStreak()?`أطول سلسلة: ${ar(maxStreak())} يومًا`:"")].filter(Boolean);lines.forEach((t,j)=>x.fillText(t,540,(i>=0?650:600)+j*66));
+ if(st.name){x.fillStyle="#e0b04e";x.font="700 46px Amiri";x.fillText(st.name,540,880)}
+ x.fillStyle="#fbeee6";x.globalAlpha=.85;x.font="400 32px Amiri";x.fillText("شرح المقدمة الجزرية · "+location.host+location.pathname.replace(/\/$/,""),540,980);x.globalAlpha=1;
+ return await new Promise(r=>c.toBlob(r,"image/png"))}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-ach]");if(!b)return;const i=+b.dataset.ach;b.disabled=true;
+ try{const bl=await achImg(i),f=new File([bl],"injaz-aljazariyya.png",{type:"image/png"}),u=location.origin+location.pathname;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"إنجازي في المقدمة الجزرية",text:"تعلّم المقدمة الجزرية: "+u})}catch(x){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("نُزّلت صورة الإنجاز، شاركها حيث شئت.")}}
+ finally{b.disabled=false}});
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
