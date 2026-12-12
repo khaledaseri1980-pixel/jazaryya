@@ -1,5 +1,5 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v17";
+const VERSION = "v18";
 const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime";
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "audio/matn.mp3",

@@ -14,7 +14,7 @@ ALL.forEach((c,k)=>{const n=k+1,url=`${BASE}bab/${n}/`,a=c.v[0][0],b=c.v[c.v.len
  const html=`<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google-site-verification" content="fCxFxUbrWr-s9TYtRqPeAKRpP98Q_1KpqHHWgbHbL6Y">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
