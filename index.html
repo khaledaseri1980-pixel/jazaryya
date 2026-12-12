@@ -2227,6 +2227,7 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
   Object.keys(st.bm||{}).forEach(n=>{const e=document.getElementById("m"+n);if(e)e.classList.add("bmk")});return r};
  if(location.hash=="#bm")route()}
 {const S=document.getElementById("set"),N=document.getElementById("nav");let was=[];new MutationObserver(()=>{if(!S.hidden){was=[...N.querySelectorAll("a.on")];was.forEach(a=>a.classList.remove("on"))}else{if(!N.querySelector("a.on"))was.forEach(a=>a.classList.add("on"));was=[]}}).observe(S,{attributes:true,attributeFilter:["hidden"]})}
+{const pv=()=>{if(document.getElementById("vf-pv"))return;const l=document.createElement("link");l.id="vf-pv";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Scheherazade+New&family=Noto+Naskh+Arabic&display=swap&text="+encodeURIComponent("شهرزادنسخأميري");document.head.appendChild(l)};const g=document.getElementById("gb");if(g)g.addEventListener("click",pv);document.querySelectorAll("button[data-vf]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.vf;vfLoad(k);const f=VF[k];if(f&&document.fonts)document.fonts.load("20px "+f,"بيت").then(()=>{document.documentElement.style.setProperty("--vf",f)}).catch(()=>{})}))}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
