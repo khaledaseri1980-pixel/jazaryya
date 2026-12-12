@@ -184,6 +184,12 @@ body{font-size:calc(17px*var(--fs,1))}
 .act button.mem[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
 .v.playing,.ml.playing{border-color:var(--teal)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
 .v.mem-on .num{background:var(--ok);color:#fff;border-color:var(--ok)}
+#plo[aria-pressed=true]{background:#fbeee6;outline:3px solid var(--gold)}
+.exq{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.exnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.extm{font-weight:700;font-variant-numeric:tabular-nums}.extm.low{color:#c62828}
+.exr2{border-top:1px solid var(--line);padding:10px 0}.exr2 .y{color:#c62828}.exr2 .c{color:#2e7d32}.exbt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.exbt span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px}
+.opts button.sel{outline:3px solid var(--gold);background:var(--panel)}
+.vw{font-family:Amiri,serif;font-size:24px;line-height:2.1}.vw .w-ok{color:#2e7d32}.vw .w-no{color:#c62828;text-decoration:underline wavy}.mic{width:72px;height:72px;border-radius:50%;border:0;background:var(--gold);font-size:30px}.mic.on{background:#c62828;color:#fff;animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px #c628282a}}
+.xtl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:0 0 14px}
 .pl{position:fixed;inset-inline:0;bottom:0;z-index:15;background:var(--band);color:var(--bandInk);display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);box-shadow:0 -4px 16px #0004}
 .pl[hidden]{display:none}.pli{flex:1;display:flex;flex-direction:column;line-height:1.4}.pli span{font-family:Amiri,serif;font-size:18px;opacity:.95}
 .pb{width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#1d1615;font-size:18px}
@@ -398,7 +404,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
  <label class="cdl">بريدك أو رقمك (اختياري، لنرد عليك)<input id="rpc" class="srch" maxlength="100" placeholder="example@mail.com"></label>
  <div class="cda"><button class="cta" id="rps" type="submit">إرسال</button><small id="rpm2"></small></div></form></div>
 <div id="lb" class="lb" hidden onclick="this.hidden=true"><img alt=""><p></p><span>اضغط في أي مكان للإغلاق</span></div>
-<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf"><input type="checkbox" id="plf" checked> تتبّع البيت</label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="pls" class="pb" aria-label="إيقاف">■</button></div>
+<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf"><input type="checkbox" id="plf" checked> تتبّع البيت</label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="plo" class="pb" aria-label="تكرار متواصل" aria-pressed="false" title="استماع متواصل: يعيد القائمة بلا توقف" style="width:auto;padding:0 10px;font-size:16px">🔁</button><button id="pls" class="pb" aria-label="إيقاف">■</button></div>
 <button id="ssp" class="ssp" hidden aria-live="polite"></button>
 <main id="app"><p class="band">جارٍ التحميل…</p></main>
  <div class="set" id="set" hidden><div class="seth"><b>الإعدادات</b><button class="ib sm" id="setx" aria-label="إغلاق">✕</button></div>
@@ -1010,7 +1016,7 @@ function mark(n){document.querySelectorAll(".playing").forEach(e=>e.classList.re
  const el=document.getElementById("b"+n)||document.getElementById("m"+n);if(el){el.classList.add("playing");if(document.getElementById("plf").checked)el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
  document.getElementById("pln").textContent="البيت "+ar(n);const v=VT[n];document.getElementById("plt").textContent=v?v[1]+" … "+v[2]:""}
 function playList(list){const r=st.rep||1;list=list.flatMap(n=>Array(r).fill(n));Q=list;qi=0;pl.hidden=false;document.body.classList.add("playing-bar");au.currentTime=TIMES[Q[0]-1][0];mark(Q[0]);au.play().catch(()=>{});plp.textContent="⏸"}
-let gapT=0;au.addEventListener("timeupdate",()=>{if(!Q.length||gapT)return;const n=Q[qi];if(au.currentTime>=TIMES[n-1][1]){qi++;if(qi>=Q.length){au.pause();Q=[];mark(0);plp.textContent="▶";return}const m=Q[qi];if(st.gap>0){au.pause();mark(m);gapT=setTimeout(()=>{gapT=0;if(!Q.length)return;au.currentTime=TIMES[m-1][0];au.play().catch(()=>{})},st.gap*1000);return}if(m==n||Math.abs(TIMES[m-1][0]-au.currentTime)>1.5)au.currentTime=TIMES[m-1][0];mark(m)}});
+let LOOP=false;let gapT=0;au.addEventListener("timeupdate",()=>{if(!Q.length||gapT)return;const n=Q[qi];if(au.currentTime>=TIMES[n-1][1]){qi++;if(qi>=Q.length){if(LOOP&&Q.length){qi=0;au.currentTime=TIMES[Q[0]-1][0];mark(Q[0]);return}au.pause();Q=[];mark(0);plp.textContent="▶";return}const m=Q[qi];if(st.gap>0){au.pause();mark(m);gapT=setTimeout(()=>{gapT=0;if(!Q.length)return;au.currentTime=TIMES[m-1][0];au.play().catch(()=>{})},st.gap*1000);return}if(m==n||Math.abs(TIMES[m-1][0]-au.currentTime)>1.5)au.currentTime=TIMES[m-1][0];mark(m)}});
 setSpd(st.spd||1);document.getElementById("plr").onclick=()=>{setSpd(SPD[(SPD.indexOf(st.spd||1)+1)%SPD.length]);save()};document.getElementById("spg").onclick=e=>{const b=e.target.closest("[data-spd]");if(b){setSpd(+b.dataset.spd);save()}};
 plp.onclick=()=>{if(gapT){clearTimeout(gapT);gapT=0;au.pause();plp.textContent="▶";const m=Q[qi];if(m)au.currentTime=TIMES[m-1][0];return}if(au.paused){if(!Q.length)return;au.play().catch(()=>{});plp.textContent="⏸"}else{au.pause();plp.textContent="▶"}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(b)setRc(b.dataset.rc)});document.querySelectorAll("[data-rc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rc==rcId()));
@@ -1748,6 +1754,92 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"إنجازي في المقدمة الجزرية",text:"تعلّم المقدمة الجزرية: "+u})}catch(x){}}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("نُزّلت صورة الإنجاز، شاركها حيث شئت.")}}
  finally{b.disabled=false}});
+/* ===== الدفعة الثالثة: الاستماع المتواصل، وضع الامتحان، أكمل البيت سماعًا، التسميع الصوتي ===== */
+{const b=document.getElementById("plo");b.onclick=()=>{LOOP=!LOOP;b.setAttribute("aria-pressed",LOOP);toast(LOOP?"الاستماع المتواصل مفعّل: تُعاد القائمة بلا توقف، ويستمر الصوت والشاشة مطفأة.":"أُوقف الاستماع المتواصل.")}}
+/* التحكم من شاشة القفل وسماعات البلوتوث */
+if("mediaSession" in navigator){const ms=navigator.mediaSession;
+ const upd=()=>{if(!cur)return;try{ms.metadata=new MediaMetadata({title:"المقدمة الجزرية · البيت "+ar(cur),artist:RC[rcId()].n,album:"متن الجزرية",artwork:[{src:"icons/icon-512.png",sizes:"512x512",type:"image/png"}]})}catch(e){}};
+ const _mark=mark;mark=function(n){_mark(n);upd()};
+ const jump=d=>{if(!Q.length)return;qi=Math.max(0,Math.min(Q.length-1,qi+d));const m=Q[qi];clearTimeout(gapT);gapT=0;au.currentTime=TIMES[m-1][0];mark(m);au.play().catch(()=>{})};
+ try{ms.setActionHandler("play",()=>{if(Q.length){au.play().catch(()=>{});plp.textContent="⏸"}});ms.setActionHandler("pause",()=>{au.pause();plp.textContent="▶"});ms.setActionHandler("nexttrack",()=>jump(1));ms.setActionHandler("previoustrack",()=>jump(-1));ms.setActionHandler("stop",()=>document.getElementById("pls").click())}catch(e){}}
+/* أزرار الأنواع الإضافية في صفحة الاختبارات */
+const _tests=tests;tests=function(){_tests();const tl=app.querySelector(".tl");if(!tl)return;
+ tl.insertAdjacentHTML("beforebegin",`<div class="xtl"><button class="tc" data-x="exam"><b>⏱ وضع الامتحان</b><span>بوقت محدد، بلا تلميحات ولا تصحيح حتى النهاية، ثم تقرير مفصل${(st.tq||{}).exam!=null?" · أفضل نسبة "+ar(st.tq.exam)+"٪":""}</span></button><button class="tc" data-x="hm"><b>🎧 أكمل البيت سماعًا</b><span>تسمع الشطر الأول فتكمل الثاني من حفظك ثم تتحقق</span></button><button class="tc" data-x="voice"><b>🎤 التسميع الصوتي</b><span>اقرأ البيت بصوتك فيقارنه الموقع بالنص</span></button></div>`);
+ app.querySelector(".xtl").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;({exam:examSetup,hm:hmSetup,voice:voiceSetup})[b.dataset.x]()}};
+const chSel=(id,all)=>`<select id="${id}" class="srch" style="max-width:100%">${all?`<option value="-1">كل الأبواب</option>`:""}${C.map((c,i)=>`<option value="${i}"${i==(st.last??0)&&!all?" selected":""}>${ar(i+1)}. ${c.t}</option>`).join("")}</select>`;
+const numBox=(id,v,lab)=>`<label class="cdl">${lab}<div class="nb"><input type="text" id="${id}" class="srch" inputmode="numeric" autocomplete="off" value="${ar(v)}" aria-label="${lab}"></div></label>`;
+/* وضع الامتحان */
+function examSetup(){const box=document.getElementById("tq"),E=st.exm||{n:20,m:15};
+ box.innerHTML=`<div class="mq"><h3 class="tqh">⏱ وضع الامتحان</h3><p class="qp">أسئلة منوعة من كل الأبواب. لا يظهر الصواب أثناء الامتحان، ويمكنك التنقل بين الأسئلة وتغيير إجابتك قبل التسليم. ينتهي الامتحان تلقائيًا عند انتهاء الوقت.</p>
+ ${numBox("exn",E.n,"عدد الأسئلة")}${numBox("exm",E.m,"المدة بالدقائق")}<p class="eta" id="exe"></p><button class="cta" id="exs">ابدأ الامتحان</button></div>`;
+ document.getElementById("exs").onclick=()=>{const n=numIn(document.getElementById("exn").value),m=numIn(document.getElementById("exm").value),er=document.getElementById("exe");
+  if(n<1||n>200){er.innerHTML='<span class="warn">عدد الأسئلة من ١ إلى ٢٠٠.</span>';return}if(m<1||m>300){er.innerHTML='<span class="warn">المدة من دقيقة إلى ٣٠٠ دقيقة.</span>';return}st.exm={n,m};save();examRun(n,m)};box.scrollIntoView({block:"start"})}
+let exT=0;
+function examRun(N,M){const box=document.getElementById("tq");const Qs=[];let g=0;while(Qs.length<N&&g<N*5){g++;const t=pick(MIX);try{const q=genQ(t);if(q&&!Qs.some(x=>x.p==q.p)){q.t=t;Qs.push(q)}}catch(e){}}
+ const A=Array(Qs.length).fill(-1),t0=Date.now(),end=t0+M*60000;let i=0;clearInterval(exT);
+ const tl=()=>{const l=Math.max(0,(end-Date.now())/1000),el=document.getElementById("extm");if(el){el.textContent="⏱ "+mmss(l);el.classList.toggle("low",l<60)}if(l<=0)finish(true)};
+ const draw=()=>{const q=Qs[i];box.innerHTML=`<div class="mq"><div class="bar2"><h3 class="tqh">السؤال ${ar(i+1)} من ${ar(Qs.length)}</h3><span class="extm" id="extm"></span></div><p class="qp${q.big?" am":""}">${q.raw?q.p:esc(q.p)}</p><div class="opts ${q.o.length==2?"two":""} ${q.big?"am":""}">${q.o.map((o,k)=>`<button data-k="${k}" class="${A[i]==k?"sel":""}">${esc(o)}</button>`).join("")}</div>
+  <div class="exnav"><button class="tbtn" id="exp" ${i?"":"disabled"}>السابق</button><button class="tbtn" id="exn2" ${i<Qs.length-1?"":"disabled"}>التالي</button><button class="cta sm2" id="exf">تسليم الامتحان</button><small class="hint">أجبت ${ar(A.filter(x=>x>=0).length)} من ${ar(Qs.length)}</small></div></div>`;tl();
+  box.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;A[i]=+b.dataset.k;if(i<Qs.length-1){i++;draw()}else draw()};
+  document.getElementById("exp").onclick=()=>{i--;draw()};document.getElementById("exn2").onclick=()=>{i++;draw()};
+  document.getElementById("exf").onclick=e=>{const un=A.filter(x=>x<0).length;if(un&&!e.currentTarget.dataset.c){e.currentTarget.dataset.c=1;e.currentTarget.textContent=`بقي ${ar(un)} دون إجابة، اضغط للتسليم`;return}finish(false)}};
+ const finish=auto=>{clearInterval(exT);exT=0;const ok=Qs.filter((q,k)=>A[k]==q.a).length,pc=Math.round(ok/Qs.length*100),used=Math.min(M*60,(Date.now()-t0)/1000);logT("exam",pc);st.tq=st.tq||{};st.tq.exam=Math.max(st.tq.exam??0,pc);save();
+  const TN={mcq:"اختيار من متعدد",tf:"صح أو خطأ",cmp:"أكمل البيت",gap:"الكلمة الناقصة",rule:"حدّد الحكم"},by={};Qs.forEach((q,k)=>{by[q.t]=by[q.t]||[0,0];by[q.t][1]++;if(A[k]==q.a)by[q.t][0]++});
+  box.innerHTML=`<div class="mq"><h3 class="tqh">تقرير الامتحان${auto?" (انتهى الوقت)":""}</h3><p class="score">النتيجة: <b>${ar(ok)}</b> من ${ar(Qs.length)}</p><p class="hint">النسبة ${ar(pc)}٪ · الوقت المستغرق ${mmss(used)} من ${ar(M)} دقيقة · لم تُجب عن ${ar(A.filter(x=>x<0).length)}</p>
+  <div class="exbt">${Object.entries(by).map(([t,[a,b]])=>`<span>${TN[t]||t}: ${ar(a)}/${ar(b)}</span>`).join("")}</div><p class="hint">${pc>=90?"ممتاز، بارك الله فيك.":pc>=75?"جيد جدًا، راجع الأخطاء أدناه.":pc>=50?"جيد، تحتاج مراجعة الأبواب التي أخطأت فيها.":"تحتاج إلى مراجعة الأبواب ثم إعادة الامتحان."}</p>
+  <details ${pc<100?"open":""}><summary>مراجعة الأسئلة (${ar(Qs.length-ok)} خطأ)</summary>${Qs.map((q,k)=>A[k]==q.a?"":`<div class="exr2"><p class="${q.big?"am":""}">${ar(k+1)}. ${q.raw?q.p:esc(q.p)}</p><p class="y">إجابتك: ${A[k]>=0?esc(q.o[A[k]]):"لم تُجب"}</p><p class="c">الصواب: ${esc(q.o[q.a])}</p>${q.n?`<p class="hint sm">${esc(q.n)}</p>`:""}</div>`).join("")}</details>
+  <p class="exnav"><button class="tbtn" id="exa">امتحان جديد</button><button class="tbtn" id="exo">نوع آخر</button></p></div>`;
+  document.getElementById("exa").onclick=examSetup;document.getElementById("exo").onclick=tests;box.scrollIntoView({block:"start"})};
+ if(!Qs.length){box.innerHTML=`<div class="mq"><p>تعذّر توليد الأسئلة.</p></div>`;return}
+ draw();exT=setInterval(()=>{if(!document.getElementById("extm")){clearInterval(exT);exT=0;return}tl()},1000);box.scrollIntoView({block:"start"})}
+/* أكمل البيت سماعًا: يُسمع الشطر الأول من التلاوة */
+let hmStop=0;au.addEventListener("timeupdate",()=>{if(hmStop&&au.currentTime>=hmStop){au.pause();hmStop=0;const b=document.querySelector("[data-hmp].on");if(b)b.classList.remove("on")}});
+function hmPlay(a,b){document.getElementById("pls").click();Q=[];au.currentTime=a;hmStop=b;au.play().catch(()=>toast("تعذّر تشغيل التلاوة. تأكد من الاتصال أو نزّل التلاوة من الإعدادات."))}
+function hmSetup(){const box=document.getElementById("tq");
+ box.innerHTML=`<div class="mq"><h3 class="tqh">🎧 أكمل البيت سماعًا</h3><p class="qp">تسمع الشطر الأول من البيت بصوت ${RC[rcId()].n}، فتقرأ الشطر الثاني من حفظك، ثم تُظهر الجواب وتسمعه وتقيّم نفسك.</p>
+ <label class="cdl">الباب ${chSel("hmc",1)}</label>${numBox("hmn",st.hmn||10,"عدد الأبيات")}<p class="eta" id="hme"></p><button class="cta" id="hms">ابدأ</button></div>`;
+ document.getElementById("hms").onclick=()=>{const n=numIn(document.getElementById("hmn").value);if(n<1||n>109){document.getElementById("hme").innerHTML='<span class="warn">اكتب عددًا من ١ إلى ١٠٩.</span>';return}st.hmn=n;store();
+  const c=+document.getElementById("hmc").value,pool=(c<0?C.flatMap(x=>x.v):C[c].v).map(v=>v[0]);hmRun(shf(pool).slice(0,n))};box.scrollIntoView({block:"start"})}
+function hmRun(L){const box=document.getElementById("tq");let r=0,ok=0;const H=HM[rcId()]||HM.sw;
+ const step=()=>{if(r>=L.length){const pc=Math.round(ok/L.length*100);logT("hm",pc);save();box.innerHTML=`<div class="mq"><h3 class="tqh">أكمل البيت سماعًا</h3><p class="score">أكملت ${ar(ok)} من ${ar(L.length)} صحيحًا (${ar(pc)}٪)</p><button class="tbtn" id="hma">مرة أخرى</button> <button class="tbtn" id="hmo">نوع آخر</button></div>`;document.getElementById("hma").onclick=hmSetup;document.getElementById("hmo").onclick=tests;return}
+  const n=L[r],v=VT[n],[a,b]=TIMES[n-1],m=H[n-1];
+  box.innerHTML=`<div class="mq"><div class="bar2"><h3 class="tqh">البيت ${ar(r+1)} من ${ar(L.length)}</h3><span>الصحيح: ${ar(ok)}</span></div><p class="qp">استمع ثم أكمل البيت من حفظك:</p>
+  <div class="syr"><button class="cta sm2" data-hmp="1">▶ الشطر الأول</button><button class="tbtn" id="hmr">أظهر الجواب</button></div><div id="hmx" hidden><p class="srt">${NT(v[1])}<br>${NT(v[2])}</p><p class="hint sm">البيت ${ar(n)}</p><div class="syr"><button class="tbtn" data-hmp="2">▶ الشطر الثاني</button><button class="cta sm2" id="hmy">✓ أكملته صحيحًا</button><button class="tbtn" id="hmno">✗ لم أكمله</button></div></div></div>`;
+  box.querySelector('[data-hmp="1"]').onclick=e=>{e.currentTarget.classList.add("on");hmPlay(a,m)};
+  document.getElementById("hmr").onclick=()=>{document.getElementById("hmx").hidden=false;hmPlay(m,b)};
+  box.querySelector('[data-hmp="2"]').onclick=()=>hmPlay(m,b);
+  document.getElementById("hmy").onclick=()=>{ok++;r++;step()};document.getElementById("hmno").onclick=()=>{r++;step()};hmPlay(a,m)};
+ step();box.scrollIntoView({block:"start"})}
+/* التسميع الصوتي: التعرّف على الكلام في المتصفح (Web Speech API) */
+const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
+const vNorm=t=>norm(t).replace(/[^ء-ي\s]/g," ").replace(/ا(?=\s|$)/g,"ا").split(/\s+/).filter(Boolean);
+function vCompare(ref,hyp){const R=vNorm(ref),H=vNorm(hyp),n=R.length,m=H.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ const eq=(a,b)=>a==b||(a.length>3&&b.length>3&&(a.startsWith(b.slice(0,-1))||b.startsWith(a.slice(0,-1))))||a.replace(/^و/,"")==b.replace(/^و/,"");
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=eq(R[i],H[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(eq(R[i],H[j])){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return ok}
+function voiceSetup(){const box=document.getElementById("tq");
+ if(!SRc){box.innerHTML=`<div class="mq"><h3 class="tqh">🎤 التسميع الصوتي</h3><p class="qp">متصفحك لا يدعم التعرّف على الكلام. جرّبه في متصفح Chrome أو Edge على الحاسوب أو أندرويد، أو Safari على آيفون (iOS 14.5 فأحدث).</p></div>`;return}
+ box.innerHTML=`<div class="mq"><h3 class="tqh">🎤 التسميع الصوتي</h3><p class="qp">اختر الباب، ثم اضغط زر الميكروفون واقرأ البيت من حفظك، فيلوّن الموقع الكلمات التي سمعها صحيحة بالأخضر والتي لم يسمعها بالأحمر. التعرّف على الكلام تقريبي، وقد لا يلتقط بعض الكلمات الفصيحة، فاستعمله للتدريب لا للحكم النهائي.</p>
+ <label class="cdl">الباب ${chSel("vcc")}</label><button class="cta" id="vcs">ابدأ</button></div>`;
+ document.getElementById("vcs").onclick=()=>voiceRun(+document.getElementById("vcc").value,0);box.scrollIntoView({block:"start"})}
+function voiceRun(ci,k){const box=document.getElementById("tq"),c=C[ci];if(k>=c.v.length){box.innerHTML=`<div class="mq"><p class="score">أتممت تسميع الباب، بارك الله فيك.</p><button class="tbtn" id="vca">باب آخر</button></div>`;document.getElementById("vca").onclick=voiceSetup;return}
+ const v=c.v[k],ref=v[1]+" "+v[2];let rec=null,txt="",on=false;
+ box.innerHTML=`<div class="mq"><div class="bar2"><h3 class="tqh">${esc(c.t)} · البيت ${ar(v[0])}</h3><span>${ar(k+1)} من ${ar(c.v.length)}</span></div>
+ <p class="hint">اضغط الميكروفون واقرأ البيت كاملًا، ثم اضغطه مرة أخرى عند الانتهاء.</p><p class="hint sm"><button class="lnk" id="vch">تلميح: أظهر أول كلمة</button> <span id="vchx" hidden>${NT(v[1].split(" ")[0])} …</span></p>
+ <p style="text-align:center"><button class="mic" id="vmic" aria-label="ابدأ التسميع">🎤</button></p><p class="hint sm" id="vst" role="status" style="text-align:center"></p><div id="vres"></div>
+ <div class="exnav"><button class="tbtn" id="vpr" ${k?"":"disabled"}>السابق</button><button class="tbtn" id="vnx">التالي</button><button class="tbtn" data-play-v="${v[0]}">▶ استمع للبيت</button></div></div>`;
+ const mic=document.getElementById("vmic"),stt=document.getElementById("vst");
+ const show=()=>{const ok=vCompare(ref,txt),R=(NT(v[1])+" ⁂ "+NT(v[2])).split(" ");let j=0;const w=R.map(x=>{if(x=="⁂")return "<br>";const cls=ok[j++]?"w-ok":"w-no";return `<span class="${cls}">${x}</span>`}).join(" ");const pc=Math.round(ok.filter(Boolean).length/ok.length*100);
+  document.getElementById("vres").innerHTML=`<p class="vw">${w}</p><p class="score">${ar(pc)}٪ من الكلمات${pc>=90?"، أحسنت!":""}</p><p class="hint sm">ما سمعه الموقع: «${esc(txt)||"—"}»</p>`;if(pc>=90&&!mem(v[0]))document.getElementById("vres").insertAdjacentHTML("beforeend",`<p><button class="tbtn" id="vmm">✓ علّمه محفوظًا</button></p>`);const mm=document.getElementById("vmm");if(mm)mm.onclick=()=>{st.mem=st.mem||{};st.mem[v[0]]=1;logDay(1);save();mm.remove();toast("عُلّم البيت محفوظًا")};
+  logT("voice",pc);store()};
+ mic.onclick=()=>{if(on){rec&&rec.stop();return}txt="";rec=new SRc();rec.lang="ar-SA";rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  rec.onresult=e=>{let f="";for(const r of e.results)f+=r[0].transcript+" ";txt=f.trim();stt.textContent=txt};
+  rec.onerror=e=>{stt.textContent=e.error=="not-allowed"?"لم يُسمح باستخدام الميكروفون. اسمح به من إعدادات المتصفح.":e.error=="no-speech"?"لم يُسمع صوت، حاول مرة أخرى.":e.error=="network"?"التعرّف على الكلام يحتاج اتصالًا بالإنترنت.":"تعذّر التعرّف: "+e.error};
+  rec.onend=()=>{on=false;mic.classList.remove("on");mic.setAttribute("aria-label","ابدأ التسميع");if(txt)show()};
+  try{rec.start();on=true;mic.classList.add("on");mic.setAttribute("aria-label","إنهاء التسميع");stt.textContent="أستمع… اقرأ البيت"}catch(e){stt.textContent="تعذّر تشغيل الميكروفون."}};
+ document.getElementById("vch").onclick=()=>{document.getElementById("vchx").hidden=false};
+ document.getElementById("vpr").onclick=()=>{rec&&rec.abort();voiceRun(ci,k-1)};document.getElementById("vnx").onclick=()=>{rec&&rec.abort();voiceRun(ci,k+1)};
+ box.querySelector("[data-play-v]").onclick=()=>playList([v[0]]);box.scrollIntoView({block:"start"})}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
