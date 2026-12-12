@@ -1,5 +1,5 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v15";
+const VERSION = "v16";
 const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime";
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "audio/matn.mp3",
@@ -30,8 +30,10 @@ self.addEventListener("fetch", e => {
   if (url.origin === location.origin) {
     if (req.mode === "navigate") {
       /* الصفحة: من الشبكة أولًا لتصل التحديثات، ومن المخزّن دون إنترنت */
-      e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("index.html", c)); return r; })
-        .catch(() => caches.match("index.html")));
+      /* صفحات الأبواب الثابتة (bab/N/) تُخزَّن باسمها، والصفحة الرئيسية باسم index.html */
+      const home = new URL(self.registration.scope).pathname, isHome = url.pathname === home || url.pathname === home + "index.html";
+      e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(x => x.put(isHome ? "index.html" : req, c)); } return r; })
+        .catch(() => isHome ? caches.match("index.html") : caches.match(req).then(m => m || caches.match("index.html"))));
       return;
     }
     if (url.pathname.endsWith("/firebase-config.js")) {
