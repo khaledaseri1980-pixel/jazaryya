@@ -1,0 +1,56 @@
+/* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
+const VERSION = "v1";
+const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime";
+const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "audio/matn.mp3",
+   "mk/b.jpg",  "mk/d.jpg",  "mk/f.jpg",  "mk/halq.jpg",  "mk/j.jpg",  "mk/jawf.jpg",  "mk/k.jpg",  "mk/kh.jpg",  "mk/l.jpg",  "mk/m.jpg",  "mk/n.jpg",  "mk/q.jpg",  "mk/r.jpg",  "mk/s.jpg",  "mk/sh.jpg",  "mk/t.jpg",  "mk/td.jpg",  "mk/thdh.jpg",  "mk/w.jpg",  "mk/y.jpg",  "mk/zh.jpg",  "mk/zs.jpg",];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("jz-shell-") && k !== SHELL).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+/* الصوت: يُجاب على طلبات المقاطع (Range) من النسخة المخزّنة ليعمل التنقل في التلاوة دون إنترنت */
+async function rangeFrom(req, res) {
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || "");
+  if (!m) return res;
+  const buf = await res.arrayBuffer(), n = buf.byteLength;
+  const s = m[1] ? +m[1] : n - +m[2], e = m[1] && m[2] ? +m[2] : n - 1;
+  return new Response(buf.slice(s, e + 1), { status: 206, headers: {
+    "Content-Type": res.headers.get("Content-Type") || "audio/mpeg",
+    "Content-Range": `bytes ${s}-${e}/${n}`, "Content-Length": String(e - s + 1), "Accept-Ranges": "bytes" } });
+}
+
+self.addEventListener("fetch", e => {
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== "GET") return;
+  if (url.origin === location.origin) {
+    if (req.mode === "navigate") {
+      /* الصفحة: من الشبكة أولًا لتصل التحديثات، ومن المخزّن دون إنترنت */
+      e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("index.html", c)); return r; })
+        .catch(() => caches.match("index.html")));
+      return;
+    }
+    if (url.pathname.endsWith("/firebase-config.js")) {
+      e.respondWith(fetch(req).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("firebase-config.js", c)); return r; })
+        .catch(() => caches.match("firebase-config.js")));
+      return;
+    }
+    if (url.pathname.endsWith(".mp3")) {
+      e.respondWith(caches.match(url.pathname.replace(/^.*\/audio\//, "audio/"), { ignoreSearch: true })
+        .then(r => r ? rangeFrom(req, r) : fetch(req)));
+      return;
+    }
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => {
+      if (n.ok) { const c = n.clone(); caches.open(RUNTIME).then(x => x.put(req, c)); } return n; })));
+    return;
+  }
+  /* الخطوط ومكتبة Firebase: تُخزَّن عند أول تحميل */
+  if (/^(fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname) || url.href.startsWith("https://www.gstatic.com/firebasejs/")) {
+    e.respondWith(caches.match(req).then(r => r || fetch(req).then(n => {
+      if (n.ok || n.type === "opaque") { const c = n.clone(); caches.open(RUNTIME).then(x => x.put(req, c)); } return n; })));
+  }
+});
