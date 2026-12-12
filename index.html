@@ -1461,5 +1461,7 @@ addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(locatio
 route();
 }
 </script>
+<script>window.goatcounter={path:function(p){return location.pathname+location.hash}};addEventListener("hashchange",function(){var h=location.hash;if(h=="#q"||/^#g\d/.test(h))return;var g=window.goatcounter;if(g&&g.count)g.count({path:location.pathname+h})});</script>
+<script data-goatcounter="https://jazaryya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

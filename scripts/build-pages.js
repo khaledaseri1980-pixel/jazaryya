@@ -40,6 +40,7 @@ ${c.pts&&c.pts.length?`<h2>خلاصة الباب</h2><ul>${c.pts.map(p=>`<li>${p
 <nav class="pg">${k>0?`<a href="${BASE}bab/${k}/">→ ${ALL[k-1].t}</a>`:'<span></span>'}${k<ALL.length-1?`<a href="${BASE}bab/${k+2}/">${ALL[k+1].t} ←</a>`:`<a href="${BASE}">الموقع التفاعلي ←</a>`}</nav>
 </main>
 <footer><b>أبواب المقدمة الجزرية</b>${list(k)}<p>المتن للإمام محمد بن الجزري (٧٥١–٨٣٣هـ). <a href="${BASE}">شرح المقدمة الجزرية التفاعلي</a></p></footer>
+<script data-goatcounter="https://jazaryya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;fs.mkdirSync(`${R}/bab/${n}`,{recursive:true});fs.writeFileSync(`${R}/bab/${n}/index.html`,html)});
