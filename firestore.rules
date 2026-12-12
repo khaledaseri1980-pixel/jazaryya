@@ -10,7 +10,7 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['type','loc','msg','name','contact','page','at'])
         && request.resource.data.msg is string
         && request.resource.data.msg.size() >= 3 && request.resource.data.msg.size() <= 1500
-        && request.resource.data.type is string && request.resource.data.type.size() <= 60
+        && request.resource.data.type in ['خطأ في الشرح','خطأ في نص البيت أو تشكيله','خطأ في التلاوة أو توقيتها','خطأ في مثال قرآني','خطأ في سؤال اختبار','مشكلة في الموقع','اقتراح','استفسار','شكوى']
         && request.resource.data.loc is string && request.resource.data.loc.size() <= 200
         && request.resource.data.name is string && request.resource.data.name.size() <= 60
         && request.resource.data.contact is string && request.resource.data.contact.size() <= 100

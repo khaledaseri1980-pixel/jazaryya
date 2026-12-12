@@ -7,5 +7,7 @@ window.FIREBASE_CONFIG = {
   storageBucket: "jazaryya.firebasestorage.app",
   messagingSenderId: "458702354497",
   appId: "1:458702354497:web:45e6d3cc173d670f4c6ec0",
-  measurementId: "G-0HXC0JJHB6"
+  measurementId: "G-0HXC0JJHB6",
+  /* مفتاح موقع reCAPTCHA v3 لتفعيل App Check (اتركه فارغًا لتعطيله) */
+  appCheckKey: ""
 };

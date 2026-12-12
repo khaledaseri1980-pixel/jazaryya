@@ -396,7 +396,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
 <div id="cd" class="cdlg" hidden><div class="cdb"><div class="seth"><b>شهادة الإتمام</b><button class="ib sm" id="cdx" aria-label="إغلاق">✕</button></div>
  <label class="cdl">اسمك كما يظهر في الشهادة<input id="cdn" class="srch" maxlength="40" placeholder="اكتب اسمك"></label>
  <img id="cdi" alt="الشهادة"><div class="cda"><button class="cta" id="cdd" hidden>تنزيل الشهادة صورة</button><small id="cdm">أو اضغط مطولًا على الصورة لحفظها.</small></div></div></div>
-<div id="rpd" class="cdlg" hidden><form class="cdb" id="rpf"><div class="seth"><b id="rph">تواصل معنا</b><button type="button" class="ib sm" id="rpx" aria-label="إغلاق">✕</button></div>
+<div id="rpd" class="cdlg" hidden><form class="cdb" id="rpf"><input type="text" name="website" id="rphp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="seth"><b id="rph">تواصل معنا</b><button type="button" class="ib sm" id="rpx" aria-label="إغلاق">✕</button></div>
  <p class="hint" id="rpw" style="margin:0"></p>
  <label class="cdl">نوع الملاحظة<select id="rpt" class="srch"><option>خطأ في الشرح</option><option>خطأ في نص البيت أو تشكيله</option><option>خطأ في التلاوة أو توقيتها</option><option>خطأ في مثال قرآني</option><option>خطأ في سؤال اختبار</option><option>مشكلة في الموقع</option><option>اقتراح</option><option>استفسار</option><option>شكوى</option></select></label>
  <label class="cdl"><span id="rpq">رسالتك</span><textarea id="rpm" class="srch" rows="5" maxlength="1500" required placeholder="اكتب رسالتك هنا"></textarea></label>
@@ -1433,17 +1433,21 @@ document.getElementById("cdd").onclick=async()=>{const m=document.getElementById
  document.getElementById("syi").onclick=()=>{try{importCode(syt.value);syt.value="";sym.textContent="تمت الاستعادة.";applyPrefs();route()}catch(e){sym.textContent="الرمز غير صحيح."}}}
 /* الإبلاغ عن خطأ: يُرسل إلى Firestore (مجموعة feedback) ويقرؤه صاحب الموقع من لوحة Firebase */
 let fbAdd=null;
-{const d=document.getElementById("rpd"),w=document.getElementById("rpw"),m=document.getElementById("rpm"),t=document.getElementById("rpt"),ms=document.getElementById("rpm2"),sb=document.getElementById("rps");let loc="";
+{const d=document.getElementById("rpd"),w=document.getElementById("rpw"),m=document.getElementById("rpm"),t=document.getElementById("rpt"),ms=document.getElementById("rpm2"),sb=document.getElementById("rps");let loc="",t0=0;
  const where=k=>{if(k[0]=="v"){const n=+k.slice(1),ci=C.findIndex(c=>c.v.some(v=>v[0]==n));return "البيت "+ar(n)+(ci>=0?" · الباب "+ar(ci+1)+": "+C[ci].t:"")}if(k[0]=="c"){const i=+k.slice(1);return "الباب "+ar(i+1)+": "+C[i].t}return ""};
- const open=k=>{loc=where(k)||(location.hash||"#home");const g=!where(k);document.getElementById("rph").textContent=g?"تواصل معنا":"الإبلاغ عن خطأ";document.getElementById("rpq").textContent=g?"رسالتك":"ما الخطأ؟ وما الصواب إن عرفته";w.textContent=g?"لاقتراح أو استفسار أو شكوى أو خطأ وجدته. اترك بريدك إن أردت الرد.":"المكان: "+loc;if(g&&t.selectedIndex<6)t.selectedIndex=6;if(!g&&t.selectedIndex>5)t.selectedIndex=0;document.getElementById("rpn").value=document.getElementById("rpn").value||st.name||"";ms.textContent="";sb.disabled=false;d.hidden=false;setTimeout(()=>m.focus(),50)};
+ const open=k=>{t0=Date.now();loc=where(k)||(location.hash||"#home");const g=!where(k);document.getElementById("rph").textContent=g?"تواصل معنا":"الإبلاغ عن خطأ";document.getElementById("rpq").textContent=g?"رسالتك":"ما الخطأ؟ وما الصواب إن عرفته";w.textContent=g?"لاقتراح أو استفسار أو شكوى أو خطأ وجدته. اترك بريدك إن أردت الرد.":"المكان: "+loc;if(g&&t.selectedIndex<6)t.selectedIndex=6;if(!g&&t.selectedIndex>5)t.selectedIndex=0;document.getElementById("rpn").value=document.getElementById("rpn").value||st.name||"";ms.textContent="";sb.disabled=false;d.hidden=false;setTimeout(()=>m.focus(),50)};
  document.addEventListener("click",e=>{const b=e.target.closest("[data-rep]");if(!b)return;e.preventDefault();e.stopPropagation();const s=document.getElementById("set");if(s&&!s.hidden&&s.contains(b))document.getElementById("setx").click();open(b.dataset.rep)},true);
  document.getElementById("rpx").onclick=()=>{d.hidden=true};d.addEventListener("click",e=>{if(e.target==d)d.hidden=true});
  document.getElementById("rpf").onsubmit=async e=>{e.preventDefault();const msg=m.value.trim();if(msg.length<3){ms.textContent="اكتب الملاحظة أولًا.";return}
   const last=+localStorage.getItem("jzrp")||0;if(Date.now()-last<30000){ms.textContent="انتظر قليلًا قبل إرسال ملاحظة أخرى.";return}
+  /* حماية من الرسائل الآلية: حقل خفي لا يملؤه إلا البرامج، ومهلة دنيا للكتابة، وحدّ يومي لكل جهاز */
+  if(document.getElementById("rphp").value){ms.textContent="وصلت رسالتك، جزاك الله خيرًا.";return}
+  if(Date.now()-t0<4000){ms.textContent="تمهّل قليلًا ثم أرسل.";return}
+  const rd=JSON.parse(localStorage.getItem("jzrpd")||"[0,0]");if(rd[0]==dnum()&&rd[1]>=5){ms.textContent="بلغت حدّ الرسائل اليوم (٥). شكرًا لك، وأكمل غدًا.";return}
   if(!fbAdd){ms.textContent="جارٍ الاتصال…";await fbInit()}if(!fbAdd){ms.textContent="تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";return}
   sb.disabled=true;ms.textContent="جارٍ الإرسال…";
   try{await fbAdd({type:t.value,loc:loc.slice(0,200),msg:msg.slice(0,1500),name:document.getElementById("rpn").value.trim().slice(0,60),contact:document.getElementById("rpc").value.trim().slice(0,100),page:(location.hash||"#home").slice(0,60)});
-   localStorage.setItem("jzrp",Date.now());m.value="";ms.textContent="وصلت رسالتك، جزاك الله خيرًا.";setTimeout(()=>{d.hidden=true},1800)}
+   localStorage.setItem("jzrp",Date.now());localStorage.setItem("jzrpd",JSON.stringify([dnum(),(rd[0]==dnum()?rd[1]:0)+1]));m.value="";ms.textContent="وصلت رسالتك، جزاك الله خيرًا.";setTimeout(()=>{d.hidden=true},1800)}
   catch(err){sb.disabled=false;ms.textContent="تعذّر الإرسال"+(err&&err.code?" ("+err.code+")":"")+". حاول لاحقًا."}}}
 /* الحلقات ولوحة الصدارة: المعلم ينشئ حلقة برمز، ويدخل الطلاب بالرمز بعد تسجيل الدخول (Firestore: halaqat/<رمز>/members/<uid>) */
 let FB=null;
@@ -1515,7 +1519,10 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
  const fbs=document.getElementById("fbs"),fbi=document.getElementById("fbi"),fbo=document.getElementById("fbo");
  const B="https://www.gstatic.com/firebasejs/13.5.0/";
  try{const[{initializeApp},A,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
-  const fa=initializeApp(cfg),auth=A.getAuth(fa),db=F.getFirestore(fa),prov=new A.GoogleAuthProvider();
+  const fa=initializeApp(cfg);
+  /* App Check (اختياري): يمنع الطلبات الآلية من خارج الموقع. يُفعَّل بوضع مفتاح reCAPTCHA v3 في appCheckKey بملف firebase-config.js */
+  if(cfg.appCheckKey)try{const AC=await import(B+"firebase-app-check.js");AC.initializeAppCheck(fa,{provider:new AC.ReCaptchaV3Provider(cfg.appCheckKey),isTokenAutoRefreshEnabled:true})}catch(e){}
+  const auth=A.getAuth(fa),db=F.getFirestore(fa),prov=new A.GoogleAuthProvider();
   FB={F,db,auth};fbAdd=d=>F.addDoc(F.collection(db,"feedback"),{...d,at:F.serverTimestamp()});
   const fbr=document.getElementById("fbr"),fbw=document.getElementById("fbw");
   const ERR={"auth/unauthorized-domain":"هذا النطاق غير مصرّح به في Firebase. أضف khaledaseri1980-pixel.github.io في Authentication ← Settings ← Authorized domains.","auth/operation-not-allowed":"الدخول بحساب Google غير مفعّل في Firebase (Authentication ← Sign-in method).","auth/popup-blocked":"المتصفح منع نافذة الدخول.","auth/popup-closed-by-user":"أُغلقت نافذة الدخول قبل إتمامه.","auth/cancelled-popup-request":"أُلغيت محاولة الدخول.","auth/network-request-failed":"تعذّر الاتصال بالإنترنت.","auth/web-storage-unsupported":"المتصفح يمنع التخزين اللازم للدخول.","auth/operation-not-supported-in-this-environment":"هذا المتصفح لا يدعم الدخول.","auth/internal-error":"خطأ داخلي في الدخول."};
