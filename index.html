@@ -282,6 +282,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
 .bd.off{opacity:.4;filter:grayscale(1)}.bd small{opacity:.8}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#5c1a24;color:#fbeee6;padding:10px 16px;border-radius:12px;z-index:99;box-shadow:0 6px 20px #0004;max-width:90vw}
 [data-theme=dark] .exa,[data-theme=dark] .gli{background:#ffffff0a}
+.srt{font-family:Amiri,serif;font-size:1.35em;line-height:2;margin:8px 0;text-align:center}.srh{opacity:.5;font-size:.7em;font-family:inherit}
 </style>
 </head>
 <body>
@@ -295,11 +296,12 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;text-align:ce
  <label class="cdl">اسمك كما يظهر في الشهادة<input id="cdn" class="srch" maxlength="40" placeholder="اكتب اسمك"></label>
  <img id="cdi" alt="الشهادة"><div class="cda"><button class="cta" id="cdd" hidden>تنزيل الشهادة صورة</button><small id="cdm">أو اضغط مطولًا على الصورة لحفظها.</small></div></div></div>
 <div id="lb" class="lb" hidden onclick="this.hidden=true"><img alt=""><p></p><span>اضغط في أي مكان للإغلاق</span></div>
-<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf"><input type="checkbox" id="plf" checked> تتبّع البيت</label><button id="pls" class="pb" aria-label="إيقاف">■</button></div>
+<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf"><input type="checkbox" id="plf" checked> تتبّع البيت</label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="pls" class="pb" aria-label="إيقاف">■</button></div>
 <main id="app"><p class="band">جارٍ التحميل…</p></main>
  <div class="set" id="set" hidden><div class="seth"><b>الإعدادات</b><button class="ib sm" id="setx" aria-label="إغلاق">✕</button></div>
   <div class="srow2"><span>المظهر</span><div class="seg" id="thg"><button data-th="light">نهاري</button><button data-th="auto">تلقائي</button><button data-th="dark">ليلي</button></div></div>
   <div class="srow2"><span>حجم الخط</span><div class="seg"><button id="fsm" aria-label="تصغير الخط">أ−</button><b id="fsv">١٠٠٪</b><button id="fsp" aria-label="تكبير الخط">أ+</button></div></div>
+  <div class="srow2"><span>سرعة تلاوة الأبيات</span><div class="seg" id="spg"><button data-spd="0.5">٠٫٥</button><button data-spd="0.75">٠٫٧٥</button><button data-spd="1">١</button><button data-spd="1.25">١٫٢٥</button><button data-spd="1.5">١٫٥</button></div></div>
   <div class="srow2"><span>تقدّمك</span><small id="prog"></small></div>
   <div class="srow2"><span>الموقع</span><a class="tbtn" id="abl" href="#about" style="text-decoration:none;display:inline-flex;align-items:center">عن الموقع وطريقة الاستخدام</a></div>
   <div class="srow2"><span>المعجم</span><a class="tbtn" id="gll" href="#glossary" style="text-decoration:none;display:inline-flex;align-items:center">معجم المصطلحات</a></div>
@@ -643,7 +645,7 @@ let st={};try{st=JSON.parse(localStorage.getItem("jz")||"{}")}catch(e){}
 let push=()=>{};const store=()=>{try{localStorage.setItem("jz",JSON.stringify(st))}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln"];
+const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn"];
 const exportCode=()=>{const o=snapObj();return "JZ1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 const importCode=c=>{const t=c.trim().replace(/^JZ1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1)throw 0;merge(o);save()};
 const merge=o=>{
@@ -651,7 +653,8 @@ const merge=o=>{
  st.days=st.days||{};for(const[k,v]of Object.entries(o.days||{}))if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)&&+v>=0)st.days[k]=Math.max(st.days[k]||0,+v);
  for(const k of["q","tq"]){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]||{}))if(typeof b=="number")st[k][a]=Math.max(st[k][a]??0,b)}
  if(Number.isInteger(o.plan))st.plan=o.plan;if(Number.isInteger(o.last))st.last=o.last;if(typeof o.name=="string")st.name=o.name.slice(0,40);
- for(const k of["rep","tj","theme","fs","alln"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k]};
+ if(Number.isFinite(o.srn))st.srn=Math.max(st.srn||0,o.srn);if(o.sr&&typeof o.sr=="object"){st.sr=st.sr||{};for(const[k,v]of Object.entries(o.sr))if(Array.isArray(v)&&v.length==2&&v.every(Number.isFinite)&&(!st.sr[k]||v[0]>st.sr[k][0]))st.sr[k]=v}
+ for(const k of["rep","tj","theme","fs","alln","spd"])if(o[k]!=null&&typeof o[k]!="object")st[k]=o[k]};
 const snapObj=()=>{const o={v:1};KEYS.forEach(k=>{if(st[k]!=null)o[k]=st[k]});if(o.mem)o.mem=Object.keys(o.mem).map(Number);return o};
 const dk=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const logDay=x=>{st.days=st.days||{};const k=dk(new Date());st.days[k]=Math.max(0,(st.days[k]||0)+x)};
@@ -812,12 +815,16 @@ const tg=(btn,pan,f)=>{const b=document.getElementById(btn),p=document.getElemen
 tg("gb","set");document.getElementById("gll").onclick=document.getElementById("abl").onclick=()=>{document.getElementById("set").hidden=true;document.getElementById("gb").setAttribute("aria-expanded",false)};document.getElementById("setx").onclick=()=>{document.getElementById("set").hidden=true;document.getElementById("gb").setAttribute("aria-expanded",false)};tg("sb","srow",()=>document.getElementById("q1").focus());
 /* المشغل */
 const au=new Audio("audio/matn.mp3");au.preload="none";
+const SPD=[0.5,0.75,1,1.25,1.5];const spdL=v=>ar(String(v).replace(".","٫"))+"×";
+function setSpd(v){if(!SPD.includes(v))v=1;st.spd=v;au.defaultPlaybackRate=v;au.playbackRate=v;const b=document.getElementById("plr");if(b)b.textContent=spdL(v);document.querySelectorAll("[data-spd]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.spd==v))}
+au.addEventListener("play",()=>{au.playbackRate=st.spd||1});
 const pl=document.getElementById("pl"),plp=document.getElementById("plp");let Q=[],qi=0,cur=0;
 function mark(n){document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"));cur=n;if(!n)return;
  const el=document.getElementById("b"+n)||document.getElementById("m"+n);if(el){el.classList.add("playing");if(document.getElementById("plf").checked)el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
  document.getElementById("pln").textContent="البيت "+ar(n);const v=VT[n];document.getElementById("plt").textContent=v?v[1]+" … "+v[2]:""}
 function playList(list){const r=st.rep||1;list=list.flatMap(n=>Array(r).fill(n));Q=list;qi=0;pl.hidden=false;document.body.classList.add("playing-bar");au.currentTime=TIMES[Q[0]-1][0];mark(Q[0]);au.play().catch(()=>{});plp.textContent="⏸"}
 au.addEventListener("timeupdate",()=>{if(!Q.length)return;const n=Q[qi];if(au.currentTime>=TIMES[n-1][1]){qi++;if(qi>=Q.length){au.pause();Q=[];mark(0);plp.textContent="▶";return}const m=Q[qi];if(m==n||Math.abs(TIMES[m-1][0]-au.currentTime)>1.5)au.currentTime=TIMES[m-1][0];mark(m)}});
+setSpd(st.spd||1);document.getElementById("plr").onclick=()=>{setSpd(SPD[(SPD.indexOf(st.spd||1)+1)%SPD.length]);save()};document.getElementById("spg").onclick=e=>{const b=e.target.closest("[data-spd]");if(b){setSpd(+b.dataset.spd);save()}};
 plp.onclick=()=>{if(au.paused){if(!Q.length)return;au.play().catch(()=>{});plp.textContent="⏸"}else{au.pause();plp.textContent="▶"}};
 document.getElementById("pls").onclick=()=>{au.pause();Q=[];mark(0);pl.hidden=true;document.body.classList.remove("playing-bar")};
 /* البحث */
@@ -906,7 +913,7 @@ function exHtml(i){const R=EX[i];if(!R)return "";
 const ayAu=new Audio();ayAu.preload="none";let ayBtn=null;
 const AYR=["Husary_128kbps","Husary_64kbps","Alafasy_128kbps"];
 function playAyah(b){if(ayBtn){ayBtn.textContent="▶"}if(ayBtn==b&&!ayAu.paused){ayAu.pause();ayBtn=null;return}
- try{au.pause()}catch(e){}ayBtn=b;b.textContent="⏸";let k=0;const go=()=>{ayAu.src=`https://everyayah.com/data/${AYR[k]}/${b.dataset.ay}.mp3`;ayAu.play().catch(()=>{})};
+ try{au.pause()}catch(e){}ayBtn=b;b.textContent="⏸";let k=0;const go=()=>{ayAu.playbackRate=1;ayAu.src=`https://everyayah.com/data/${AYR[k]}/${b.dataset.ay}.mp3`;ayAu.play().catch(()=>{})};
  ayAu.onerror=()=>{if(++k<AYR.length)go();else{b.textContent="▶";toast("تعذّر تشغيل الآية، تأكد من الاتصال بالإنترنت")}};ayAu.onended=()=>{b.textContent="▶";ayBtn=null};go()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ay]");if(b)playAyah(b)});
 /* معجم المصطلحات */
@@ -920,13 +927,29 @@ function glossary(){renderNav(-7);const G=GL(),L=t=>strip(t).replace(/^ال/,"")
   document.getElementById("glb").innerHTML=h||`<p class="hint">لا نتائج.</p>`;document.getElementById("gls").innerHTML=ls.map(l=>`<a href="#gl-${l}" data-gl="${l}">${l}</a>`).join("")};
  draw("");document.getElementById("gq").oninput=e=>draw(e.target.value);
  document.getElementById("gls").onclick=e=>{const a=e.target.closest("[data-gl]");if(a){e.preventDefault();document.getElementById("gl-"+a.dataset.gl).scrollIntoView({behavior:"smooth"})}};scrollTo(0,0)}
+/* المراجعة المتباعدة: بعد يوم، ثم ٣ أيام، ثم أسبوع، ثم أسبوعين، ثم شهر، ثم شهرين */
+const SRI=[1,3,7,14,30,60];
+const dnum=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const vByN=n=>{for(let i=0;i<C.length;i++){const v=C[i].v.find(x=>x[0]==n);if(v)return [v,i]}return [null,-1]};
+function srDue(){st.sr=st.sr||{};const t=dnum();let ch=0;for(const n of Object.keys(st.mem||{}))if(!st.sr[n]){st.sr[n]=[t+1,0];ch=1}for(const n of Object.keys(st.sr))if(!(st.mem||{})[n]){delete st.sr[n];ch=1}if(ch)store();
+ return Object.entries(st.sr).filter(([,v])=>v[0]<=t).map(([n])=>+n).sort((a,b)=>a-b)}
+let srShow=false;
+function srHtml(){const D=srDue(),T=Object.keys(st.sr||{}).length;
+ if(!T)return `<div class="dc"><h3>مراجعة اليوم</h3><p class="hint">كل بيت تحفظه يعود إليك للمراجعة بعد يوم، ثم ٣ أيام، ثم أسبوع، ثم أسبوعين، ثم شهر، بحسب تقييمك.</p></div>`;
+ if(!D.length){const nx=Math.min(...Object.values(st.sr).map(v=>v[0]))-dnum();return `<div class="dc"><h3>مراجعة اليوم</h3><p class="hint">لا مراجعة اليوم. أحسنت!${nx==1?" المراجعة القادمة غدًا.":nx==2?" المراجعة القادمة بعد يومين.":nx>2?` المراجعة القادمة بعد ${ar(nx)} ${nx<11?"أيام":"يومًا"}.`:""}</p><p class="hint sm">عدد الأبيات في جدول المراجعة: ${ar(T)}</p></div>`}
+ const n=D[0],[v,i]=vByN(n);if(!v){delete st.sr[n];store();return srHtml()}
+ return `<div class="dc srv"><div class="dch"><h3>مراجعة اليوم</h3><span class="sk">بقي ${ar(D.length)}</span></div>
+ <p class="hint sm">الباب ${ar(i+1)}: ${esc(C[i].t)} · البيت ${ar(n)}</p>
+ <p class="srt">${v[1]}<br>${srShow?v[2]:`<span class="srh">اقرأ الشطر الثاني من حفظك</span>`}</p>
+ ${srShow?`<div class="syr"><button class="cta sm2" data-sr="1">سهل</button><button class="cta ghost sm2" data-sr="0">صعب</button><button class="tbtn" data-srp="${n}">▶ استمع</button></div><p class="hint sm">«سهل» يؤخّر المراجعة إلى ${ar(SRI[Math.min((st.sr[n][1]||0)+1,SRI.length-1)])} أيام، و«صعب» يعيده غدًا.</p>`:`<div class="syr"><button class="cta sm2" id="srs">أظهر الشطر الثاني</button><button class="tbtn" data-srp="${n}">▶ استمع</button></div>`}</div>`}
+function srRate(easy){const D=srDue();if(!D.length)return;const n=D[0],e=st.sr[n],t=dnum();if(easy){const k=Math.min((e[1]||0)+1,SRI.length-1);st.sr[n]=[t+SRI[k],k]}else st.sr[n]=[t+1,0];st.srn=(st.srn||0)+1;srShow=false;save()}
 /* الأوسمة */
 const memN=()=>Object.keys(st.mem||{}).length;
 const BADGES=[["b1","🌱","البداية","احفظ أول بيت",()=>memN()>=1],["b25","📜","ربع المتن","احفظ ٢٥ بيتًا",()=>memN()>=25],["b54","📖","نصف المتن","احفظ ٥٤ بيتًا",()=>memN()>=54],["ball","👑","حافظ المقدمة","احفظ المتن كاملًا",()=>ALL.every((c,i)=>chDone(i))],
  ["c1","🏅","حافظ باب","احفظ بابًا كاملًا",()=>ALL.some((c,i)=>chDone(i))],["c5","🎖️","خمسة أبواب","احفظ خمسة أبواب كاملة",()=>ALL.filter((c,i)=>chDone(i)).length>=5],
  ["s3","🔥","ثلاثة أيام","أتمّ وردك ٣ أيام متتالية",()=>maxStreak()>=3],["s7","⚡","أسبوع متواصل","أتمّ وردك ٧ أيام متتالية",()=>maxStreak()>=7],["s30","🌙","شهر متواصل","أتمّ وردك ٣٠ يومًا متتالية",()=>maxStreak()>=30],
  ["q1","💯","علامة كاملة","أجب عن كل أسئلة اختبار باب",()=>C.some((c,i)=>best(i)===c.q.length)],["qa","🎓","كل الأبواب","انجح في اختبارات الأبواب كلها",()=>C.every((c,i)=>done(i))],
- ["qt","🧩","المتنوع","جرّب أنواع الاختبارات السبعة",()=>TT.slice(1).every(t=>(st.tq||{})[t[0]]!=null)],["qs","🏆","الشامل الكامل","احصل على ١٠٠٪ في الاختبار الشامل",()=>(st.tq||{}).all===100]];
+ ["qt","🧩","المتنوع","جرّب أنواع الاختبارات السبعة",()=>TT.slice(1).every(t=>(st.tq||{})[t[0]]!=null)],["sr","🔁","المراجِع","راجع ٥٠ بيتًا في المراجعة المتباعدة",()=>(st.srn||0)>=50],["qs","🏆","الشامل الكامل","احصل على ١٠٠٪ في الاختبار الشامل",()=>(st.tq||{}).all===100]];
 function maxStreak(){const g=st.plan||0,D=st.days||{};if(!g)return 0;const ks=Object.keys(D).filter(k=>D[k]>=g).map(k=>{const[a,b,c]=k.split("-").map(Number);return Date.UTC(a,b-1,c)/864e5}).sort((a,b)=>a-b);let m=0,r=0,p=null;for(const x of ks){r=p!=null&&x-p==1?r+1:1;m=Math.max(m,r);p=x}return m}
 const earned=()=>BADGES.filter(b=>{try{return b[4]()}catch(e){return false}});
 function badgeHtml(){const E=new Set(earned().map(b=>b[0]));return `<div class="dc bdc"><h3>الأوسمة <small class="hint">${ar(E.size)} من ${ar(BADGES.length)}</small></h3><div class="bdg">${BADGES.map(([id,ic,t,d])=>`<div class="bd${E.has(id)?"":" off"}" title="${d}"><i>${ic}</i><b>${t}</b><small>${d}</small></div>`).join("")}</div></div>`}
@@ -964,22 +987,24 @@ function about(){renderNav(-6);const tot=ALL.reduce((a,c)=>a+c.v.length,0),sl=AL
  <li><b>المتن:</b> من تبويب «المتن» تستمع للمنظومة كاملة ويتتبّعها الموقع بيتًا بيتًا.</li>
  <li><b>الاختبارات:</b> سبعة أنواع، والاختبار الشامل بعدد الأسئلة الذي تختاره، وتُحفظ أفضل نتائجك.</li>
  <li><b>خطة الحفظ:</b> في الرئيسية تختار عدد الأبيات اليومية فيظهر وردك وسلسلة أيامك، وعند إتمام باب تحصل على شهادة.</li>
+ <li><b>المراجعة المتباعدة:</b> كل بيت تحفظه يعود إليك في «مراجعة اليوم» بعد يوم، ثم ٣ أيام، ثم أسبوع، ثم أسبوعين، ثم شهر. «سهل» يطيل المدة، و«صعب» يعيده غدًا.</li>
+ <li><b>سرعة التلاوة:</b> من الإعدادات أو زر السرعة في شريط التشغيل، وتخص أبيات المتن فقط، أما الآيات فتُتلى بسرعتها الطبيعية.</li>
  <li><b>الأوسمة:</b> تظهر في الرئيسية وتحصل عليها بالحفظ والسلاسل اليومية والاختبارات.</li>
  <li><b>التذكير:</b> من الإعدادات تختار وقت وردك، فيظهر تنبيه ما دام الموقع أو التطبيق مفتوحًا، أو تضيفه إلى تقويم جهازك فيذكّرك كل يوم.</li>
  <li><b>الإعدادات:</b> المظهر النهاري والليلي، وحجم الخط، ونقل تقدّمك إلى جهاز آخر برمز تنسخه ثم تستعيده هناك.</li>
  <li><b>التثبيت:</b> يمكن تثبيت الموقع على الجوال أو الحاسوب من قائمة المتصفح («إضافة إلى الشاشة الرئيسية» أو «تثبيت»)، ويعمل بعدها دون إنترنت.</li></ul></div>
  <p><a class="cta" href="#home">العودة إلى الرئيسية</a></p></div></section>`;scrollTo(0,0)}
-function home(){renderNav(-1);
+function home(keep){renderNav(-1);
  const tot=ALL.reduce((a,c)=>a+c.v.length,0);
  app.innerHTML=`<section class="hero band"><div class="wrap"><div><h1>شرح المقدمة الجزرية</h1>
  <p>متن ابن الجزري بيتًا بيتًا، مع الشرح والتلاوة بصوت الشيخ أيمن سويد، والحفظ والاختبارات.</p>
  <div class="stats"><div><b>${ar(tot)}</b><span>بيتًا</span></div><div><b>${ar(ALL.length)}</b><span>بابًا</span></div><div><b>${ar(Object.keys(st.mem||{}).length)}</b><span>محفوظ</span></div></div>
  <div class="ctas"><a class="cta" href="#ch${(st.last??0)+1}">${st.last!=null?"تابع من حيث توقفت":"ابدأ من الباب الأول"}</a><a class="cta ghost" href="#matn">استمع للمتن</a></div><p style="margin:14px 0 0"><a href="#glossary" style="color:inherit">معجم المصطلحات ←</a> &nbsp; <a href="#about" style="color:inherit">عن الموقع وطريقة الاستخدام ←</a></p></div>
  <div class="side"><div class="rw">${rosette()}</div><div class="open-verse">يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ<br>مُحَمَّدُ بْنُ الْجَزَرِيِّ الشَّافِعِي</div></div></div></section>
- <section class="band"><div class="wrap dash">${planHtml()}${certHtml()}${badgeHtml()}</div></section>
+ <section class="band"><div class="wrap dash">${planHtml()}${srHtml()}${certHtml()}${badgeHtml()}</div></section>
  <section class="band"><div class="wrap"><h2 style="font-family:Amiri,serif;font-size:34px">الأبواب</h2>
  ${gridHtml()}</div></section>`;
- bindDash();scrollTo(0,0)}
+ bindDash();if(!keep)scrollTo(0,0);else{const x=app.querySelector(".srv");if(x)x.scrollIntoView({block:"nearest"})}}
 function streak(){const g=st.plan||0,D=st.days||{};if(!g)return 0;let d=new Date(),n=0;if((D[dk(d)]||0)<g)d.setDate(d.getDate()-1);while((D[dk(d)]||0)>=g){n++;d.setDate(d.getDate()-1)}return n}
 function planHtml(){const g=st.plan||0;
  if(!g)return `<div class="dc"><h3>خطة الحفظ اليومية</h3><p class="hint">كم بيتًا تحفظ في اليوم؟</p><div class="seg pg">${[1,2,3,5].map(n=>`<button data-plan="${n}">${ar(n)}</button>`).join("")}</div><div class="pcu"><input type="number" id="pcn" class="srch" inputmode="numeric" min="1" max="107" placeholder="أو اكتب عددًا" aria-label="عدد الأبيات في اليوم"><button class="tbtn" id="pcs">اعتمد</button></div></div>`;
@@ -993,6 +1018,9 @@ function certHtml(){const all=ALL.every((c,i)=>chDone(i));
  return `<div class="dc"><h3>الشهادات</h3><p class="hint">تظهر شهادة الباب عند حفظ كل أبياته، وشهادة المتن عند حفظه كاملًا.</p><div class="cl">${C.map((c,i)=>{const k=c.v.filter(v=>mem(v[0])).length;return `<div><span>${esc(c.t)}</span>${chDone(i)?`<button class="cta sm2" data-cert="${i}">الشهادة</button>`:`<small>${ar(k)} / ${ar(c.v.length)}</small>`}</div>`}).join("")}
  <div><span>المتن كاملًا</span>${all?`<button class="cta sm2" data-cert="-1">الشهادة</button>`:`<small>${ar(Object.keys(st.mem||{}).length)} / ${ar(ALL.reduce((a,c)=>a+c.v.length,0))}</small>`}</div></div></div>`}
 function bindDash(){const d=app.querySelector(".dash");d.onclick=e=>{const t=e.target;
+ if(t.closest("#srs")){srShow=true;return home(true)}
+ const sr=t.closest("[data-sr]");if(sr){srRate(sr.dataset.sr=="1");return home(true)}
+ const sp=t.closest("[data-srp]");if(sp){playList([+sp.dataset.srp]);return}
  const p=t.closest("[data-plan]");if(p){st.plan=+p.dataset.plan;save();return home()}
  if(t.closest("#pcs")){const n=Math.round(+document.getElementById("pcn").value);if(n>=1&&n<=107){st.plan=n;save();return home()}document.getElementById("pcn").focus();return}
  if(t.closest("#pch")){delete st.plan;save();return home()}
@@ -1088,7 +1116,7 @@ function bindChapter(i){const c=C[i],vs=document.getElementById("vs");
  vs.addEventListener("click",e=>{const b=e.target.closest(".vb");if(!b)return;const v=b.parentElement;const o=v.classList.toggle("open");v.classList.toggle("show",o);b.setAttribute("aria-expanded",o)});
  vs.addEventListener("click",e=>{const sb=e.target.closest("[data-share]");if(sb){shareVerse(+sb.dataset.share);return}const sp=e.target.closest(".shp button");if(sp){sp.dataset.do=="copy"?copyVerse(+sp.closest(".v").id.slice(1),sp):0;return}});
  vs.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){playList([+p.dataset.play]);return}
-  const m=e.target.closest("[data-mem]");if(m){const n=+m.dataset.mem;st.mem=st.mem||{};if(st.mem[n])delete st.mem[n];else st.mem[n]=1;logDay(st.mem[n]?1:-1);save();m.setAttribute("aria-pressed",mem(n));document.getElementById("b"+n).classList.toggle("mem-on",mem(n));document.getElementById("mc").textContent=memTxt(c)}});
+  const m=e.target.closest("[data-mem]");if(m){const n=+m.dataset.mem;st.mem=st.mem||{};if(st.mem[n]){delete st.mem[n];if(st.sr)delete st.sr[n]}else st.mem[n]=1;logDay(st.mem[n]?1:-1);save();m.setAttribute("aria-pressed",mem(n));document.getElementById("b"+n).classList.toggle("mem-on",mem(n));document.getElementById("mc").textContent=memTxt(c)}});
  document.getElementById("lc").onclick=()=>playList(c.v.map(v=>v[0]));
  if(cur)mark(cur);
  const setH=m=>{st.hifz=st.hifz==m?0:m;save();document.getElementById("hz").setAttribute("aria-pressed",st.hifz==1);document.getElementById("ts").setAttribute("aria-pressed",st.hifz==2);vs.classList.toggle("hifz",st.hifz==1);vs.classList.toggle("tasmi",st.hifz==2);vs.querySelectorAll(".v").forEach(v=>v.classList.remove("show","open"))};
