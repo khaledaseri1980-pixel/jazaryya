@@ -1,11 +1,11 @@
-/* المزامنة بين الأجهزة: ضع هنا firebaseConfig من مشروع Firebase لتفعيلها.
-   ما دامت القيمة null تبقى المزامنة معطّلة ويبقى رمز النسخ والاستعادة متاحًا. */
-window.FIREBASE_CONFIG = null;
-/* مثال:
+/* المزامنة بين الأجهزة عبر Firebase (تسجيل الدخول بحساب Google وحفظ التقدّم في Firestore).
+   هذه القيم عامة بطبيعتها في تطبيقات الويب، والحماية تأتي من قواعد Firestore (firestore.rules). */
 window.FIREBASE_CONFIG = {
-  apiKey: "...",
-  authDomain: "xxx.firebaseapp.com",
-  projectId: "xxx",
-  appId: "..."
+  apiKey: "AIzaSyDSiNK3AjycrMQwGEE_M7fne1Az8rILMo8",
+  authDomain: "jazaryya.firebaseapp.com",
+  projectId: "jazaryya",
+  storageBucket: "jazaryya.firebasestorage.app",
+  messagingSenderId: "458702354497",
+  appId: "1:458702354497:web:45e6d3cc173d670f4c6ec0",
+  measurementId: "G-0HXC0JJHB6"
 };
-*/
