@@ -271,6 +271,19 @@ body{padding-bottom:64px}body.playing-bar{padding-bottom:140px}
 .rpl{background:none;border:0;color:var(--gold);font:inherit;font-size:14px;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.chhead .rpl{display:block}
 #rpf .srch{width:100%;box-sizing:border-box;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px}#rpf textarea{resize:vertical;min-height:110px;line-height:1.7}.cdb .srch::placeholder{color:var(--mute)}.cdb .ib{color:var(--ink);border-color:var(--line);background:transparent}
 .vnote{margin:8px 0 0}.vnote summary{cursor:pointer;font-size:14px;color:var(--gold)}.vnote textarea{width:100%;box-sizing:border-box;border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;margin-top:6px;resize:vertical}
+/* الحاسوب: التنقل في شريط علوي ثابت بدل الشريط السفلي */
+@media(min-width:1024px){
+ header{position:sticky;top:0;z-index:15;box-shadow:0 2px 12px #0003}
+ nav.chs{top:var(--hh,60px)}
+ nav.tabs{top:0;bottom:auto;inset-inline:auto;inset-inline-end:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px) + 56px);height:var(--hh,60px);display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;z-index:16}
+ nav.tabs a,nav.tabs button{flex-direction:row;gap:7px;min-height:42px;padding:0 14px;border-radius:999px;font-size:15px;color:#fbeee6d9}
+ nav.tabs a:hover,nav.tabs button:hover{background:#ffffff14;color:#fff}
+ nav.tabs .on,nav.tabs button[aria-expanded=true]{background:#ffffff1a}
+ nav.tabs svg{width:19px;height:19px}
+ body{padding-bottom:0}body.playing-bar{padding-bottom:80px}
+ .pl{bottom:0!important}
+ .set{bottom:auto;top:calc(var(--hh,60px) + 8px);inset-inline:auto;inset-inline-end:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px));width:440px;border-radius:18px!important;max-height:calc(100vh - 90px)}
+}
 body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none!important}body.quiet{padding-bottom:0!important}
 .qr-top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.qr-top select{font:inherit;max-width:60vw}.qr-top .seg button{color:var(--ink);border:1px solid var(--line);background:var(--panel);min-width:40px;min-height:36px;border-radius:10px}.qr-top a{white-space:nowrap}body.quiet .ssp{top:auto;bottom:16px}
 .qread{max-width:760px;margin:0 auto;padding:24px 18px 80px;text-align:center}.qread h2{font-family:Amiri,serif;color:var(--verse);font-size:30px;margin:28px 0 14px}.qread p{font-family:var(--vf),Amiri,serif;font-size:calc(26px*var(--fs,1));line-height:2.1;margin:0 0 18px;color:var(--ink)}.qread p span{display:block}.qread p small{font-family:inherit;font-size:14px;color:var(--mute)}
@@ -1547,6 +1560,7 @@ if(fbCfg&&fbCfg.apiKey){
   catch(e){m.textContent="تعذّر التنزيل. تحقق من الاتصال ثم أعد المحاولة."}b.disabled=false};
  rm.onclick=async()=>{for(const k of await caches.keys())await (await caches.open(k)).delete(U);chk()};
  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-rc]"))setTimeout(chk,0)});chk()}
+{const hd=document.querySelector("header .top"),f=()=>document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px");f();addEventListener("resize",f)}
 /* تطبيق قابل للتثبيت ويعمل دون إنترنت */
 if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 {let ev=null;const r=document.getElementById("insr");addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;r.hidden=false});
