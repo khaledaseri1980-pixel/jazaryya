@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="الجزرية">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "شرح المقدمة الجزرية", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/", "inLanguage": "ar", "description": "شرح المقدمة الجزرية في التجويد للإمام ابن الجزري: ١٠٩ أبيات مشكولة في ١٥ بابًا، مع شرح كل بيت، وتلاوة الشيخ أيمن سويد، وأمثلة قرآنية، واختبارات، وخطة حفظ ومراجعة."}, {"@context": "https://schema.org", "@type": "Course", "name": "شرح المقدمة الجزرية في التجويد", "description": "شرح المقدمة الجزرية في التجويد للإمام ابن الجزري: ١٠٩ أبيات مشكولة في ١٥ بابًا، مع شرح كل بيت، وتلاوة الشيخ أيمن سويد، وأمثلة قرآنية، واختبارات، وخطة حفظ ومراجعة.", "inLanguage": "ar", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "شرح المقدمة الجزرية", "sameAs": "https://khaledaseri1980-pixel.github.io/jazaryya/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10H"}, "about": ["التجويد", "المقدمة الجزرية", "ابن الجزري", "مخارج الحروف", "صفات الحروف"], "hasPart": [{"@type": "LearningResource", "name": "المقدمة ومخارج الحروف", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/1/"}, {"@type": "LearningResource", "name": "صفات الحروف", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/2/"}, {"@type": "LearningResource", "name": "باب التجويد", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/3/"}, {"@type": "LearningResource", "name": "الترقيق وبعض التنبيهات", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/4/"}, {"@type": "LearningResource", "name": "باب الراءات", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/5/"}, {"@type": "LearningResource", "name": "اللامات وأحكام متفرقة", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/6/"}, {"@type": "LearningResource", "name": "الضاد والظاء", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/7/"}, {"@type": "LearningResource", "name": "النون والميم المشددتان والميم الساكنة", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/8/"}, {"@type": "LearningResource", "name": "أحكام النون الساكنة والتنوين", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/9/"}, {"@type": "LearningResource", "name": "المدود", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/10/"}, {"@type": "LearningResource", "name": "الوقف والابتداء", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/11/"}, {"@type": "LearningResource", "name": "المقطوع والموصول", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/12/"}, {"@type": "LearningResource", "name": "التاءات", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/13/"}, {"@type": "LearningResource", "name": "همزة الوصل", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/14/"}, {"@type": "LearningResource", "name": "الوقف على أواخر الكلم والخاتمة", "url": "https://khaledaseri1980-pixel.github.io/jazaryya/bab/15/"}]}]</script>
 <style>
 :root{color-scheme:light dark;
@@ -392,6 +392,8 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
   <div class="srow2 col"><span>تكرار كل بيت<small>كم مرة يُتلى كل بيت</small></span><div class="nb"><input type="text" id="srp" class="srch" inputmode="numeric" autocomplete="off" aria-label="عدد مرات التكرار"><button class="tbtn" id="srps">حفظ</button></div></div>
   <label class="srow2 tgl"><span>الانتقال للبيت التالي<small>عند تشغيل بيت يُكمل بقية الباب</small></span><input type="checkbox" id="sadv" role="switch"></label>
   <div class="srow2"><span>المهلة بين الأبيات<small>وقت لتردد البيت بعد الشيخ</small></span><div class="seg" id="gpg"><button data-gap="0">بلا</button><button data-gap="1">١ث</button><button data-gap="2">٢ث</button><button data-gap="3">٣ث</button><button data-gap="5">٥ث</button></div></div>
+  <div class="sync"><b>التلاوة دون إنترنت</b><small id="aus" role="status">التلاوة تُسمع من الإنترنت. نزّلها مرة واحدة (نحو ٨ ميجابايت) لتعمل دون اتصال.</small>
+   <div class="syr"><button class="tbtn" id="aud">تنزيل التلاوة</button><button class="tbtn danger" id="aurm" hidden>حذف التلاوة المنزّلة</button></div></div>
   </details>
   <details class="sgrp"><summary>📖 الحفظ والمراجعة</summary>
   <div class="srow2 col"><span>أبيات الورد اليومي<small>اكتب أي عدد، و٠ لإيقاف الخطة</small></span><div class="nb"><input type="text" id="spl" data-eta="1" class="srch" inputmode="numeric" autocomplete="off" aria-label="عدد أبيات الورد اليومي"><button class="tbtn" id="spls">حفظ</button></div><p class="eta" data-eta-for="spl"></p></div>
@@ -939,8 +941,11 @@ const VT={};ALL.forEach(c=>c.v.forEach(v=>VT[v[0]]=v));
 /* الإعدادات */
 const root=document.documentElement;
 const VF={amiri:"Amiri",sch:"'Scheherazade New'",naskh:"'Noto Naskh Arabic'"};
+/* خطا شهرزاد والنسخ يُحمَّلان عند اختيارهما فقط */
+const VFU={sch:"Scheherazade+New:wght@400;700",naskh:"Noto+Naskh+Arabic:wght@400;700"};
+const vfLoad=k=>{if(!VFU[k]||document.getElementById("vf-"+k))return;const l=document.createElement("link");l.id="vf-"+k;l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+VFU[k]+"&display=swap";document.head.appendChild(l)};
 const setP=(id,v)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute("aria-pressed",Object.values(b.dataset)[0]==String(v)));
-function applyPrefs2(){try{if(!au.src.endsWith(RC[rcId()].src))setRc(rcId())}catch(e){}const a=st.acc||"maroon";if(a=="maroon")delete root.dataset.acc;else root.dataset.acc=a;root.style.setProperty("--vf",VF[st.vf]||"Amiri");root.style.setProperty("--lh",st.lh||1.9);
+function applyPrefs2(){try{if(!au.src.endsWith(RC[rcId()].src))setRc(rcId())}catch(e){}const a=st.acc||"maroon";if(a=="maroon")delete root.dataset.acc;else root.dataset.acc=a;vfLoad(st.vf);root.style.setProperty("--vf",VF[st.vf]||"Amiri");root.style.setProperty("--lh",st.lh||1.9);
  setP("acg",a);setP("vfg",st.vf||"amiri");setP("lhg",st.lh||"1.9");setP("gpg",st.gap||0);setP("srg",st.sri||"n");
  const g=id=>document.getElementById(id);g("srp").value=ar(st.rep||1);g("spl").value=st.plan?ar(st.plan):"";g("srl").value=st.srl?ar(st.srl):"";{const p=document.querySelector('[data-eta-for="spl"]');if(p)p.innerHTML=st.plan?etaTxt(st.plan):""}g("sadv").checked=!!st.adv;g("stsh").checked=!st.ntsh;g("stj").checked=!!st.tj;g("sexo").checked=!!st.exo;
  g("srih").textContent="بعد "+SRIS[st.sri||"n"].map(x=>ar(x)).join("، ")+" يومًا";
@@ -1398,7 +1403,7 @@ let fbAdd=null;
  document.getElementById("rpx").onclick=()=>{d.hidden=true};d.addEventListener("click",e=>{if(e.target==d)d.hidden=true});
  document.getElementById("rpf").onsubmit=async e=>{e.preventDefault();const msg=m.value.trim();if(msg.length<3){ms.textContent="اكتب الملاحظة أولًا.";return}
   const last=+localStorage.getItem("jzrp")||0;if(Date.now()-last<30000){ms.textContent="انتظر قليلًا قبل إرسال ملاحظة أخرى.";return}
-  if(!fbAdd){ms.textContent="تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";return}
+  if(!fbAdd){ms.textContent="جارٍ الاتصال…";await fbInit()}if(!fbAdd){ms.textContent="تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";return}
   sb.disabled=true;ms.textContent="جارٍ الإرسال…";
   try{await fbAdd({type:t.value,loc:loc.slice(0,200),msg:msg.slice(0,1500),name:document.getElementById("rpn").value.trim().slice(0,60),contact:document.getElementById("rpc").value.trim().slice(0,100),page:(location.hash||"#home").slice(0,60)});
    localStorage.setItem("jzrp",Date.now());m.value="";ms.textContent="وصلت رسالتك، جزاك الله خيرًا.";setTimeout(()=>{d.hidden=true},1800)}
@@ -1414,7 +1419,7 @@ function hqPage(pre){renderNav(-12);
  app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">الحلقات</div><h2>حلقات الحفظ ولوحة الصدارة</h2><p>ينشئ المعلّم حلقة فيحصل على رمز يرسله لطلابه، فيتابع حفظ كل طالب وسلسلة أيامه ونتائج اختباراته، ويرى الطلاب ترتيبهم في الحلقة.</p></div></section>
  <section class="band"><div class="wrap tchr" id="hqw"><div class="dc"><p class="hint">جارٍ التحميل…</p></div></div></section>`;
  const w=document.getElementById("hqw");
- if(!window.FIREBASE_CONFIG||!FB){w.innerHTML=`<div class="dc"><p>الحلقات تحتاج اتصالًا بالإنترنت.</p></div>`;if(window.FIREBASE_CONFIG)setTimeout(()=>{if(location.hash.startsWith("#halaqa")||location.hash.startsWith("#join="))route()},1500);return}
+ if(!window.FIREBASE_CONFIG||!FB){if(window.FIREBASE_CONFIG&&navigator.onLine!==false){fbInit().then(()=>{if(FB&&/^#(halaqa|join=)/.test(location.hash))route();else w.innerHTML=`<div class="dc"><p>الحلقات تحتاج اتصالًا بالإنترنت.</p></div>`});return}w.innerHTML=`<div class="dc"><p>الحلقات تحتاج اتصالًا بالإنترنت.</p></div>`;return}
  const{F,db,auth}=FB,u=auth.currentUser;
  if(!u){w.innerHTML=`<div class="dc"><h3>سجّل الدخول أولًا</h3><p class="hint">الحلقات تحتاج حساب Google ليعرف المعلّم طلابه، ولتُحفظ بياناتك.</p><button class="cta" id="hqin">الدخول بحساب Google</button></div>`;
   document.getElementById("hqin").onclick=()=>document.getElementById("fbi").click();return}
@@ -1467,7 +1472,9 @@ function hqPage(pre){renderNav(-12);
   m.textContent="تعذّر الإنشاء، حاول مرة أخرى."}}
 
 /* مزامنة تلقائية عبر Firebase: الدخول بـ Google وحفظ التقدّم في Firestore (users/<uid>) */
-(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||!cfg.apiKey)return;document.getElementById("fbx").hidden=false;
+/* تُحمَّل مكتبة Firebase عند الحاجة فقط: لمن سجّل دخوله سابقًا، أو عند فتح المزامنة أو الحلقات أو إرسال رسالة */
+let fbP=null;const fbCfg=window.FIREBASE_CONFIG;if(fbCfg&&fbCfg.apiKey)document.getElementById("fbx").hidden=false;
+const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||!cfg.apiKey)return;
  const fbs=document.getElementById("fbs"),fbi=document.getElementById("fbi"),fbo=document.getElementById("fbo");
  const B="https://www.gstatic.com/firebasejs/13.5.0/";
  try{const[{initializeApp},A,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
@@ -1481,7 +1488,7 @@ function hqPage(pre){renderNav(-12);
   if(inApp)warnOpen("يبدو أنك تفتح الموقع من متصفح داخل تطبيق، وهو يمنع نافذة الدخول غالبًا.");
   const showErr=e=>{const c=e&&e.code||"";fbs.textContent=(ERR[c]||"تعذّر الدخول.")+(c?" ("+c+")":"");fbr.hidden=false;if(!/unauthorized-domain|operation-not-allowed/.test(c))warnOpen()};
   A.getRedirectResult(auth).then(r=>{if(r&&r.user)fbs.textContent="تم الدخول."}).catch(showErr);
-  const viaRedirect=()=>{fbs.textContent="جارٍ التحويل إلى صفحة Google…";A.signInWithRedirect(auth,prov).catch(showErr)};
+  const viaRedirect=()=>{fbs.textContent="جارٍ التحويل إلى صفحة Google…";localStorage.setItem("jzfb","1");A.signInWithRedirect(auth,prov).catch(showErr)};
   fbr.onclick=viaRedirect;
   fbi.onclick=async()=>{fbs.textContent="جارٍ فتح نافذة Google…";fbw.hidden=!inApp;let done=false;const tm=setTimeout(()=>{if(!done){fbr.hidden=false;warnOpen("لم تكتمل نافذة الدخول بعد.")}},25000);
    try{await A.signInWithPopup(auth,prov);done=true;clearTimeout(tm);fbw.hidden=true}catch(e){done=true;clearTimeout(tm);const c=e&&e.code||"";
@@ -1492,7 +1499,7 @@ function hqPage(pre){renderNav(-12);
    fbs.textContent="جارٍ حذف بياناتك…";try{for(const h of st.hq||[])await F.deleteDoc(F.doc(db,"halaqat",h.c,"members",u.uid)).catch(()=>{});const oq=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid))).catch(()=>null);if(oq)for(const d of oq.docs){const mq=await F.getDocs(F.collection(db,"halaqat",d.id,"members")).catch(()=>null);if(mq)for(const x of mq.docs)await F.deleteDoc(x.ref).catch(()=>{});await F.deleteDoc(d.ref).catch(()=>{})}st.hq=[];store();await F.deleteDoc(F.doc(db,"users",u.uid));await u.delete();fbs.textContent="حُذف حسابك وبياناتك من السحابة. تقدّمك على هذا الجهاز باقٍ."}
    catch(e){fbs.textContent=e&&e.code=="auth/requires-recent-login"?"حُذفت بياناتك. لحذف الحساب نفسه سجّل الخروج ثم ادخل من جديد وكرّر الحذف.":"تعذّر الحذف، حاول مرة أخرى."}fbdN=0;fbd.textContent="حذف حسابي من السحابة"};
   let unsub=null;
-  A.onAuthStateChanged(auth,u=>{if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
+  A.onAuthStateChanged(auth,u=>{if(u)localStorage.setItem("jzfb","1");else localStorage.removeItem("jzfb");if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
    if(/^#(halaqa|join=)/.test(location.hash))route();if(!u)return;
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
@@ -1503,8 +1510,25 @@ function hqPage(pre){renderNav(-12);
     if(first){first=false;if(o)merge(o);st.t=Date.now();store();send();applyPrefs();if(!/^#ch/.test(location.hash))route();return}
     if(o&&r.t>st.t){for(const k of KEYS)delete st[k];if(o.mem){const m={};o.mem.forEach(n=>m[n]=1);o.mem=m}KEYS.forEach(k=>{if(o[k]!=null)st[k]=o[k]});st.t=r.t;store();applyPrefs();if(!/^#ch/.test(location.hash))route()}
    },()=>{fbs.textContent="تعذّرت المزامنة. تأكد من قواعد Firestore."})});
- }catch(e){fbs.textContent="المزامنة تحتاج اتصالًا بالإنترنت."}})();
+ }catch(e){fbP=null;fbs.textContent="المزامنة تحتاج اتصالًا بالإنترنت."}})());
+if(fbCfg&&fbCfg.apiKey){
+ if(localStorage.getItem("jzfb"))fbInit();
+ const fi=document.getElementById("fbi");fi.onclick=async()=>{fi.disabled=true;document.getElementById("fbs").textContent="جارٍ الاتصال…";await fbInit();fi.disabled=false;if(FB)fi.click()};
+ const sg=document.getElementById("fbx").closest("details");if(sg)sg.addEventListener("toggle",()=>{if(sg.open)fbInit()});
+ const lz=()=>{if(/^#(halaqa|join=)/.test(location.hash))fbInit()};addEventListener("hashchange",lz);lz();
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-rep]"))fbInit()},true)}
 
+/* تنزيل التلاوة الكاملة عند الطلب فقط (لا تُنزَّل تلقائيًا حفاظًا على باقة الزائر) */
+{const b=document.getElementById("aud"),rm=document.getElementById("aurm"),m=document.getElementById("aus");let U;
+ const chk=async()=>{U=RC[rcId()].src;m.textContent="تلاوة "+RC[rcId()].n+" تُسمع من الإنترنت. نزّلها مرة واحدة لتعمل دون اتصال.";if(!("caches" in window)){b.hidden=true;m.textContent="متصفحك لا يدعم الحفظ دون إنترنت.";return}
+  const h=await caches.match(U).catch(()=>null);b.hidden=!!h;rm.hidden=!h;if(h)m.textContent="تلاوة "+RC[rcId()].n+" منزّلة على جهازك وتعمل دون إنترنت."};
+ b.onclick=async()=>{b.disabled=true;m.textContent="جارٍ التنزيل…";
+  try{const r=await fetch(U,{cache:"no-cache"});if(!r.ok)throw 0;const t=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let n=0;
+   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;if(t)m.textContent="جارٍ التنزيل… "+ar(Math.round(n/t*100))+"٪"}
+   await (await caches.open("jz-audio")).put(U,new Response(new Blob(parts,{type:"audio/mpeg"}),{headers:{"Content-Type":"audio/mpeg"}}));chk()}
+  catch(e){m.textContent="تعذّر التنزيل. تحقق من الاتصال ثم أعد المحاولة."}b.disabled=false};
+ rm.onclick=async()=>{for(const k of await caches.keys())await (await caches.open(k)).delete(U);chk()};
+ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-rc]"))setTimeout(chk,0)});chk()}
 /* تطبيق قابل للتثبيت ويعمل دون إنترنت */
 if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 {let ev=null;const r=document.getElementById("insr");addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;r.hidden=false});

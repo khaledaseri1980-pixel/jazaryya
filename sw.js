@@ -1,15 +1,21 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v24"
-const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime";
+const VERSION = "v25";
+const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime", AUDIO = "jz-audio";
+/* التلاوة الكاملة (٨ م.ب) لا تُنزَّل تلقائيًا: يُنزّلها المستخدم من الإعدادات إلى AUDIO، ولا تُحذف عند التحديث */
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png", "audio/matn.mp3",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png",
    "mk/b.jpg",  "mk/d.jpg",  "mk/f.jpg",  "mk/halq.jpg",  "mk/j.jpg",  "mk/jawf.jpg",  "mk/k.jpg",  "mk/kh.jpg",  "mk/l.jpg",  "mk/m.jpg",  "mk/n.jpg",  "mk/q.jpg",  "mk/r.jpg",  "mk/s.jpg",  "mk/sh.jpg",  "mk/t.jpg",  "mk/td.jpg",  "mk/thdh.jpg",  "mk/w.jpg",  "mk/y.jpg",  "mk/zh.jpg",  "mk/zs.jpg",];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("jz-shell-") && k !== SHELL).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(async ks => {
+    const old = ks.filter(k => k.startsWith("jz-shell-") && k !== SHELL);
+    /* من نزّل التلاوة في إصدار قديم تُنقل إلى مخزنها الدائم */
+    for (const k of old) { const r = await (await caches.open(k)).match("audio/matn.mp3"); if (r) await (await caches.open(AUDIO)).put("audio/matn.mp3", r); }
+    return Promise.all(old.map(k => caches.delete(k)));
+  })
     .then(() => self.clients.claim()));
 });
 
