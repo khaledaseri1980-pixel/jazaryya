@@ -1,0 +1,28 @@
+name: Android build
+on:
+  push:
+    branches-ignore: [main, android-out]
+    paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Build unsigned AAB and APK
+        working-directory: android
+        run: gradle --no-daemon bundleRelease assembleRelease 2>&1 | tee build.log
+      - name: Publish outputs to branch android-out
+        if: always()
+        run: |
+          mkdir out && cp android/build.log out/ || true
+          cp android/app/build/outputs/bundle/release/*.aab out/ 2>/dev/null || true
+          cp android/app/build/outputs/apk/release/*.apk out/ 2>/dev/null || true
+          cd out && git init -q -b android-out && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "build ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" android-out
