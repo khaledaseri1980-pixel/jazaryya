@@ -313,6 +313,9 @@ body.playing-bar.plmin{padding-bottom:64px}@media(max-width:1023px){body.playing
 body.tfocus #app>section:not(:has(#tq)),body.tfocus #app .wrap:has(>#tq)>:not(#tq):not(#tqx),body.tfocus footer,body.tfocus .tabs{display:none!important}body.tfocus{padding-bottom:20px!important}#tqx{display:none}body.tfocus #tqx{display:flex;position:sticky;top:calc(var(--hh,60px) + 6px);z-index:5;margin:0 0 12px auto;align-items:center;gap:6px;background:var(--panel)}
 .plom{position:fixed;z-index:20;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #0005;padding:6px;display:flex;flex-direction:column;min-width:200px}.plom[hidden]{display:none}.plom button{background:none;border:0;text-align:start;padding:10px 12px;border-radius:10px;font:inherit;color:inherit}.plom button[aria-pressed=true]{background:var(--gold);color:#1d1615;font-weight:700}
 .chhead .tools.tgrid{display:flex;flex-direction:column;gap:8px;max-width:560px}.tgrid .tg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tgrid .tg2>*{margin:0!important;justify-content:center;text-align:center;min-height:46px;width:100%;box-sizing:border-box;display:inline-flex;align-items:center;font-size:15px;padding:0 10px}.tgrid #lc{background:var(--gold);color:#1d1615;border-color:transparent;font-weight:700}.tgrid .tmore summary{cursor:pointer;list-style:none;font-weight:700;padding:8px 2px;font-size:15px;display:flex;align-items:center;gap:6px}.tgrid .tmore summary::-webkit-details-marker{display:none}.tgrid .tmore summary::after{content:"⌄";margin-inline-start:auto}.tgrid .tmore[open] summary::after{transform:rotate(180deg)}.tgrid .tmore .tg2{margin-top:6px}.tgrid .tlab{font-size:13px;color:var(--mute);margin:4px 2px -2px}.tgrid .rep input{width:48px}
+body.simple{font-size:19px}body.simple *{animation:none!important;transition:none!important}
+body.simple #dchc,body.simple #hmore,body.simple .hnew,body.simple #ssp,body.simple .rpl,body.simple .tmore,body.simple .tlab,body.simple #ts,body.simple #tjb,body.simple .fcband,body.simple #app>section:has(.tree),body.simple aside .mist,body.simple .vnote,body.simple .rec,body.simple .bmb,body.simple .shb,body.simple .mlinks,body.simple .rngf,body.simple #lcp,body.simple .xtl,body.simple .tlinks,body.simple .tgh,body.simple .tjq-t,body.simple [data-tjq]{display:none!important}
+body.simple .tgrid .tg2:has(#hz){grid-template-columns:1fr 1fr}.smt{display:flex;justify-content:center;margin-top:10px}
 body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none!important}body.quiet{padding-bottom:0!important}
 .qr-top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.qr-top select{font:inherit;max-width:60vw}.qr-top .seg button{color:var(--ink);border:1px solid var(--line);background:var(--panel);min-width:40px;min-height:36px;border-radius:10px}.qr-top a{white-space:nowrap}body.quiet .ssp{top:auto;bottom:16px}
 .qread{max-width:760px;margin:0 auto;padding:24px 18px 80px;text-align:center}.qread h2{font-family:Amiri,serif;color:var(--verse);font-size:30px;margin:28px 0 14px}.qread p{font-family:var(--vf),Amiri,serif;font-size:calc(26px*var(--fs,1));line-height:2.1;margin:0 0 18px;color:var(--ink)}.qread p span{display:block}.qread p small{font-family:inherit;font-size:14px;color:var(--mute)}
@@ -841,7 +844,7 @@ let st={};try{st=JSON.parse(localStorage.getItem("jz")||"{}")}catch(e){}
 let push=()=>{};const store=()=>{try{localStorage.setItem("jz",JSON.stringify(st))}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","nt","ses","kid","dch","rc","rvd","tjq","att","wq","tsc","bm"];
+const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","nt","ses","kid","dch","rc","rvd","tjq","att","wq","tsc","bm","sm"];
 const exportCode=()=>{const o=snapObj();return "JZ1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 const importCode=c=>{const t=c.trim().replace(/^JZ1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1)throw 0;merge(o);save()};
 const merge=o=>{
@@ -2065,6 +2068,7 @@ const ICP='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidd
 function printCh(){document.body.classList.add("prch");const done=()=>{document.body.classList.remove("prch");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)}
 /* ٣٨ ما الجديد */
 const NEWS=[
+ ["2026-12-12j","الوضع البسيط",["وضع بسيط يُظهر الأساسيات فقط بخط أكبر: من الإعدادات ← المظهر، أو من أسفل الرئيسية"]],
  ["2026-12-12i","خيارات التكرار",["زر التكرار في شريط الاستماع صار يعرض: تكرار البيت الحالي، أو الباب كاملًا، أو المتن كاملًا","الاختبار يُفتح في شاشة مستقلة"]],
  ["2026-12-12h","علامات مرجعية وتكرار مجموعة أبيات",["ضع علامة مرجعية على أي بيت من صفحة الباب، وتجدها في «العلامات المرجعية» بصفحة المتن","كرّر مجموعة أبيات تختارها (من بيت إلى بيت وعدد المرات) من صفحة المتن","حالة تنزيل التلاوة لكل قارئ: منزّلة أو لا، ونسبة التنزيل، والحجم"]],
  ["2026-12-12g","مركز الاختبارات",["اختبارات حفظ وفهم حسب الباب والصعوبة، مع تفسير كل إجابة","سجل محاولاتك ونقاط ضعفك، و«أعد أخطائي»، واختبار ختامي بعد حفظ المتن","صفحة الاختبارات صارت أبسط وأصغر"]],
@@ -2253,6 +2257,13 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
   const left=rest.filter(e=>![g("#lc"),q,g("#hz"),g("#ts"),g("#tjb"),g("#ex"),rp,rd,pr].includes(e)&&e.parentElement==t);
   t.append(r1,lab,r2,more);if(left.length)more.querySelector(".tg2").append(...left)};
  const _c=chapter;chapter=function(...a){const r=_c(...a);fix();setTimeout(fix,0);return r}}
+/* الوضع البسيط */
+{const ap=()=>{document.body.classList.toggle("simple",!!st.sm);document.querySelectorAll("[data-sm]").forEach(b=>b.setAttribute("aria-pressed",String(!!st.sm)==String(b.dataset.sm=="1")))};
+ const setSm=v=>{st.sm=v?1:0;save();ap();route();toast(v?"الوضع البسيط مفعّل: تظهر الأساسيات فقط. تعيد كل الميزات من الإعدادات أو من أسفل الرئيسية.":"عادت كل الميزات.")};
+ const g=document.querySelector("#set details.sgrp");if(g)g.querySelector("summary").insertAdjacentHTML("afterend",'<div class="srow2"><span>طريقة الموقع<small>البسيط يُظهر الأساسيات فقط بخط أكبر</small></span><span class="seg"><button data-sm="0">كامل</button><button data-sm="1">بسيط</button></span></div>');
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sm]");if(b)setSm(b.dataset.sm=="1")});
+ const _h=home;home=function(...a){const r=_h(...a);const p=app.querySelector(".hall");if(p&&!app.querySelector(".smt"))p.insertAdjacentHTML("afterend",`<p class="smt"><button class="tbtn" data-sm="${st.sm?0:1}">${st.sm?"إظهار كل الميزات":"الموقع ثقيل عليك؟ جرّب الوضع البسيط"}</button></p>`);return r};
+ ap();if(/^#(home)?$/.test(location.hash||"#home"))route()}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
