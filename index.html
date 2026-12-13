@@ -482,7 +482,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
   </details>
   <details class="sgrp"><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>التلاوة</summary>
   <div class="srow2"><span>القارئ<small>لتلاوة أبيات المتن</small></span><div class="seg rcg"><button data-rc="sw">أيمن سويد</button><button data-rc="gh">سعد الغامدي</button><button data-rc="an">عبد العزيز أنور</button><button data-rc="ok">عكاشة كميني</button></div></div>
-  <div class="srow2"><span>السرعة<small>للأبيات فقط، والآيات بسرعتها</small></span><div class="seg" id="spg"><button data-spd="0.5">٠٫٥</button><button data-spd="0.75">٠٫٧٥</button><button data-spd="1">١</button><button data-spd="1.25">١٫٢٥</button><button data-spd="1.5">١٫٥</button></div></div>
+  <div class="srow2"><span>السرعة<small>للأبيات فقط، والآيات بسرعتها</small></span><div class="seg" id="spg"><button data-spd="0.5">٠٫٥</button><button data-spd="0.75">٠٫٧٥</button><button data-spd="1">١</button><button data-spd="1.25">١٫٢٥</button><button data-spd="1.5">١٫٥</button><button data-spd="1.75">١٫٧٥</button><button data-spd="2">٢</button></div></div>
   <div class="srow2 col"><span>تكرار كل بيت<small>كم مرة يُتلى كل بيت</small></span><div class="nb"><input type="text" id="srp" class="srch" inputmode="numeric" autocomplete="off" aria-label="عدد مرات التكرار"><button class="tbtn" id="srps">حفظ</button></div></div>
   <label class="srow2 tgl"><span>الانتقال للبيت التالي<small>عند تشغيل بيت يُكمل بقية الباب</small></span><input type="checkbox" id="sadv" role="switch"></label>
   <div class="srow2"><span>المهلة بين الأبيات<small>وقت لتردد البيت بعد الشيخ</small></span><div class="seg" id="gpg"><button data-gap="0">بلا</button><button data-gap="1">١ث</button><button data-gap="2">٢ث</button><button data-gap="3">٣ث</button><button data-gap="5">٥ث</button></div></div>
@@ -1077,7 +1077,7 @@ tg("gb","set");document.querySelectorAll("#gll,#abl,.slinks a").forEach(a=>a.onc
 /* المشغل */
 const au=new Audio(RC[rcId()].src);au.preload="none";
 function setRc(id){if(!RC[id])id="sw";if(id==rcId()&&au.src.endsWith(RC[id].src))return;try{document.getElementById("pls").click()}catch(e){}st.rc=id;TIMES=RC[id].t;au.src=RC[id].src;au.preload="none";save();document.querySelectorAll("[data-rc]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rc==id));document.querySelectorAll(".rcn").forEach(x=>x.textContent=RC[id].n)}
-const SPD=[0.5,0.75,1,1.25,1.5];const spdL=v=>ar(String(v).replace(".","٫"))+"×";
+const SPD=[0.5,0.75,1,1.25,1.5,1.75,2];const spdL=v=>ar(String(v).replace(".","٫"))+"×";
 function setSpd(v){if(!SPD.includes(v))v=1;st.spd=v;au.defaultPlaybackRate=v;au.playbackRate=v;const b=document.getElementById("plr");if(b)b.textContent=spdL(v);document.querySelectorAll("[data-spd]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.spd==v))}
 au.addEventListener("play",()=>{au.playbackRate=st.spd||1});
 const pl=document.getElementById("pl"),plp=document.getElementById("plp");let Q=[],qi=0,cur=0;
