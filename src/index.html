@@ -216,7 +216,7 @@ body{font-size:calc(17px*var(--fs,1))}
 .act button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--verse);font-size:15px}
 .shp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 12px}.shp[hidden]{display:none}.shp a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
 .act button.mem[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
-.pvb{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:var(--gold,#c9a227);color:#1d1a12;font-weight:700}.rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rpg .dc{padding:10px;text-align:center}.rpg .dc b{display:block;font-size:22px}.rpo{padding-inline-start:22px;line-height:1.9}.lgr{justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+@media(max-width:1023px){.pvb{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}}.pvb{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:var(--gold,#c9a227);color:#1d1a12;font-weight:700}.rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rpg .dc{padding:10px;text-align:center}.rpg .dc b{display:block;font-size:22px}.rpo{padding-inline-start:22px;line-height:1.9}.lgr{justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
 .w.won{background:color-mix(in srgb,var(--teal) 32%,transparent);border-radius:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 32%,transparent)}
 .v.playing,.ml.playing{border-color:var(--teal)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
 .v.mem-on .num{background:var(--ok);color:#fff;border-color:var(--ok)}
@@ -2540,7 +2540,7 @@ async function unread(){if(!ROLE||!FB)return 0;try{const{F,db}=FB;const r=await 
  /* الرسائل القديمة بلا حقل rd تُحسب جديدة */const rd=await F.getCountFromServer(F.query(F.collection(db,"feedback"),F.where("rd","==",true)));return all.data().count-rd.data().count}catch(e){return 0}}
 async function roleUI(){let row=document.getElementById("admr");if(!ROLE){if(row)row.remove();document.getElementById("gb").classList.remove("adot");return}
  if(!row){row=document.createElement("div");row.id="admr";row.className="srow2";document.querySelector("#set .seth").after(row)}
- const n=await unread();row.innerHTML=`<span>${ROLE=="owner"?"صاحب الموقع":"مشرف"}</span><a class="tbtn" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">لوحة ${ROLE=="owner"?"صاحب الموقع":"المشرف"}${n?`<b class="cnt">${ar(n)}</b>`:""}</a>`;
+ const n=await unread();row.innerHTML=`<span>${ROLE=="owner"?"صاحب الموقع":"مشرف"}</span><a class="tbtn" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">لوحة ${ROLE=="owner"?"صاحب الموقع":"المشرف"}${n?`<b class="cnt">${ar(n)}</b>`:""}</a>${ROLE=="owner"?'<button class="tbtn" id="pvv">👁 اعرض الموقع كما يراه الزائر</button>':""}`;
  document.getElementById("gb").classList.toggle("adot",n>0)}
 {const t=setInterval(()=>{if(FB&&FB.auth){clearInterval(t);FB.auth.onAuthStateChanged(()=>roleCheck())}},500)}
 if(localStorage.getItem("jzrole"))fbInit();
@@ -2603,6 +2603,8 @@ async function banCheck(){if(!FB||!FB.auth.currentUser)return;const{F,db,auth}=F
  if(!b){b=document.createElement("div");b.id="banb";b.className="annb";document.querySelector("header").after(b)}const u=d.data().until;
  b.innerHTML=`<div class="wrap"><span>حسابك موقوف ${u&&u.toMillis()<4e12?"حتى "+fmtD(u):""}${d.data().why?" · "+esc(d.data().why):""}. لا تُزامن بياناتك ولا يمكنك المشاركة في الحلقات خلال ذلك، ويبقى الموقع متاحًا للتعلّم.</span></div>`}catch(e){}}
 /* ٤ المعاينة كزائر أو كمشرف */
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("#pvv"))return;sessionStorage.setItem("jzpv","v");const sx=document.getElementById("setx");if(sx&&!document.getElementById("set").hidden)sx.click();roleCheck().then(()=>{location.hash="#home";route();toast("تعرض الموقع الآن كما يراه الزائر. للرجوع اضغط «إنهاء المعاينة» في الشريط السفلي.")})});
+
 const PV=()=>sessionStorage.getItem("jzpv")||"";
 {const _rc=roleCheck;roleCheck=async function(){await _rc();banCheck();const p=PV();let b=document.getElementById("pvb");
  if(p&&ROLE=="owner"){ROLE=p=="m"?"mod":"";roleUI();if(!b){b=document.createElement("div");b.id="pvb";b.className="pvb";document.body.appendChild(b)}
