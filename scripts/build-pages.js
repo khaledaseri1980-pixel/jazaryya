@@ -3,6 +3,7 @@ let s=fs.readFileSync(R+'/src/index.html','utf8');
 const i=s.indexOf('const ALL=[');const j=s.indexOf('\n];',i);const ALL=new Function(s.slice(i,j+3)+';return ALL')();
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>String(h).replace(/<[^>]+>/g,'');
+{const k=s.indexOf('if(MT=="j"){/*TX*/');if(k>0){const e=s.indexOf('\n',k);let code=s.slice(k+'if(MT=="j"){'.length,e).trim();if(code.endsWith('}'))code=code.slice(0,-1);const tl0=(s.match(/const TXL=[^;]*;/)||[''])[0];try{new Function('ALL',tl0+code)(ALL)}catch(err){console.log('jaz tx skipped:',err.message)}}}
 const TOT=ALL.reduce((a,c)=>a+c.v.length,0);
 const tl=s.split('\n').find(l=>l.startsWith('window.TU='));const TU=JSON.parse(tl.slice(10).replace(/;\s*$/,''));
 const CFGS=[{ALL,D:'bab',U:BASE,M:'المقدمة الجزرية',S:'شرح المقدمة الجزرية',col:'#5b1a24',about:["التجويد","المقدمة الجزرية","ابن الجزري"],au:'متن المقدمة الجزرية لابن الجزري',foot:'المتن للإمام محمد بن الجزري (٧٥١–٨٣٣هـ).'},
@@ -60,3 +61,6 @@ ${CFGS.flatMap(G=>G.ALL.map((c,k)=>`<url><loc>${BASE}${G.D}/${k+1}/</loc><lastmo
 `);
 fs.writeFileSync(R+'/robots.txt',`User-agent: *\nAllow: /\nDisallow: /jazaryya/beta/\n\nSitemap: ${BASE}sitemap.xml\n`);
 console.log('pages',ALL.length,'verses',TOT);
+
+/* بنك «سؤال اليوم» لسكربت الإشعارات (نفس ترتيب dqPool في الموقع) */
+{const P=A=>A.flatMap((c,i)=>(c.q||[]).map((q,k)=>[i,k,q[0]]));fs.writeFileSync(R+'/scripts/dq.json',JSON.stringify({j:P(ALL),t:P(TU.ALL)}));}
