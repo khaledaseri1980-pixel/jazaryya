@@ -158,6 +158,7 @@ body.off-rec .rec,body.off-voice [data-x="voice"],body.off-contact [data-rep],bo
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .hqdm{background:#fff4d6;color:#5a4300;border:1px dashed #c9a227;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .rlhm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.rlseg button{padding:0 12px}
+nav.tabs [hidden]{display:none!important}nav.tabs a{position:relative}.tbd{position:absolute;top:6px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:#e0533d;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
 .rlq{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:200;padding:16px}.rlq .dc{max-width:460px;width:100%}.rlb{display:grid;gap:10px}
 .hqm{display:flex;gap:8px;margin-bottom:4px}.hqm .on{background:var(--verse);color:#fff}.hqc{display:flex;gap:8px;align-items:center;margin-top:8px}
 .hqan{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0}.hqtl{display:grid;gap:8px}
@@ -274,7 +275,7 @@ body.playing-bar{padding-bottom:80px}
 .res{display:flex;flex-direction:column;gap:10px}
 .rs{text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);display:flex;flex-direction:column;gap:2px}
 .rs small{color:var(--gold);font-weight:700}.rs b{font-family:Amiri,serif;font-size:20px;color:var(--verse)}
-nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:16;display:grid;grid-template-columns:repeat(5,1fr);background:var(--band);border-top:1px solid #ffffff25;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:16;display:grid;grid-auto-columns:1fr;grid-auto-flow:column;background:var(--band);border-top:1px solid #ffffff25;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs a,nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#fbeee6b3;text-decoration:none;background:none;border:0;font-size:12px;font-family:inherit}
 nav.tabs .on,nav.tabs button[aria-expanded=true]{color:var(--gold);font-weight:700}
 body{padding-bottom:64px}body.playing-bar{padding-bottom:140px}
@@ -537,12 +538,12 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
   </details>
   <details class="sgrp"><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>المساعدة وعن الموقع</summary>
     <div class="srow2" id="insr" hidden><span>التطبيق</span><button class="tbtn" id="inst">تثبيت على الجهاز</button></div>
-  <div class="srow2 col"><span>تقدّمي وأدواتي</span><span class="slinks"><a class="tbtn" href="#stats">إحصاءاتي</a><a class="tbtn" href="#teacher">وضع المعلّم</a><a class="tbtn" href="#halaqa">الحلقات</a></span></div>
+  <div class="srow2 col"><span>تقدّمي وأدواتي</span><span class="slinks"><a class="tbtn" href="#stats">إحصاءاتي</a><a class="tbtn" href="#teacher">وضع المعلّم</a></span></div>
   <div class="srow2 col"><span>المساعدة</span><span class="slinks"><a class="tbtn" href="#start">إعادة الجولة التعريفية</a><a class="tbtn" href="#faq">الأسئلة الشائعة</a><a class="tbtn" href="#news">ما الجديد</a><a class="tbtn" href="#about" id="abl">عن الموقع</a></span></div>
   <div class="srow2 col"><span>تواصل ومشاركة</span><span class="slinks"><button class="tbtn" data-rep="g">تواصل معنا</button><a class="tbtn" href="#share">شارك الموقع</a><a class="tbtn" href="privacy.html">سياسة الخصوصية</a></span></div>
   </details>
  </div>
-<nav class="tabs" id="nav" aria-label="التنقل"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></a><a href="#matn" data-t="matn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg><span>المتن</span></a><a href="#abwab" data-t="abwab"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>الأبواب</span></a><a href="#tests" data-t="tests"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span>الاختبارات</span></a><button id="gb" data-t="set" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button></nav>
+<nav class="tabs" id="nav" aria-label="التنقل"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></a><a href="#matn" data-t="matn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg><span>المتن</span></a><a href="#abwab" data-t="abwab"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg><span>الأبواب</span></a><a href="#tests" data-t="tests"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span>الاختبارات</span></a><a href="#halaqa" data-t="halaqa" id="hqtab" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.3 4.5 2.5 4.5 5.8"/></svg><span>حلقتي</span><b class="tbd" id="hqbd" hidden></b></a><button id="gb" data-t="set" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button></nav>
 <footer>المتن للإمام محمد بن الجزري (٧٥١–٨٣٣هـ). الشرح مأخوذ باختصار من ملفات الشرح الخمسة عشر المرفوعة.<nav class="fl" aria-label="صفحات الأبواب"><b>شرح أبواب المقدمة الجزرية:</b> <a href="bab/1/">المقدمة ومخارج الحروف</a> · <a href="bab/2/">صفات الحروف</a> · <a href="bab/3/">باب التجويد</a> · <a href="bab/4/">الترقيق وبعض التنبيهات</a> · <a href="bab/5/">باب الراءات</a> · <a href="bab/6/">اللامات وأحكام متفرقة</a> · <a href="bab/7/">الضاد والظاء</a> · <a href="bab/8/">النون والميم المشددتان والميم الساكنة</a> · <a href="bab/9/">أحكام النون الساكنة والتنوين</a> · <a href="bab/10/">المدود</a> · <a href="bab/11/">الوقف والابتداء</a> · <a href="bab/12/">المقطوع والموصول</a> · <a href="bab/13/">التاءات</a> · <a href="bab/14/">همزة الوصل</a> · <a href="bab/15/">الوقف على أواخر الكلم والخاتمة</a></nav></footer>
 
 <script src="firebase-config.js"></script>
@@ -1126,7 +1127,7 @@ function matn(){renderNav(-2);app.innerHTML=`<section class="chhead band"><div c
 
 const done=i=>{const b=best(i);return b!=null&&b>=C[i].q.length*0.75};
 
-function renderNav(cur){const t=cur>=0||cur==-4?"abwab":cur==-2?"matn":cur==-5?"tests":cur==-1?"home":"";
+function renderNav(cur){const t=cur>=0||cur==-4?"abwab":cur==-2?"matn":cur==-5?"tests":cur==-1?"home":cur==-12?"halaqa":"";
  nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.t==t));
  const n=C.filter((c,i)=>done(i)).length;document.getElementById("prog").textContent=`أتممت ${ar(n)} من ${ar(C.length)} · حفظت ${ar(Object.keys(st.mem||{}).length)} بيتًا`}
 
@@ -1155,7 +1156,7 @@ function genQ(t){
 const MIX=["mcq","tf","cmp","gap","rule"];
 function tests(){renderNav(-5);const bt=st.tq||{};
  app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">اختبر نفسك</div><h2>الاختبارات</h2><p>اختر نوع الاختبار. الأسئلة من الأبواب كلها، وتتغير في كل مرة، وأفضل نتائجك محفوظة في هذا المتصفح.</p></div></section><section class="band"><div class="wrap">
- <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="tc" href="#teacher" style="max-width:420px"><b><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>وضع المعلّم</b><span>أنشئ اختبارًا مخصّصًا وأرسل رابطه لطلابك، ثم تحقّق من نتائجهم.</span></a><a class="tc" href="#halaqa" style="max-width:420px"><b><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>الحلقات ولوحة الصدارة</b><span>أنشئ حلقة لطلابك وتابع حفظهم، أو انضمّ إلى حلقة معلّمك برمزها.</span></a></p><div class="tl">${TT.map(([id,t,d,n])=>`<button class="tc" data-t="${id}"><b>${t}</b><span>${id=="all"?d+(bt.all!=null?" · أفضل نتيجة "+ar(bt.all)+"٪":""):`${d} · ${ar(n)} ${n>5?"أسئلة":"جولات"}${bt[id]!=null?" · أفضل نتيجة "+ar(bt[id])+" من "+ar(n):""}`}</span></button>`).join("")}</div><div id="tq"></div></div></section>`;
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="tc" href="#teacher" style="max-width:420px"><b><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>وضع المعلّم</b><span>أنشئ اختبارًا مخصّصًا وأرسل رابطه لطلابك، ثم تحقّق من نتائجهم.</span></a></p><div class="tl">${TT.map(([id,t,d,n])=>`<button class="tc" data-t="${id}"><b>${t}</b><span>${id=="all"?d+(bt.all!=null?" · أفضل نتيجة "+ar(bt.all)+"٪":""):`${d} · ${ar(n)} ${n>5?"أسئلة":"جولات"}${bt[id]!=null?" · أفضل نتيجة "+ar(bt[id])+" من "+ar(n):""}`}</span></button>`).join("")}</div><div id="tq"></div></div></section>`;
  app.querySelector(".tl").onclick=e=>{const b=e.target.closest(".tc");if(!b)return;if(b.dataset.t=="all")allSetup();else run(b.dataset.t)};scrollTo(0,0)}
 function allSetup(){const box=document.getElementById("tq");const last=st.alln||20;
  box.innerHTML=`<div class="mq"><h3 class="tqh">الاختبار الشامل</h3><p class="qp">أسئلة عشوائية من الأبواب الخمسة عشر بأنواع مختلفة. كم سؤالًا تريد؟</p>
@@ -1572,7 +1573,7 @@ const tName2=id=>{try{return tName(id)}catch(e){return id}};
 const TKT={h:"ورد حفظ",r:"ورد مراجعة",x:"اختبار",n:"تكليف أو ملاحظة"};
 const tkDesc=t=>`${TKT[t.ty]||""}${t.ty=="h"||t.ty=="r"?` · الأبيات ${ar(t.a)}–${ar(t.b)}`:""}${t.due?` · حتى ${esc(t.due)}`:""}`;
 function hqPage(pre){renderNav(-12);
- app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">الحلقات</div><h2>حلقات الحفظ</h2><p>المعلّم المعتمد ينشئ حلقة ويرسل رمزها لطلابه، فيتابع حفظهم ومراجعتهم واختباراتهم ويكلّفهم بالمهام، ويرى الطلاب مهامهم وترتيبهم.</p></div></section>
+ app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">حلقتي</div><h2>حلقات الحفظ</h2><p>المعلّم المعتمد ينشئ حلقة ويرسل رمزها لطلابه، فيتابع حفظهم ومراجعتهم واختباراتهم ويكلّفهم بالمهام، ويرى الطلاب مهامهم وترتيبهم.</p></div></section>
  <section class="band"><div class="wrap tchr" id="hqw"><div class="dc"><p class="hint">جارٍ التحميل…</p></div></div></section>`;
  const w=document.getElementById("hqw");
  if(!window.FIREBASE_CONFIG||!FB){if(window.FIREBASE_CONFIG&&navigator.onLine!==false){fbInit().then(()=>{if(FB&&/^#(halaqa|join=)/.test(location.hash))route();else w.innerHTML=`<div class="dc"><p>الحلقات تحتاج اتصالًا بالإنترنت.</p></div>`});return}w.innerHTML=`<div class="dc"><p>الحلقات تحتاج اتصالًا بالإنترنت.</p></div>`;return}
@@ -1587,11 +1588,11 @@ function hqPage(pre){renderNav(-12);
 
 /* ===== وضع الطالب ===== */
 function hqStudent(w,u,pre){const{F,db}=FB,mine=st.hq||[];hqPush();
- w.innerHTML=`<div class="dc"><h3>انضمّ إلى حلقة</h3><p class="hint">اكتب الرمز الذي أعطاك إياه معلّمك. يقبلك المعلّم ثم تظهر لك مهام الحلقة.</p>
+ w.innerHTML=`${mine.length?`<details class="dc"><summary class="tbtn">+ انضمّ إلى حلقة أخرى</summary>`:`<div class="dc">`}<h3>انضمّ إلى حلقة</h3><p class="hint">اكتب الرمز الذي أعطاك إياه معلّمك. يقبلك المعلّم ثم تظهر لك مهام الحلقة.</p>
   <input id="hjc" class="srch" maxlength="8" placeholder="رمز الحلقة" value="${esc(pre||"")}" style="direction:ltr;text-align:center;letter-spacing:3px">
   <input id="hjn" class="srch" maxlength="40" placeholder="اسمك كما يراه المعلّم" value="${esc(st.name||u.displayName||"")}" style="margin-top:8px">
   <label class="hqc"><input type="checkbox" id="hjs" checked> أظهر اسمي في لوحة الصدارة لزملائي</label>
-  <button class="cta" id="hjb" style="margin-top:10px">طلب الانضمام</button><p class="hint" id="hjm" role="status"></p></div>
+  <button class="cta" id="hjb" style="margin-top:10px">طلب الانضمام</button><p class="hint" id="hjm" role="status"></p>${mine.length?"</details>":"</div>"}
   ${mine.map(h=>`<div class="dc" data-hq="${esc(h.c)}"><h3>${esc(h.n)}</h3><p class="hint">رمز الحلقة ${esc(h.c)} · تظهر باسم «${esc(h.d)}»</p><div class="hqx"><p class="hint">جارٍ التحميل…</p></div>
    <div class="syr" style="margin-top:8px"><label class="hqc"><input type="checkbox" data-hs ${h.s?"checked":""}> أظهرني في لوحة الصدارة</label><button class="tbtn danger" data-hl>مغادرة الحلقة</button></div></div>`).join("")}`;
  const head=`<tr><th>#</th><th>الاسم</th><th>المحفوظ</th><th>السلسلة</th><th>الاختبارات</th></tr>`;
@@ -1600,7 +1601,7 @@ function hqStudent(w,u,pre){const{F,db}=FB,mine=st.hq||[];hqPush();
    if(!me.exists()){x.innerHTML=`<p class="hint">لست عضوًا في هذه الحلقة الآن: ربما أخرجك المعلّم أو حذف الحلقة.</p>`;return}
    let H;try{H=(await F.getDoc(F.doc(db,"halaqat",h.c))).data()}catch(e){x.innerHTML=`<p class="hint">${hqErr(e)}</p>`;return}
    if(!H){x.innerHTML=`<p class="hint">حُذفت هذه الحلقة.</p>`;return}
-   h.n=H.nm;h.tk=(H.tk||[]).map(t=>({i:t.i,ty:t.ty,a:t.a,b:t.b,s:t.s,to:t.to}));if(!DEMO)store();
+   h.n=H.nm;h.tk=(H.tk||[]).map(t=>({i:t.i,ty:t.ty,a:t.a,b:t.b,s:t.s,to:t.to}));if(!DEMO){store();hqBadge()}
    const staff=H.own==u.uid||(H.as||[]).includes(u.uid);
    if(!me.data().ok){x.innerHTML=`<p class="hint">⏳ طلبك بانتظار موافقة المعلّم.</p>`;return}
    const tk=(H.tk||[]).filter(t=>!t.to||t.to==u.uid);
@@ -1637,12 +1638,19 @@ async function hqTeacher(w,u){const{F,db}=FB;w.innerHTML=`<div class="dc"><p cla
  if(T.st=="p"){w.innerHTML=`<div class="dc"><h3>⏳ طلبك قيد المراجعة</h3><p class="hint">أُرسل طلبك باسم «${esc(T.nm)}». ستظهر لك أدوات المعلّم هنا بعد موافقة صاحب الموقع. يمكنك أثناء ذلك استعمال وضع الطالب.</p><button class="tbtn danger" id="trx">إلغاء الطلب</button></div>`;
   document.getElementById("trx").onclick=async()=>{try{await F.deleteDoc(F.doc(db,"teachers",u.uid))}catch(e){}hqPage()};return}
  /* معلّم معتمد */
- w.innerHTML=`<div class="dc"><h3>✅ أنت معلّم معتمد</h3><p class="hint">أنشئ حلقة وأرسل رمزها لطلابك، ثم اقبل من يطلب الانضمام.</p><input id="hcn" class="srch" maxlength="60" placeholder="اسم الحلقة الجديدة، مثال: حلقة الفجر"><button class="cta" id="hcb" style="margin-top:8px">أنشئ حلقة</button><p class="hint" id="hcm" role="status"></p></div><div id="hown"><div class="dc"><p class="hint">جارٍ تحميل حلقاتك…</p></div></div>`;
+ w.innerHTML=`<div id="hpend"></div><div class="dc"><h3>حلقاتي</h3><div id="hown"><p class="hint">جارٍ تحميل حلقاتك…</p></div></div><details class="dc" id="hcd"><summary class="tbtn">+ إنشاء حلقة جديدة</summary><p class="hint" style="margin-top:8px">أنشئ حلقة وأرسل رمزها لطلابك، ثم اقبل من يطلب الانضمام.</p><input id="hcn" class="srch" maxlength="60" placeholder="اسم الحلقة، مثال: حلقة الفجر"><button class="cta" id="hcb" style="margin-top:8px">أنشئ حلقة</button><p class="hint" id="hcm" role="status"></p></details>`;
  const own=document.getElementById("hown");
  const load=async()=>{try{const q=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid)));
-   if(q.empty){own.innerHTML=`<div class="dc"><p class="hint">لم تنشئ حلقة بعد.</p></div>`;return}
-   own.innerHTML=q.docs.map(d=>`<a class="tc" href="#hqm=${d.id}"><b>${esc(d.data().nm)}</b><span>الرمز ${d.id}${d.data().open===false?" · الانضمام موقوف":""} · اضغط لإدارة الحلقة وطلابها</span></a>`).join("")}
-  catch(e){own.innerHTML=`<div class="dc"><p class="hint">${hqErr(e)}</p></div>`}};load();
+   if(q.empty){own.innerHTML=`<p class="hint">لم تنشئ حلقة بعد. ابدأ من «إنشاء حلقة جديدة».</p>`;document.getElementById("hcd").open=true;return}
+   const H=await Promise.all(q.docs.map(async d=>{let ms=[];try{ms=(await F.getDocs(F.collection(db,"halaqat",d.id,"members"))).docs.map(x=>({id:x.id,...x.data()}))}catch(e){}return{c:d.id,...d.data(),ms}}));
+   const pend=H.flatMap(h=>h.ms.filter(m=>!m.ok).map(m=>({...m,c:h.c,hn:h.nm}))),td=dnum();
+   document.getElementById("hpend").innerHTML=pend.length?`<div class="dc"><h3>طلبات الانضمام <b class="cnt">${ar(pend.length)}</b></h3>${pend.map(m=>`<div class="syr hqr"><span>${esc(m.nm)} <small>· ${esc(m.hn)}</small></span><button class="tbtn" data-pa="${m.c}/${m.id}">قبول</button><button class="tbtn danger" data-pr="${m.c}/${m.id}">رفض</button></div>`).join("")}</div>`:"";
+   own.innerHTML=H.map(h=>{const ok=h.ms.filter(m=>m.ok),np=h.ms.length-ok.length,act=ok.filter(m=>td-(m.ld||0)<7).length,idle=ok.length-act;
+    return`<a class="tc" href="#hqm=${h.c}"><b>${esc(h.nm)}${np?` <b class="cnt">${ar(np)}</b>`:""}</b><span>الرمز ${h.c} · ${ar(ok.length)} طالبًا · ${ar((h.tk||[]).length)} مهام${idle?` · ${ar(idle)} غير نشط هذا الأسبوع`:""}${h.open===false?" · الانضمام موقوف":""}</span><span class="hint sm">اضغط لإدارة الطلاب والمهام والإحصاءات</span></a>`}).join("");
+   const act=async(b,fn)=>{b.disabled=true;try{await fn();load();hqBadge()}catch(e){b.disabled=false;toast(hqErr(e))}};
+   document.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>act(b,()=>{const[c,id]=b.dataset.pa.split("/");return F.updateDoc(F.doc(db,"halaqat",c,"members",id),{ok:true})}));
+   document.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>act(b,()=>{const[c,id]=b.dataset.pr.split("/");return F.deleteDoc(F.doc(db,"halaqat",c,"members",id))}))}
+  catch(e){own.innerHTML=`<p class="hint">${hqErr(e)}</p>`}};load();
  document.getElementById("hcb").onclick=async()=>{const m=document.getElementById("hcm"),nm=document.getElementById("hcn").value.trim().slice(0,60);if(!nm){m.textContent="اكتب اسم الحلقة.";return}
   const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";m.textContent="جارٍ الإنشاء…";
   for(let k=0;k<5;k++){let c="";crypto.getRandomValues(new Uint32Array(6)).forEach(x=>c+=A[x%A.length]);
@@ -1687,7 +1695,7 @@ async function hqManage(c){renderNav(-12);app.innerHTML=`<section class="band ch
   const $=id=>document.getElementById(id),err=e=>toast("تعذّر الحفظ"+(e&&e.code?" ("+e.code+")":""));
   $("hcp").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(hqLink(c));e.target.textContent="نُسخ ✓"};
   const hs=$("hms");if(hs)hs.onchange=()=>{w.dataset.srt=hs.value;draw()};
-  w.querySelectorAll("[data-ap]").forEach(b=>b.onclick=async()=>{try{await F.updateDoc(F.doc(db,"halaqat",c,"members",b.dataset.ap),{ok:true});ms.find(m=>m.id==b.dataset.ap).ok=true;draw()}catch(e){err(e)}});
+  w.querySelectorAll("[data-ap]").forEach(b=>b.onclick=async()=>{try{await F.updateDoc(F.doc(db,"halaqat",c,"members",b.dataset.ap),{ok:true});ms.find(m=>m.id==b.dataset.ap).ok=true;draw();hqBadge()}catch(e){err(e)}});
   w.querySelectorAll("[data-rm]").forEach(b=>b.onclick=async()=>{try{await F.deleteDoc(F.doc(db,"halaqat",c,"members",b.dataset.rm));ms=ms.filter(m=>m.id!=b.dataset.rm);draw()}catch(e){err(e)}});
   w.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>student(b.dataset.st));
   w.querySelectorAll("[data-td]").forEach(b=>b.onclick=async()=>{try{await upd({tk:H.tk.filter(t=>t.i!=b.dataset.td)});draw()}catch(e){err(e)}});
@@ -1747,7 +1755,7 @@ function hqDemoFB(){const D={},td=dnum(),nm=["أحمد","سالم","يوسف","�
  return{F,db:{},D,auth:{currentUser:{uid:"me",displayName:"أنت",email:"you@example.com"},onAuthStateChanged:f=>{setTimeout(f);return()=>{}}}}}
 function hqDemoOn(){if(!DEMO){DEMO={fb:FB,hq:st.hq,role:st.role,hqd:st.hqd};FB=hqDemoFB();st.hq=[{c:"DEMO02",n:"حلقة الشيخ سعيد",d:"أنت",s:true}];st.role="t";st.hqd={}}}
 function hqDemoOff(){if(!DEMO)return;FB=DEMO.fb;st.hq=DEMO.hq;st.role=DEMO.role;st.hqd=DEMO.hqd;DEMO=null;location.hash="#halaqa"}
-const hqDemoBar=()=>DEMO?`<div class="hqdm">🧪 <b>وضع تجريبي</b> ببيانات وهمية، لا يُحفظ شيء ولا يراه أحد. <a class="tbtn" href="#hqdemo-req">طلبات المعلّمين</a><a class="tbtn" href="#halaqa">الحلقات</a><button class="tbtn" data-dx>خروج</button></div>`:"";
+const hqDemoBar=()=>DEMO?`<div class="hqdm">🧪 <b>وضع تجريبي</b> ببيانات وهمية، لا يُحفظ شيء ولا يراه أحد. <a class="tbtn" href="#hqdemo-req">طلبات المعلّمين</a><a class="tbtn" href="#halaqa">حلقتي</a><button class="tbtn" data-dx>خروج</button></div>`:"";
 document.addEventListener("click",e=>{if(e.target.closest("[data-dx]"))hqDemoOff()});
 /* طلبات المعلّمين داخل الوضع التجريبي (نسخة من قسم لوحة صاحب الموقع) */
 async function hqDemoReq(){renderNav(-12);const{F,db}=FB,L={p:"بانتظار الموافقة",ok:"معلّم معتمد",no:"مرفوض أو مسحوب"};
@@ -1760,7 +1768,12 @@ async function hqDemoReq(){renderNav(-12);const{F,db}=FB,L={p:"بانتظار ا
 const ROLES=[["v","زائر","تتصفّح وتحفظ دون حساب، ويبقى تقدّمك على هذا الجهاز فقط."],["s","طالب","يُزامَن تقدّمك بين أجهزتك، وتنضم إلى حلقة معلّمك وترى مهامك."],["t","معلّم","تطلب الاعتماد من صاحب الموقع، ثم تنشئ حلقات وتدير طلابك."]];
 const RIC={v:"👤",s:"🎓",t:"👨‍🏫"};
 const roleSeg=()=>`<div class="seg rlseg" role="group" aria-label="وضعي">${ROLES.map(([k,t])=>`<button data-rl="${k}" aria-pressed="${(st.role||"v")==k}">${RIC[k]} ${t}</button>`).join("")}</div>`;
-function roleSync(){document.querySelectorAll("[data-rl]").forEach(b=>b.setAttribute("aria-pressed",String((st.role||"v")==b.dataset.rl)))}
+function roleSync(){document.querySelectorAll("[data-rl]").forEach(b=>b.setAttribute("aria-pressed",String((st.role||"v")==b.dataset.rl)));const t=document.getElementById("hqtab");if(t)t.hidden=!(st.role=="s"||st.role=="t");hqBadge()}
+/* شارة «حلقتي»: للمعلّم عدد طلبات الانضمام الجديدة، وللطالب عدد مهامه غير المنجزة */
+let hqBN=0;async function hqBadge(){const bd=document.getElementById("hqbd");if(!bd)return;const show=n=>{hqBN=n;bd.hidden=!n;bd.textContent=n>9?"+٩":ar(n);const t=document.getElementById("hqtab");if(t)t.setAttribute("aria-label","حلقتي"+(n?`، ${ar(n)} جديد`:""))};
+ if(st.role=="s"){const u=FB&&FB.auth.currentUser,uid=u&&u.uid;if(u&&!DEMO&&!hqBadge.f){hqBadge.f=1;for(const h of st.hq||[])try{const d=await FB.F.getDoc(FB.F.doc(FB.db,"halaqat",h.c));if(d.exists())h.tk=(d.data().tk||[]).map(t=>({i:t.i,ty:t.ty,a:t.a,b:t.b,s:t.s,to:t.to}))}catch(e){}store()}show((st.hq||[]).reduce((a,h)=>a+(h.tk||[]).filter(t=>(!t.to||t.to==uid)&&hqTk(t)<100).length,0));return}
+ if(st.role!="t"||!FB||DEMO||!FB.auth.currentUser){show(0);return}const{F,db}=FB,u=FB.auth.currentUser;
+ try{const q=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid)));let n=0;for(const d of q.docs){const c=await F.getCountFromServer(F.query(F.collection(db,"halaqat",d.id,"members"),F.where("ok","==",false)));n+=c.data().count}show(n)}catch(e){}}
 const signedIn=()=>!!(FB&&!DEMO&&FB.auth.currentUser);
 function setRole(r){if(r!="v"&&!signedIn()){welOpen(r);return}
  st.role=r;localStorage.setItem("jzwel","1");save();roleSync();const d=document.getElementById("rlq");if(d)d.remove();
@@ -1776,7 +1789,7 @@ function welOpen(want){let d=document.getElementById("rlq");if(!d){d=document.cr
  d.querySelector("#wv").onclick=()=>{if(!want){st.role="v";localStorage.setItem("jzwel","1");store();roleSync()}close()};
  d.querySelector("#wgo").onclick=()=>{d.querySelector("#wms").textContent="جارٍ فتح نافذة Google…";localStorage.setItem("jzwel","1");document.getElementById("fbi").click();
   const t=setInterval(()=>{if(!document.body.contains(d)){clearInterval(t);return}if(signedIn()){clearInterval(t);if(want)setRole(want);else if(st.role&&st.role!="v"){roleSync();close()}else step2()}},700)}}
-document.getElementById("rlset").innerHTML=roleSeg();
+document.getElementById("rlset").innerHTML=roleSeg();roleSync();
 function roleAsk(){if((st.role&&st.role!="v")||document.getElementById("rlq")||!signedIn())return;welOpen()}
 function tourMaybe(){if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!/^#(t=|join=|hqdemo|hqm=)/.test(location.hash))setTimeout(tourOpen,400)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rl]");if(b&&!b.closest("#rlq"))setRole(b.dataset.rl)});
@@ -1813,7 +1826,7 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
   let unsub=null;
   A.onAuthStateChanged(auth,u=>{if(u)localStorage.setItem("jzfb","1");else localStorage.removeItem("jzfb");if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
-   if(/^#(halaqa|join=|hqm=)/.test(location.hash))route();if(!u)return;setTimeout(roleAsk,4000);
+   if(/^#(halaqa|join=|hqm=)/.test(location.hash))route();if(!u){hqBadge();return}setTimeout(roleAsk,4000);setTimeout(hqBadge,2500);
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
    const send=async()=>{if(busy){again=true;return}busy=true;try{await F.setDoc(ref,{p:JSON.stringify(snapObj()),t:st.t||Date.now(),e:u.email||"",n:u.displayName||""})}catch(e){}hqPush();busy=false;if(again){again=false;send()}};
    push=()=>{if(first)return;clearTimeout(T);T=setTimeout(send,1500)};
