@@ -1,8 +1,9 @@
 import re
+KC={'iz':'izhar','ig':'idg','in':'idg','iq':'iqlab','ik':'ikhfa','gh':'ghunna'}
 K={'iz':'إظهار','ig':'إدغام بغنة','in':'إدغام بغير غنة','iq':'إقلاب','ik':'إخفاء','gh':'غنة'}
 def ay(t,k=''):
     # {..} colored segment
-    t=re.sub(r'\{([^}]*)\}',lambda m:f'<b class="k-{k}">{m.group(1)}</b>' if k else m.group(1),t)
+    t=re.sub(r'\{([^}]*)\}',lambda m:f'<b class="c-{KC[k]}">{m.group(1)}</b>' if k else m.group(1),t)
     return f'<span class="ay">﴿{t}﴾</span>'
 def exs(L,k=''): return ' '.join(ay(x,k) for x in L)
 def tbl(rows,k):
