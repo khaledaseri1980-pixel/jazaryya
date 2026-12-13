@@ -203,6 +203,7 @@ body{font-size:calc(17px*var(--fs,1))}
 .act button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--verse);font-size:15px}
 .shp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 12px}.shp[hidden]{display:none}.shp a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
 .act button.mem[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.w.won{background:color-mix(in srgb,var(--teal) 32%,transparent);border-radius:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 32%,transparent)}
 .v.playing,.ml.playing{border-color:var(--teal)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
 .v.mem-on .num{background:var(--ok);color:#fff;border-color:var(--ok)}
 #plo[aria-pressed=true]{background:#fbeee6;outline:3px solid var(--gold)}
@@ -2083,6 +2084,7 @@ const ICP='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidd
 function printCh(){document.body.classList.add("prch");const done=()=>{document.body.classList.remove("prch");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)}
 /* ٣٨ ما الجديد */
 const NEWS=[
+ ["2026-12-13a","تمييز الكلمة أثناء التلاوة",["عند الاستماع تُضاء الكلمة التي يقرؤها الشيخ داخل البيت، في صفحة المتن وصفحات الأبواب (التوقيت تقريبي)"]],
  ["2026-12-12j","الوضع البسيط",["وضع بسيط يُظهر الأساسيات فقط بخط أكبر: من الإعدادات ← المظهر، أو من أسفل الرئيسية"]],
  ["2026-12-12i","خيارات التكرار",["زر التكرار في شريط الاستماع صار يعرض: تكرار البيت الحالي، أو الباب كاملًا، أو المتن كاملًا","الاختبار يُفتح في شاشة مستقلة"]],
  ["2026-12-12h","علامات مرجعية وتكرار مجموعة أبيات",["ضع علامة مرجعية على أي بيت من صفحة الباب، وتجدها في «العلامات المرجعية» بصفحة المتن","كرّر مجموعة أبيات تختارها (من بيت إلى بيت وعدد المرات) من صفحة المتن","حالة تنزيل التلاوة لكل قارئ: منزّلة أو لا، ونسبة التنزيل، والحجم"]],
@@ -2375,6 +2377,17 @@ async function adminPage(){renderNav(-31);app.innerHTML=`<section class="band ch
  $("mda").onclick=async()=>{const e=$("mde").value.trim().toLowerCase();if(!/^[^@\s\/]+@[^@\s\/]+$/.test(e)){toast("اكتب بريدًا صحيحًا");return}try{await F.setDoc(F.doc(db,"admins",e),{at:F.serverTimestamp()});$("mde").value="";mdDraw()}catch(x){toast("تعذّر الإضافة")}};
  $("mdl").onclick=async e=>{const b=e.target.closest("[data-mr]");if(!b)return;try{await F.deleteDoc(F.doc(db,"admins",b.dataset.mr));mdDraw()}catch(x){toast("تعذّر الحذف")}}}
 {const _r=route;route=function(...a){if(location.hash=="#admin"){document.body.classList.remove("quiet");return adminPage()}const r=_r(...a);if(location.hash=="#inbox")setTimeout(roleUI,1500);return r}}
+/* تمييز الكلمة المقروءة أثناء التلاوة (توقيت تقريبي داخل كل شطر بحسب طول الكلمة) */
+{const wWrap=el=>{if(el._ws)return el._ws;const hs=el.id[0]=="m"?[...el.children].filter(c=>!c.classList.contains("num")):[...el.querySelectorAll(".txt>span")];
+ el._ws=hs.map(h=>{const ws=[];let wi=-1,sp=true;const tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  nodes.forEach(t=>{const f=document.createDocumentFragment();t.data.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){sp=true;f.append(p);return}if(sp){ws[++wi]={els:[],len:0};sp=false}const s=document.createElement("span");s.className="w";s.textContent=p;ws[wi].els.push(s);ws[wi].len+=p.replace(/[ً-ْٰـ]/g,"").length||1;f.append(s)});t.replaceWith(f)});
+  return ws});return el._ws};
+ let wOn=null,raf=0;const clr=()=>{if(wOn){wOn.forEach(x=>x.classList.remove("won"));wOn=null}};
+ const tick=()=>{raf=0;if(au.paused){clr();return}raf=requestAnimationFrame(tick);const n=cur,el=n&&Q.length&&(document.getElementById("b"+n)||document.getElementById("m"+n)),f=document.getElementById("plf");
+  if(!el||(f&&!f.checked)||!TIMES[n-1])return clr();const H=HM[rcId()]||HM.sw,[a,b]=TIMES[n-1],m=H&&H[n-1]&&H[n-1]>a&&H[n-1]<b?H[n-1]:(a+b)/2,t=au.currentTime;
+  if(t<a||t>b)return clr();const k=t<m?1:0,ws=wWrap(el)[1-k];if(!ws||!ws.length)return clr();const s=k?a:m,e=k?m:b,tot=ws.reduce((x,w)=>x+w.len,0),r=(t-s)/(e-s)*tot;let c=0,i=0;for(;i<ws.length-1;i++){c+=ws[i].len;if(r<c)break}
+  const els=ws[i].els;if(wOn===els)return;clr();els.forEach(x=>x.classList.add("won"));wOn=els};
+ au.addEventListener("play",()=>{if(!raf)raf=requestAnimationFrame(tick)});au.addEventListener("pause",clr)}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
