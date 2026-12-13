@@ -11,5 +11,5 @@ window.FIREBASE_CONFIG = {
   /* مفتاح موقع reCAPTCHA v3 لتفعيل App Check (اتركه فارغًا لتعطيله) */
   appCheckKey: "",
   /* مفتاح Web Push (Cloud Messaging ← Web Push certificates) لتفعيل إشعارات الورد والموقع مغلق */
-  vapidKey: ""
+  vapidKey: "BIsKtKy8bjuvpyGnjldDKaviVxWtwIPLrk64ciEqqOOvu2x43_Y6Mt2nIlBkNKAQlIyr_pRUc4b9XANVTdG6OUw"
 };
