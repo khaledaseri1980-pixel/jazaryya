@@ -157,6 +157,7 @@ body.off-rec .rec,body.off-voice [data-x="voice"],body.off-contact [data-rep],bo
 .letters button.on{background:var(--verse);color:#fff;border-color:var(--verse)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .hqdm{background:#fff4d6;color:#5a4300;border:1px dashed #c9a227;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.rlhm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.rlseg button{padding:0 12px}
 .rlq{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:200;padding:16px}.rlq .dc{max-width:460px;width:100%}.rlb{display:grid;gap:10px}
 .hqm{display:flex;gap:8px;margin-bottom:4px}.hqm .on{background:var(--verse);color:#fff}.hqc{display:flex;gap:8px;align-items:center;margin-top:8px}
 .hqan{background:var(--panel);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0}.hqtl{display:grid;gap:8px}
@@ -490,6 +491,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
 <main id="app"><p class="band">جارٍ التحميل…</p></main>
  <div class="set" id="set" hidden><div class="seth"><b>الإعدادات</b><button class="ib sm" id="setx" aria-label="إغلاق">✕</button></div>
   <p class="sprog"><small id="prog"></small></p>
+  <div class="srow2 col rlrow"><span>وضعي</span><span id="rlset"></span></div>
   <details class="sgrp" open><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg>المظهر</summary>
   <div class="srow2"><span>الوضع</span><div class="seg" id="thg"><button data-th="light">نهاري</button><button data-th="auto">تلقائي</button><button data-th="dark">ليلي</button></div></div>
   <div class="srow2"><span>لون السمة</span><div class="seg sw" id="acg"><button data-acc="maroon" aria-label="عنابي" title="عنابي"><i style="background:#5b1a24"></i></button><button data-acc="green" aria-label="أخضر" title="أخضر"><i style="background:#1d4d3a"></i></button><button data-acc="blue" aria-label="أزرق" title="أزرق"><i style="background:#1b3a5c"></i></button><button data-acc="brown" aria-label="بني" title="بني"><i style="background:#5a3a22"></i></button></div></div>
@@ -1467,6 +1469,7 @@ function home(keep){renderNav(-1);
  const tot=ALL.reduce((a,c)=>a+c.v.length,0);
  app.innerHTML=`<section class="hero band"><div class="wrap"><div><h1>شرح المقدمة الجزرية</h1>
  <p>متن ابن الجزري بيتًا بيتًا، مع الشرح والتلاوة بصوت الشيخ أيمن سويد والشيخ سعد الغامدي، والحفظ والاختبارات.</p>
+ <div class="rlhm"><small>وضعي:</small>${roleSeg()}</div>
  <div class="hprog"><div><b>${ar(Object.keys(st.mem||{}).length)}</b> من ${ar(tot)} بيتًا محفوظًا</div><div class="pbar"><i style="width:${Object.keys(st.mem||{}).length/tot*100}%"></i></div></div>
  <div class="ctas"><a class="cta" href="#ch${(st.last??0)+1}">${st.last!=null?"تابع من حيث توقفت":"ابدأ من الباب الأول"}</a><a class="cta ghost" href="#matn">استمع للمتن</a></div></div>
  <div class="side"><div class="rw">${rosette()}</div><div class="open-verse">يَقُولُ رَاجِي عَفْوِ رَبٍّ سَامِعِ<br>مُحَمَّدُ بْنُ الْجَزَرِيِّ الشَّافِعِي</div></div></div></section>
@@ -1565,10 +1568,6 @@ const hqLink=c=>location.origin+location.pathname+"#join="+c;
 const tName2=id=>{try{return tName(id)}catch(e){return id}};
 const TKT={h:"ورد حفظ",r:"ورد مراجعة",x:"اختبار",n:"تكليف أو ملاحظة"};
 const tkDesc=t=>`${TKT[t.ty]||""}${t.ty=="h"||t.ty=="r"?` · الأبيات ${ar(t.a)}–${ar(t.b)}`:""}${t.due?` · حتى ${esc(t.due)}`:""}`;
-/* اختيار الوضع بعد أول دخول */
-function roleAsk(){if(st.role||document.getElementById("rlq")||!FB||!FB.auth.currentUser)return;const d=document.createElement("div");d.id="rlq";d.className="rlq";
- d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><h3 id="rlqh">كيف ستستعمل الموقع؟</h3><p class="hint">تستطيع التبديل لاحقًا من صفحة الحلقات.</p><div class="rlb"><button class="tc" data-r="s"><b>🎓 طالب</b><span>تحفظ وتختبر، وتنضم إلى حلقة معلّمك برمزها.</span></button><button class="tc" data-r="t"><b>👨‍🏫 معلّم</b><span>ترسل طلبًا لصاحب الموقع، وبعد موافقته تنشئ حلقات وتدير طلابك.</span></button></div></div>`;
- document.body.append(d);d.onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;st.role=b.dataset.r;save();d.remove();if(st.role=="t")location.hash="#halaqa";else toast("وضع الطالب. للانضمام إلى حلقة افتح «الحلقات».")}}
 function hqPage(pre){renderNav(-12);
  app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">الحلقات</div><h2>حلقات الحفظ</h2><p>المعلّم المعتمد ينشئ حلقة ويرسل رمزها لطلابه، فيتابع حفظهم ومراجعتهم واختباراتهم ويكلّفهم بالمهام، ويرى الطلاب مهامهم وترتيبهم.</p></div></section>
  <section class="band"><div class="wrap tchr" id="hqw"><div class="dc"><p class="hint">جارٍ التحميل…</p></div></div></section>`;
@@ -1580,7 +1579,7 @@ function hqPage(pre){renderNav(-12);
  if(pre&&st.role!="s"&&!st.role)st.role="s";
  const mode=pre?"s":st.role=="t"?"t":"s";
  w.innerHTML=`${hqDemoBar()}<div class="hqm" role="tablist"><button role="tab" class="tbtn ${mode=="s"?"on":""}" aria-selected="${mode=="s"}" data-md="s">🎓 وضع الطالب</button><button role="tab" class="tbtn ${mode=="t"?"on":""}" aria-selected="${mode=="t"}" data-md="t">👨‍🏫 وضع المعلّم</button></div><div id="hqb" class="tchr"></div>`;
- w.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{st.role=b.dataset.md;hqSave();if(location.hash!="#halaqa")history.replaceState(null,"","#halaqa");hqPage()});
+ w.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{st.role=b.dataset.md;hqSave();roleSync();if(location.hash!="#halaqa")history.replaceState(null,"","#halaqa");hqPage()});
  const b=document.getElementById("hqb");mode=="t"?hqTeacher(b,u):hqStudent(b,u,pre)}
 
 /* ===== وضع الطالب ===== */
@@ -1754,6 +1753,30 @@ async function hqDemoReq(){renderNav(-12);const{F,db}=FB,L={p:"بانتظار ا
   ${a.map(t=>`<div class="inb"><header><b>${esc(t.nm)}</b><span>${esc(t.em)}</span><span>${L[t.st]}</span></header>${t.note?`<p>${esc(t.note)}</p>`:""}<div class="syr">${t.st!="ok"?`<button class="tbtn" data-ts="ok" data-tu="${t.id}">قبول</button>`:""}${t.st=="p"?`<button class="tbtn danger" data-ts="no" data-tu="${t.id}">رفض</button>`:""}${t.st=="ok"?`<button class="tbtn danger" data-ts="no" data-tu="${t.id}">سحب الصلاحية</button>`:""}</div></div>`).join("")}</div></section>`;
  app.querySelectorAll("[data-ts]").forEach(b=>b.onclick=async()=>{await F.updateDoc(F.doc(db,"teachers",b.dataset.tu),{st:b.dataset.ts});hqDemoReq()})}
 
+/* الترحيب عند أول زيارة: الدخول ثم اختيار الوضع (طالب أو معلّم)، أو المتابعة زائرًا دون حساب */
+const ROLES=[["v","زائر","تتصفّح وتحفظ دون حساب، ويبقى تقدّمك على هذا الجهاز فقط."],["s","طالب","يُزامَن تقدّمك بين أجهزتك، وتنضم إلى حلقة معلّمك وترى مهامك."],["t","معلّم","تطلب الاعتماد من صاحب الموقع، ثم تنشئ حلقات وتدير طلابك."]];
+const RIC={v:"👤",s:"🎓",t:"👨‍🏫"};
+const roleSeg=()=>`<div class="seg rlseg" role="group" aria-label="وضعي">${ROLES.map(([k,t])=>`<button data-rl="${k}" aria-pressed="${(st.role||"v")==k}">${RIC[k]} ${t}</button>`).join("")}</div>`;
+function roleSync(){document.querySelectorAll("[data-rl]").forEach(b=>b.setAttribute("aria-pressed",String((st.role||"v")==b.dataset.rl)))}
+const signedIn=()=>!!(FB&&!DEMO&&FB.auth.currentUser);
+function setRole(r){if(r!="v"&&!signedIn()){welOpen(r);return}
+ st.role=r;localStorage.setItem("jzwel","1");save();roleSync();const d=document.getElementById("rlq");if(d)d.remove();
+ if(r=="t")location.hash="#halaqa";else toast(r=="s"?"وضع الطالب. انضم إلى حلقة معلّمك من «الحلقات».":"وضع الزائر: تقدّمك محفوظ على هذا الجهاز.");tourMaybe()}
+function welOpen(want){let d=document.getElementById("rlq");if(!d){d=document.createElement("div");d.id="rlq";d.className="rlq";document.body.append(d)}
+ const close=()=>{d.remove();tourMaybe()};
+ const step2=()=>{d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><h3 id="rlqh">كيف ستستعمل الموقع؟</h3><p class="hint">تستطيع التبديل لاحقًا من الرئيسية أو الإعدادات.</p><div class="rlb">${ROLES.filter(r=>r[0]!="v").map(([k,t,s])=>`<button class="tc" data-r="${k}"><b>${RIC[k]} ${t}</b><span>${s}</span></button>`).join("")}</div></div>`;
+  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>setRole(b.dataset.r))};
+ if(signedIn()){if(want)setRole(want);else step2();return}
+ d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><h3 id="rlqh">أهلًا بك في شرح المقدمة الجزرية</h3><p class="hint">${want=="t"?"وضع المعلّم يحتاج تسجيل الدخول أولًا.":want=="s"?"وضع الطالب يحتاج تسجيل الدخول أولًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامَن بين أجهزتك، ثم اختر: طالب أو معلّم."}</p>
+  <button class="cta" id="wgo" style="width:100%">الدخول بحساب Google</button><p class="hint sm" id="wms" role="status"></p>
+  <button class="tc" id="wv" style="width:100%;margin-top:6px"><b>${RIC.v} ${want?"إلغاء":"المتابعة زائرًا"}</b><span>${want?"البقاء في وضعك الحالي.":ROLES[0][2]}</span></button></div>`;
+ d.querySelector("#wv").onclick=()=>{if(!want){st.role="v";localStorage.setItem("jzwel","1");store();roleSync()}close()};
+ d.querySelector("#wgo").onclick=()=>{d.querySelector("#wms").textContent="جارٍ فتح نافذة Google…";localStorage.setItem("jzwel","1");document.getElementById("fbi").click();
+  const t=setInterval(()=>{if(!document.body.contains(d)){clearInterval(t);return}if(signedIn()){clearInterval(t);if(want)setRole(want);else if(st.role&&st.role!="v"){roleSync();close()}else step2()}},700)}}
+document.getElementById("rlset").innerHTML=roleSeg();
+function roleAsk(){if((st.role&&st.role!="v")||document.getElementById("rlq")||!signedIn())return;welOpen()}
+function tourMaybe(){if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!/^#(t=|join=|hqdemo|hqm=)/.test(location.hash))setTimeout(tourOpen,400)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rl]");if(b&&!b.closest("#rlq"))setRole(b.dataset.rl)});
 /* مزامنة تلقائية عبر Firebase: الدخول بـ Google وحفظ التقدّم في Firestore (users/<uid>) */
 /* تُحمَّل مكتبة Firebase عند الحاجة فقط: لمن سجّل دخوله سابقًا، أو عند فتح المزامنة أو الحلقات أو إرسال رسالة */
 let fbP=null;const fbCfg=window.FIREBASE_CONFIG;if(fbCfg&&fbCfg.apiKey)document.getElementById("fbx").hidden=false;
@@ -2334,7 +2357,7 @@ function tourGo(i,back){if(i<0)return;if(i>=TOUR.length){tourClose();location.ha
 function tourOpen(){if(!tEl){tEl=document.createElement("div");tEl.className="tour";tEl.setAttribute("role","dialog");tEl.setAttribute("aria-modal","true");tEl.setAttribute("aria-labelledby","tth");tEl.innerHTML='<div class="tcard"></div>';document.body.appendChild(tEl);
   tEl.addEventListener("click",e=>{if(e.target==tEl)tourClose()});let x0=null;tEl.addEventListener("pointerdown",e=>{x0=e.clientX});tEl.addEventListener("pointerup",e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)tourGo(tI+(d<0?1:-1))})}
  tEl.hidden=false;tI=0;tourGo(0,false);requestAnimationFrame(()=>tEl.classList.add("on"));document.addEventListener("keydown",tourKey,true)}
-if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!location.hash.startsWith("#t="))setTimeout(tourOpen,700);
+if(!localStorage.getItem("jzwel")&&!st.role&&!localStorage.getItem("jzfb")&&!/^#(t=|join=|hqdemo|hqm=)/.test(location.hash))setTimeout(()=>welOpen(),700);else tourMaybe();
 /* ===== مركز الاختبارات: اختبار الحفظ واختبار الفهم، بالأبواب والصعوبة، مع التفسير والسجل والأخطاء ونقاط الضعف ===== */
 const LCD=[["e","سهل"],["m","متوسط"],["h","صعب"]],LCK={h:"اختبار الحفظ",f:"اختبار الفهم"};
 const vStr=v=>`${v[1]} ... ${v[2]}`;
