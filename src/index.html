@@ -346,6 +346,7 @@ body.simple .tgrid .tg2:first-child{grid-template-columns:1fr}body.simple .wrap.
 .v .txt>span{text-wrap:balance}
 @media(max-width:560px){.v{grid-template-columns:minmax(0,1fr)!important}.v .act{flex-direction:row!important;justify-content:flex-end;padding:0 14px 10px!important;gap:8px}.v .act button{width:38px;height:38px}}
 .emf{margin-top:6px}.emf summary{cursor:pointer;font-size:14px;padding:6px 0}.emg{display:flex;flex-direction:column;gap:8px;margin-top:6px}.emg input{background:#ffffff14;color:var(--bandInk);border:1px solid #ffffff40}.emg small{font-size:13px;opacity:.9}
+.ic{display:flex;align-items:center;gap:8px}.lgb{border:1px solid #ffffff66;background:transparent;color:var(--bandInk,#fff);border-radius:999px;padding:0 14px;min-height:38px;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}.lgb.in{width:38px;padding:0;background:var(--gold);color:#1d1615;border:0;font-size:17px}body.simple .lgb:not(.in){display:inline-block!important}
 body.quiet header,body.quiet .tabs,body.quiet footer,body.quiet .pl{display:none!important}body.quiet{padding-bottom:0!important}
 .qr-top{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}.qr-top select{font:inherit;max-width:60vw}.qr-top .seg button{color:var(--ink);border:1px solid var(--line);background:var(--panel);min-width:40px;min-height:36px;border-radius:10px}.qr-top a{white-space:nowrap}body.quiet .ssp{top:auto;bottom:16px}
 .qread{max-width:760px;margin:0 auto;padding:24px 18px 80px;text-align:center}.qread h2{font-family:Amiri,serif;color:var(--verse);font-size:30px;margin:28px 0 14px}.qread p{font-family:var(--vf),Amiri,serif;font-size:calc(26px*var(--fs,1));line-height:2.1;margin:0 0 18px;color:var(--ink)}.qread p span{display:block}.qread p small{font-family:inherit;font-size:14px;color:var(--mute)}
@@ -473,7 +474,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
 <body>
 <header>
  <div class="top"><a class="brand" href="#home">شرح المقدمة الجزرية</a>
-  <div class="ic"><button class="ib" id="sb" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
+  <div class="ic"><button class="lgb" id="lgb" type="button">تسجيل الدخول</button><button class="ib" id="sb" aria-label="بحث" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div></div>
  <div class="srow" id="srow" hidden><input id="q1" class="srch" type="search" placeholder="ابحث في الأبيات والشرح" aria-label="بحث"></div>
 </header>
 
@@ -1843,7 +1844,7 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
    fbs.textContent="جارٍ حذف بياناتك…";try{for(const h of st.hq||[])await F.deleteDoc(F.doc(db,"halaqat",h.c,"members",u.uid)).catch(()=>{});const oq=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid))).catch(()=>null);if(oq)for(const d of oq.docs){const mq=await F.getDocs(F.collection(db,"halaqat",d.id,"members")).catch(()=>null);if(mq)for(const x of mq.docs)await F.deleteDoc(x.ref).catch(()=>{});const nq=await F.getDocs(F.collection(db,"halaqat",d.id,"notes")).catch(()=>null);if(nq)for(const x of nq.docs)await F.deleteDoc(x.ref).catch(()=>{});await F.deleteDoc(d.ref).catch(()=>{})}st.hq=[];store();await F.deleteDoc(F.doc(db,"teachers",u.uid)).catch(()=>{});await F.deleteDoc(F.doc(db,"users",u.uid));await u.delete();fbs.textContent="حُذف حسابك وبياناتك من السحابة. تقدّمك على هذا الجهاز باقٍ."}
    catch(e){fbs.textContent=e&&e.code=="auth/requires-recent-login"?"حُذفت بياناتك. لحذف الحساب نفسه سجّل الخروج ثم ادخل من جديد وكرّر الحذف.":"تعذّر الحذف، حاول مرة أخرى."}fbdN=0;fbd.textContent="حذف حسابي من السحابة"};
   let unsub=null;
-  A.onAuthStateChanged(auth,u=>{if(u)localStorage.setItem("jzfb","1");else localStorage.removeItem("jzfb");if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;document.getElementById("emf").hidden=!!u;document.getElementById("phf").hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
+  A.onAuthStateChanged(auth,u=>{try{lgbUpd(u)}catch(e){}if(u)localStorage.setItem("jzfb","1");else localStorage.removeItem("jzfb");if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;document.getElementById("emf").hidden=!!u;document.getElementById("phf").hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
    if(/^#(halaqa|join=|hqm=)/.test(location.hash))route();if(!u){hqBadge();return}setTimeout(roleAsk,4000);setTimeout(hqBadge,2500);
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
@@ -2451,7 +2452,7 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
   if(t.closest("#lcfin")&&all)lcRun(lcGen("b",-1,"h",40),{k:"b",ch:-1,d:"h",t:"الاختبار الختامي"})
   if(t.closest("#lcst"))lcStats()}}}
 {const P=document.getElementById("pl"),M=document.getElementById("plm"),ap=m=>{P.classList.toggle("min",m);document.body.classList.toggle("plmin",m);M.setAttribute("aria-label",m?"تكبير الشريط":"تصغير الشريط")};ap(localStorage.jzplm=="1");M.onclick=()=>{const m=!P.classList.contains("min");localStorage.jzplm=m?"1":"0";ap(m)}}
-{const S=document.getElementById("set"),cl=()=>{if(!S.hidden)document.getElementById("setx").click()};addEventListener("hashchange",cl);document.addEventListener("click",e=>{if(!S.hidden&&!S.contains(e.target)&&!e.target.closest("#gb,dialog,.rpd,#rpd"))cl()});S.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.sgrp")&&d.open)S.querySelectorAll("details.sgrp[open]").forEach(x=>{if(x!=d)x.open=false})},true)}
+{const S=document.getElementById("set"),cl=()=>{if(!S.hidden)document.getElementById("setx").click()};addEventListener("hashchange",cl);document.addEventListener("click",e=>{if(!S.hidden&&!S.contains(e.target)&&!e.target.closest("#gb,#lgb,dialog,.rpd,#rpd"))cl()});S.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.sgrp")&&d.open)S.querySelectorAll("details.sgrp[open]").forEach(x=>{if(x!=d)x.open=false})},true)}
 {const _t=tests;tests=function(){_t();const tl=app.querySelector(".tl"),xt=app.querySelector(".xtl"),lk=app.querySelector('a.tc[href="#teacher"]');if(tl)tl.insertAdjacentHTML("beforebegin",'<h3 class="tgh">أنواع الأسئلة</h3>');if(xt)xt.insertAdjacentHTML("beforebegin",'<h3 class="tgh">اختبارات خاصة</h3>');if(lk){const p=lk.parentElement;p.classList.add("tlinks");p.insertAdjacentHTML("beforebegin",'<h3 class="tgh">للمعلّمين والحلقات</h3>');(tl||xt)&&(tl||xt).parentElement.appendChild(p.previousElementSibling)&&tl.parentElement.appendChild(p)}}}
 /* علامات مرجعية وتكرار مجموعة أبيات */
 {const bmT=n=>{st.bm=st.bm||{};if(st.bm[n])delete st.bm[n];else st.bm[n]=Date.now();save();return !!st.bm[n]};
@@ -2704,6 +2705,11 @@ function pvVerse(n,a){const v=VT[n];if(!v)return;const old=[v[1],v[2],v[3]];[v[1
   if(t<a||t>b)return clr();const k=t<m?1:0,ws=wWrap(el)[1-k];if(!ws||!ws.length)return clr();const s=k?a:m,e=k?m:b,tot=ws.reduce((x,w)=>x+w.len,0),r=(t-s)/(e-s)*tot;let c=0,i=0;for(;i<ws.length-1;i++){c+=ws[i].len;if(r<c)break}
   const els=ws[i].els;if(wOn===els)return;clr();els.forEach(x=>x.classList.add("won"));wOn=els};
  au.addEventListener("play",()=>{if(!raf)raf=requestAnimationFrame(tick)});au.addEventListener("pause",clr)}
+/* زر الدخول في الشريط العلوي */
+function lgbUpd(u){const b=document.getElementById("lgb");if(!b)return;if(u){const n=(u.displayName||u.email||u.phoneNumber||"؟").trim();b.classList.add("in");b.textContent=n.replace(/^\+/,"").charAt(0).toUpperCase();b.title="حسابك: "+n;b.setAttribute("aria-label","حسابك: "+n)}else{b.classList.remove("in");b.textContent="تسجيل الدخول";b.title="";b.setAttribute("aria-label","تسجيل الدخول")}}
+{const b=document.getElementById("lgb");if(localStorage.getItem("jzfb"))b.hidden=true;
+ b.onclick=()=>{const S=document.getElementById("set");if(S.hidden)document.getElementById("gb").click();const x=document.getElementById("fbx"),d=x&&x.closest("details");if(d)d.open=true;fbInit();setTimeout(()=>{if(x){x.hidden=false;x.scrollIntoView({block:"start",behavior:"smooth"})}},150)};
+ const t=setInterval(()=>{if(typeof FB!="undefined"&&FB&&FB.auth){clearInterval(t);b.hidden=false;lgbUpd(FB.auth.currentUser)}},700);setTimeout(()=>{if(!localStorage.getItem("jzfb"))b.hidden=false},0)}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
