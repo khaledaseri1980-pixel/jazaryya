@@ -154,6 +154,7 @@ th{color:var(--mute);font-weight:500}
 .mpi{flex:1;display:grid;gap:1px;min-width:0}.mpi small{opacity:.75;font-size:12px}.mpi b{font-size:19px}.mpi span{font-size:13px;opacity:.85}.mpi .lnk{color:var(--gold);font-size:13px}
 .mpp{width:62px;height:62px;border-radius:50%;border:0;background:var(--gold);color:#1d1615;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 4px 14px #0004;transition:transform .15s}.mpp:active{transform:scale(.94)}.mpp svg{margin-left:4px}
 .mtl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mtb{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:inherit;font-size:12.5px;cursor:pointer;transition:background .15s}.mtb svg{color:var(--verse)}.mtb.on{border-color:var(--verse);background:color-mix(in srgb,var(--verse) 10%,var(--panel))}
+.mrng:not([open]){display:none}.sgh{font-size:17px;margin:12px 0 2px;color:var(--accent,inherit)}.sdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}.sug{position:relative;margin-top:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;display:flex;flex-direction:column;box-shadow:0 8px 24px #0003}.sug[hidden]{display:none}.sugh{padding:4px 10px;color:var(--mute)}.sgi{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;color:inherit;text-decoration:none}.sgi:hover,.sgi:focus{background:var(--bg)}.sgi small{margin-inline-start:auto;color:var(--mute);font-size:12px}
 .mrng>summary{display:none}.mrng{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .mlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mlinks a{text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
 .hprog{margin:14px 0 4px;max-width:420px}.hprog b{font-size:26px;color:var(--gold)}.hprog .pbar{background:#ffffff26}
@@ -958,7 +959,7 @@ q:[["الروم يكون في:",["المفتوح والمنصوب","المضمو
 ["«تأمنّا» تُقرأ لحفص بـ:",["الإظهار فقط","الإشمام أو الروم (الاختلاس)","الإدغام المحض فقط","السكت"],1,""]]}
 ];
 
-if(MT=="t")ALL.splice(0,ALL.length,...TU.ALL);
+if(MT=="t"){window.JALL=ALL.slice();ALL.splice(0,ALL.length,...TU.ALL)}
 const C=ALL;
 /* أدوات */
 const MG=[["الجوف",[["ا و ي","jawf","حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. مخرجها مقدَّر ينتهي بانتهاء هواء الفم.",1]]],
@@ -2570,21 +2571,58 @@ function bioPage(){renderNav(-18);app.innerHTML=`<section class="band chhead"><d
  </div></section>`;scrollTo(0,0)}
 /* البحث المتقدم: الأبيات والشرح والخلاصات والمصطلحات والأحكام والأمثلة القرآنية والأخطاء الشائعة وملاحظاتي */
 const qNorm=t=>norm(String(t).replace(/[ؐ-ًؚ-ٰٟۖ-ۭ]/g,"").replace(/ٱ/g,"ا"));
-let sFlt="all";
-search=function(q){const nq=qNorm(q).trim();if(nq.length<2){route();return}renderNav(-3);const R=[],has=t=>qNorm(t).includes(nq);
- C.forEach((c,i)=>{c.v.forEach(v=>{if(has(v[1]+" "+v[2]))R.push(["v",`#b${v[0]}`,`الباب ${ar(i+1)} · البيت ${ar(v[0])}`,v[1]+" ... "+v[2],""]);else if(has(v[3]))R.push(["x",`#b${v[0]}`,`الباب ${ar(i+1)} · شرح البيت ${ar(v[0])}`,v[1]+" ... "+v[2],v[3]])});c.pts.forEach(p=>{if(has(p))R.push(["x",`#ch${i+1}`,`الباب ${ar(i+1)} · خلاصة الباب`,c.t,p])})});
- GL().forEach(([t,d,i])=>{if(has(t+" "+d))R.push(["g",`#glossary`,"مصطلح · الباب "+ar(i+1),t,d])});
- RULES.forEach(r=>{if(has(r[1]+" "+r[6]))R.push(["r",`#rule-${r[0]}`,"حكم",r[1],r[6]])});
- Object.entries(EX).forEach(([i,L])=>L.forEach(([rt,E])=>E.forEach(([su,ay,t])=>{if(has(t)||has(rt)||has("سورة "+SN[su]))R.push(["q",`#ch${+i+1}`,`سورة ${SN[su]} ${ar(ay)} · ${rt}`,t,""])})));
- MIST.forEach((L,i)=>L.forEach(x=>{if(has(x))R.push(["m","#mistakes","خطأ شائع · الباب "+ar(i+1),ALL[i].t,x])}));
+/* البحث الشامل: الصفحات، الأبواب، الأحكام، المصطلحات، الأبيات، الشرح، الأسئلة، الأمثلة القرآنية… في هذا المتن أو كل المتون */
+const sNrm=t=>qNorm(String(t).replace(/<[^>]+>/g," ").replace(/ء/g,"")).replace(/\s+/g," ").trim();
+let sFlt="all",sScope=(()=>{try{return localStorage.getItem("jzss2")||"one"}catch(_){return "one"}})();
+const SRK=["p","c","r","g","v","x","k","q","m","n"],SRN={p:["الصفحات","📄"],c:["الأبواب","📚"],r:["الأحكام","🎨"],g:["المصطلحات","📖"],v:["الأبيات","📜"],x:["الشرح","💡"],k:["الأسئلة","❓"],q:["الأمثلة القرآنية","🕌"],m:["الأخطاء الشائعة","⚠️"],n:["ملاحظاتي","✏️"]};
+const RCOL=n=>/إظهار/.test(n)?"#546e7a":/إقلاب/.test(n)?"#00acc1":/إخفاء/.test(n)?"#00897b":/إدغام|المثلين|المتجانسين|المتقاربين/.test(n)?"#7cb342":/غن/.test(n)?"#2e7d32":/لازم/.test(n)?"#8b0000":/متصل|منفصل/.test(n)?"#e57373":/مد|المد/.test(n)?"#ef6c00":/قلقل/.test(n)?"#1565c0":/تفخيم|ترقيق/.test(n)?"#6d4c41":"#9e9e9e";
+const PG=()=>{const J=MT=="j",L=[["#home","الرئيسية","البداية الصفحة الأولى"],["#matn","المتن كاملًا","التلاوة الاستماع القارئ تشغيل"],["#abwab","الأبواب","الفهرس الأبواب"],["#tests","الاختبارات","اختبار أسئلة امتحان"],["#account","الحساب","حسابي الدخول تسجيل الملف"],["#account/profile","الملف الشخصي","الاسم الصورة"],["#account/ach","الشهادات والإنجازات","شهادة إتمام أوسمة إنجازاتي"],["#stats","الإحصاءات","تقدمي رسم بياني"],["#glossary","معجم المصطلحات","مصطلحات تعريفات"],["#notes","ملاحظاتي","ملاحظات"],["#bm","العلامات","علامة محفوظات"],["#read","القراءة الهادئة","قراءة"],["#news","ما الجديد","تحديثات أخبار"],["#faq","الأسئلة الشائعة","مساعدة"],["#about","عن الموقع","من نحن"],["#start","دليل البدء","طريقة الاستعمال شرح الموقع"],["#share","مشاركة الموقع","رمز QR"],["#mode","وضعي","طالب معلم زائر"]];
+ if(J)L.push(["#rules","فهرس الأحكام","أحكام التجويد"],["#map","الخريطة الذهنية","مخطط"],["#compare","جداول المقارنة","مقارنة"],["#mistakes","الأخطاء الشائعة","لحن"],["#bio","تراجم","الناظم القراء سيرة"]);
+ if(typeof tOn=="function"&&tOn())L.push(["#halaqa","الحلقات","حلقة معلم طلاب"],["#teacher","اختبار لطلابك","معلم"]);
+ document.querySelectorAll("#set details.sgrp>summary").forEach((s,i)=>L.push(["#account/g"+i,"الإعدادات: "+s.textContent.trim(),"إعدادات ضبط"]));return L};
+let OTHD=null,OTHP=null;const OTH=()=>OTHD;
+function OTHload(){if(OTHD)return Promise.resolve(OTHD);if(OTHP)return OTHP;const k=MT=="t"?"j":"t";
+ if(k=="j"&&window.JALL){OTHD={k,A:window.JALL};return Promise.resolve(OTHD)}
+ return OTHP=fetch(MTS.t.u+"index.html").then(r=>r.text()).then(t=>{const i=t.indexOf("window.TU=");const j=t.indexOf("<\/script>",i);const o={};(new Function("window",t.slice(i,j)))(o);OTHD={k,A:o.TU.ALL};return OTHD}).catch(()=>{OTHP=null;return null})}
+function sRun(nq,all){const R=[],has=t=>t&&sNrm(t).includes(nq),M=MTS[MT].s;
+ PG().forEach(([h,t,kw])=>{if(has(t+" "+kw))R.push(["p",h,"صفحة",t,""])});
+ C.forEach((c,i)=>{if(has(c.t)||has(c.d))R.push(["c",`#ch${i+1}`,`${M} · الباب ${ar(i+1)}`,c.t,c.d||""])});
+ RULES.forEach(r=>{if(has(r[1]+" "+r[6]))R.push(["r",(MT=="j"?"":"./")+`#rule-${r[0]}`,"حكم"+(MT=="t"?" · في الجزرية":""),r[1],r[6],RCOL(r[1])])});
+ GL().forEach(([t,d,i])=>{if(has(t+" "+d))R.push(["g","#glossary","مصطلح · الباب "+ar(i+1),t,d,/حكم|إظهار|إدغام|إخفاء|إقلاب|مد|غن|قلقل/.test(t)?RCOL(t):""])});
+ C.forEach((c,i)=>{c.v.forEach(v=>{if(has(v[1]+" "+v[2]))R.push(["v",`#b${v[0]}`,`${M} · الباب ${ar(i+1)} · البيت ${ar(v[0])}`,v[1]+" ... "+v[2],""]);else if(has(v[3]))R.push(["x",`#b${v[0]}`,`${M} · شرح البيت ${ar(v[0])}`,v[1]+" ... "+v[2],v[3]])});
+  (c.pts||[]).forEach(p=>{if(has(p))R.push(["x",`#ch${i+1}`,`الباب ${ar(i+1)} · خلاصة الباب`,c.t,p])});
+  (c.tx||[]).forEach(([tt,h])=>{if(has(tt+" "+h))R.push(["x",`#ch${i+1}`,`الباب ${ar(i+1)} · شرح الباب`,tt,String(h).replace(/<[^>]+>/g," ").replace(/[{}]/g,"").replace(/\s+/g," ")])});
+  (c.q||[]).forEach(x=>{if(has(x[0]+" "+(x[1]||[]).join(" ")+" "+(x[3]||"")))R.push(["k",`#ch${i+1}`,`سؤال · الباب ${ar(i+1)}`,x[0],x[3]||""])})});
+ Object.entries(EX).forEach(([i,L])=>L.forEach(([rt,E])=>E.forEach(([su,ay,t])=>{if(has(t)||has(rt)||has("سورة "+SN[su]))R.push(["q",`#ch${+i+1}`,`سورة ${SN[su]} ${ar(ay)} · ${rt}`,t,"",RCOL(rt)])})));
+ MIST.forEach((L,i)=>L.forEach(x=>{if(has(x)&&C[i])R.push(["m",MT=="j"?"#mistakes":`#ch${i+1}`,"خطأ شائع · الباب "+ar(i+1),C[i].t,x])}));
  Object.entries(st.nt||{}).forEach(([n,t])=>{if(has(t))R.push(["n",`#b${n}`,"ملاحظتي · البيت "+ar(n),VT[n]?VT[n][1]:"",t])});
- const F=[["all","الكل"],["v","الأبيات"],["x","الشرح"],["q","الأمثلة القرآنية"],["r","الأحكام"],["g","المصطلحات"],["m","الأخطاء الشائعة"],["n","ملاحظاتي"]].filter(([k])=>k=="all"||R.some(x=>x[0]==k));if(!F.some(f=>f[0]==sFlt))sFlt="all";
- const S=R.filter(x=>sFlt=="all"||x[0]==sFlt);
- app.innerHTML=`<section class="band"><div class="wrap"><h2 class="sec">نتائج البحث عن «${esc(q)}»</h2><p class="hint">${R.length?ar(R.length)+" نتيجة في الأبيات والشروح والمصطلحات والأحكام والأمثلة القرآنية.":"لا نتائج. جرّب كلمة أخرى."}</p>
+ if(all){const O=OTH();if(O){const P=MT=="t"?"./":MTS.t.u,N=MTS[O.k].s;O.A.forEach((c,i)=>{const f=c.v[0]&&c.v[0][0];if(f&&(has(c.t)||has(c.d)))R.push(["c",P+"#b"+f,N+" · باب",c.t,c.d||""]);
+  c.v.forEach(v=>{if(has(v[1]+" "+v[2]))R.push(["v",P+"#b"+v[0],`${N} · البيت ${ar(v[0])}`,v[1]+" ... "+v[2],""]);else if(has(v[3]))R.push(["x",P+"#b"+v[0],`${N} · شرح البيت ${ar(v[0])}`,v[1]+" ... "+v[2],v[3]])});
+  (c.tx||[]).forEach(([tt,h])=>{if(f&&has(tt+" "+h))R.push(["x",P+"#b"+f,`${N} · شرح الباب`,tt,String(h).replace(/<[^>]+>/g," ").replace(/[{}]/g,"")])});
+  (c.q||[]).forEach(x=>{if(f&&has(x[0]))R.push(["k",P+"#b"+f,`${N} · سؤال`,x[0],x[3]||""])})})}}
+ return R}
+/* اقتراحات أثناء الكتابة */
+const sugBox=document.createElement("div");sugBox.className="sug";sugBox.hidden=true;document.getElementById("srow").append(sugBox);
+function sugShow(v){const nq=sNrm(v);let L=[];
+ if(nq.length<1){L=[...C.slice(0,4).map((c,i)=>["c",`#ch${i+1}`,c.t]),...(MT=="j"?RULES.slice(0,3).map(r=>["r","#rule-"+r[0],r[1]]):[]),["p","#tests","الاختبارات"],["p","#account/ach","الشهادات والإنجازات"]]}
+ else{const has=t=>sNrm(t).includes(nq);PG().forEach(([h,t,kw])=>{if(has(t+" "+kw))L.push(["p",h,t])});C.forEach((c,i)=>{if(has(c.t))L.push(["c",`#ch${i+1}`,c.t])});RULES.forEach(r=>{if(has(r[1]))L.push(["r",(MT=="j"?"":"./")+"#rule-"+r[0],r[1]])});GL().forEach(([t])=>{if(has(t))L.push(["g","#glossary",t])});L=L.slice(0,7)}
+ sugBox.innerHTML=(nq?"":`<small class="sugh">اقتراحات</small>`)+L.map(([k,h,t])=>`<a href="${h}" class="sgi"><span>${SRN[k][1]}</span>${esc(t)}<small>${SRN[k][0]}</small></a>`).join("");sugBox.hidden=!L.length}
+{const q1=document.getElementById("q1");q1.placeholder="ابحث في الأبواب والأحكام والأبيات والشرح والصفحات";q1.addEventListener("focus",()=>sugShow(q1.value));q1.addEventListener("input",()=>sugShow(q1.value));
+ q1.addEventListener("keydown",e=>{if(e.key=="Enter"){sugBox.hidden=true;search(q1.value);q1.blur()}else if(e.key=="Escape")sugBox.hidden=true});
+ sugBox.addEventListener("click",e=>{if(e.target.closest("a")){sugBox.hidden=true;q1.value=""}});document.addEventListener("click",e=>{if(!e.target.closest("#srow"))sugBox.hidden=true});
+ if(sScope=="all")setTimeout(()=>OTHload(),3000)}
+search=function(q){const nq=sNrm(q);if(nq.length<2){route();return}renderNav(-3);const R=sRun(nq,sScope=="all");
+ const F=[["all","الكل"],...SRK.map(k=>[k,SRN[k][0]])].filter(([k])=>k=="all"||R.some(x=>x[0]==k));if(!F.some(f=>f[0]==sFlt))sFlt="all";
+ const S=R.filter(x=>sFlt=="all"||x[0]==sFlt),G=SRK.filter(k=>S.some(x=>x[0]==k));
+ const card=([k,h,a,b,c,dot])=>`<a class="rs" href="${h}" style="text-decoration:none;color:inherit"><small>${a}</small><b class="${k=="q"?"am":""}">${dot?`<i class="sdot" style="background:${dot}"></i>`:""}${esc(b)}</b>${c?`<span>${esc(String(c).slice(0,220))}</span>`:""}</a>`;
+ app.innerHTML=`<section class="band"><div class="wrap"><h2 class="sec">نتائج البحث عن «${esc(q)}»</h2>
+ <div class="seg ssc" style="margin:4px 0 8px"><button data-ss="one" aria-pressed="${sScope!="all"}">${MTS[MT].n} فقط</button><button data-ss="all" aria-pressed="${sScope=="all"}">كل المتون</button></div>
+ <p class="hint">${R.length?ar(R.length)+" نتيجة.":(sScope=="all"&&!OTH()?"جارٍ تحميل المتن الآخر…":"لا نتائج. جرّب كلمة أخرى.")}</p>
  ${R.length?`<div class="sflt">${F.map(([k,t])=>`<button data-sf="${k}" aria-pressed="${k==sFlt}">${t} (${ar(k=="all"?R.length:R.filter(x=>x[0]==k).length)})</button>`).join("")}</div>`:""}
- <div class="res">${S.slice(0,200).map(([k,h,a,b,c])=>`<a class="rs" href="${h}" style="text-decoration:none;color:inherit"><small>${a}</small><b class="${k=="q"?"am":""}">${esc(b)}</b>${c?`<span>${esc(c)}</span>`:""}</a>`).join("")}</div></div></section>`;
- app.querySelector(".sflt")?.addEventListener("click",e=>{const b=e.target.closest("[data-sf]");if(b){sFlt=b.dataset.sf;search(q)}});
- app.querySelector(".res").addEventListener("click",()=>{document.getElementById("q1").value=""})};
+ <div class="res">${G.map(k=>`<h3 class="sgh">${SRN[k][1]} ${SRN[k][0]}</h3>`+S.filter(x=>x[0]==k).slice(0,sFlt=="all"?8:200).map(card).join("")+(sFlt=="all"&&S.filter(x=>x[0]==k).length>8?`<button class="tbtn" data-sf="${k}">عرض كل ${SRN[k][0]} (${ar(S.filter(x=>x[0]==k).length)})</button>`:"")).join("")}</div></div></section>`;
+ app.querySelector(".ssc").onclick=e=>{const b=e.target.closest("[data-ss]");if(!b)return;sScope=b.dataset.ss;try{localStorage.setItem("jzss2",sScope)}catch(_){}if(sScope=="all")OTHload().then(()=>search(q));search(q)};
+ app.addEventListener("click",e=>{const b=e.target.closest("[data-sf]");if(b){sFlt=b.dataset.sf;search(q);scrollTo(0,0)}});
+ app.querySelector(".res").addEventListener("click",e=>{if(e.target.closest(".rs")){document.getElementById("q1").value="";sugBox.hidden=true}})};
 const _route4=route;
 route=function(){const h=location.hash;if(h=="#compare"){document.body.classList.remove("quiet");return cmpPage()}if(h=="#mistakes"){document.body.classList.remove("quiet");return mistPage()}if(h=="#bio"){document.body.classList.remove("quiet");return bioPage()}return _route4()};
 /* ===== سجّل تلاوتك، بطاقة البيت، ما الجديد، الطباعة، الأسئلة الشائعة ===== */
