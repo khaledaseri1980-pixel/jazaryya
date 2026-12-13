@@ -1602,10 +1602,10 @@ function hqStudent(w,u,pre){const{F,db}=FB,mine=st.hq||[];hqPush();
    let H;try{H=(await F.getDoc(F.doc(db,"halaqat",h.c))).data()}catch(e){x.innerHTML=`<p class="hint">${hqErr(e)}</p>`;return}
    if(!H){x.innerHTML=`<p class="hint">حُذفت هذه الحلقة.</p>`;return}
    h.n=H.nm;h.tk=(H.tk||[]).map(t=>({i:t.i,ty:t.ty,a:t.a,b:t.b,s:t.s,to:t.to}));if(!DEMO){store();hqBadge()}
-   const staff=H.own==u.uid||(H.as||[]).includes(u.uid);
+   const mineT=H.own==u.uid,asst=!mineT&&(H.as||[]).includes(u.uid);
    if(!me.data().ok){x.innerHTML=`<p class="hint">⏳ طلبك بانتظار موافقة المعلّم.</p>`;return}
    const tk=(H.tk||[]).filter(t=>!t.to||t.to==u.uid);
-   x.innerHTML=`${staff?`<p><a class="tbtn" href="#hqm=${h.c}">🛠 إدارة الحلقة (مساعد المعلّم)</a></p>`:""}${H.ann?`<div class="hqan">📢 ${esc(H.ann)}</div>`:""}
+   x.innerHTML=`${asst?`<p><a class="tbtn" href="#hqm=${h.c}">🛠 إدارة الحلقة (عيّنك المعلّم مساعدًا)</a></p>`:mineT?`<p class="hint sm">أنت معلّم هذه الحلقة. تديرها من «وضع المعلّم».</p>`:""}${H.ann?`<div class="hqan">📢 ${esc(H.ann)}</div>`:""}
     <h4>مهامي</h4>${tk.length?`<div class="hqtl">${tk.map(t=>{const p=hqTk(t),late=t.due&&t.due<hqDay()&&p<100;return`<div class="hqt${p>=100?" ok":late?" late":""}"><b>${esc(t.t||TKT[t.ty])}</b><small>${tkDesc(t)}${late?" · متأخرة":""}</small>
      <div class="hqp"><i style="width:${p}%"></i></div><small>${ar(p)}٪</small>${t.ty=="x"&&t.u?` <a class="tbtn" href="${esc(t.u)}">ابدأ الاختبار</a>`:""}${t.ty=="r"||t.ty=="n"?` <button class="tbtn" data-dn="${esc(t.i)}">${p>=100?"✓ أنجزت":"أنجزت"}</button>`:""}${t.ty=="h"?` <a class="tbtn" href="#b${t.a}">افتح الأبيات</a>`:""}</div>`}).join("")}</div>`:`<p class="hint">لا مهام الآن.</p>`}
     <h4>لوحة الصدارة</h4><div class="tbl hqb"><p class="hint">جارٍ التحميل…</p></div>`;
