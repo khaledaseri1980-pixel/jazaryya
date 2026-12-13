@@ -12,6 +12,17 @@ const TO={compress:{passes:2},mangle:true,format:{comments:false}};
  let out=await minify(src,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:false,keepClosingSlash:true});
  out=out.replace(/@@JS(\d+)@@/g,(m,i)=>js[+i]);
  fs.writeFileSync(R+'/index.html',out);
+ /* صفحة متن تحفة الأطفال tuhfa/: نفس الصفحة، تُحدّد المتنَ من المسار، وكل الروابط النسبية تعود للجذر بـ <base> */
+ const TD='شرح متن تحفة الأطفال والغلمان للشيخ سليمان الجمزوري: ٦١ بيتًا مشكولة مع شرح كل بيت، وتلاوة الشيخ سعد الغامدي وغيره، وأمثلة قرآنية، واختبارات، وخطة حفظ.';
+ let t=out.replace('<head>','<head><base href="../">');
+ t=t.replace(/<title>[^<]*<\/title>/,'<title>شرح تحفة الأطفال للجمزوري | روضة التجويد</title>')
+  .replace(/(<meta name="description" content=")[^"]*/,'$1'+TD).replace(/(<meta property="og:description" content=")[^"]*/,'$1'+TD).replace(/(<meta name="twitter:description" content=")[^"]*/,'$1'+TD)
+  .replace(/(<meta property="og:title" content=")[^"]*/,'$1شرح تحفة الأطفال للجمزوري').replace(/(<meta name="twitter:title" content=")[^"]*/,'$1شرح تحفة الأطفال للجمزوري')
+  .replace(/(<meta name="keywords" content=")[^"]*/,'$1شرح تحفة الأطفال, تحفة الأطفال, متن التحفة, الجمزوري, تجويد, أحكام النون الساكنة والتنوين, أحكام الميم الساكنة, المدود, حفظ التحفة')
+  .replace(/<link rel="canonical" href="[^"]*">/,'<link rel="canonical" href="https://khaledaseri1980-pixel.github.io/jazaryya/tuhfa/">')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'');
+ if(!t.includes('<base href="../">')||!t.includes('tuhfa/">'))throw new Error('tuhfa page');
+ fs.mkdirSync(R+'/tuhfa',{recursive:true});fs.writeFileSync(R+'/tuhfa/index.html',t);
  const m=await terser.minify(fs.readFileSync(R+'/src/sw.js','utf8'),TO);fs.writeFileSync(R+'/sw.js',m.code);
  console.log('built index.html',(Buffer.byteLength(out)/1024).toFixed(0)+'KB from',(Buffer.byteLength(fs.readFileSync(R+'/src/index.html'))/1024).toFixed(0)+'KB');
 })().catch(e=>{console.error('BUILD FAILED:',e.message||e);process.exit(1)});

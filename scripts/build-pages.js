@@ -48,6 +48,7 @@ const today=new Date().toISOString().slice(0,10);
 fs.writeFileSync(R+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${BASE}</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>
+<url><loc>${BASE}tuhfa/</loc><lastmod>${today}</lastmod><priority>0.9</priority></url>
 ${ALL.map((c,k)=>`<url><loc>${BASE}bab/${k+1}/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>`).join('\n')}
 </urlset>
 `);
