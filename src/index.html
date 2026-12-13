@@ -529,7 +529,7 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
    <div class="syr"><button class="tbtn" id="fbi">الدخول بحساب Google</button><button class="tbtn" id="fbr" hidden>طريقة دخول أخرى</button><button class="tbtn" id="fbo" hidden>تسجيل الخروج</button><button class="tbtn danger" id="fbd" hidden>حذف حسابي من السحابة</button></div><details class="emf" id="emf"><summary>الدخول بالبريد الإلكتروني وكلمة المرور</summary><div class="emg"><input class="srch" id="eme" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr"><input class="srch" id="emp" type="password" autocomplete="current-password" placeholder="كلمة المرور (٦ أحرف على الأقل)" dir="ltr"><div class="syr"><button class="tbtn" id="emi">دخول</button><button class="tbtn" id="emc">إنشاء حساب</button><button class="tbtn" id="emr">نسيت كلمة المرور</button></div><small id="ems" role="status"></small></div></details><details class="emf" id="phf"><summary>الدخول برقم الهاتف</summary><div class="emg"><input class="srch" id="phn" type="tel" autocomplete="tel" inputmode="tel" placeholder="رقم الجوال مثل 05xxxxxxxx" dir="ltr"><div class="syr"><button class="tbtn" id="phs">أرسل رمز التحقق</button></div><input class="srch" id="phc" inputmode="numeric" autocomplete="one-time-code" placeholder="الرمز المرسل إليك" dir="ltr" hidden><div class="syr"><button class="tbtn" id="phv" hidden>تأكيد الرمز</button></div><small id="phm" role="status"></small><div id="phrc"></div></div></details><small id="fbw" class="fbw" hidden></small></div>
   <div class="sync"><b>إعادة ضبط التقدّم</b><small>يمحو المحفوظ ونتائج الاختبارات والخطة والمراجعة من هذا الجهاز. صدّر ملفًا أولًا إن أردت الاحتفاظ بنسخة.</small>
    <div class="syr"><button class="tbtn danger" id="rst">إعادة الضبط</button><small id="rss" role="status"></small></div></div>
-  <details class="more"><summary>خيارات أخرى: ملف التقدّم ورمز النقل</summary>
+  <details class="more" hidden style="display:none"><summary>خيارات أخرى: ملف التقدّم ورمز النقل</summary>
   <div class="sync"><b>ملف التقدّم</b><small>احفظ تقدّمك في ملف على جهازك، واستورده متى شئت. يُدمج مع الموجود ولا يمحوه.</small>
    <div class="syr"><button class="tbtn" id="dex">تصدير إلى ملف</button><label class="tbtn" style="display:inline-flex;align-items:center">استيراد من ملف<input type="file" id="dim" accept=".json,application/json" hidden></label><small id="dms" role="status"></small></div></div>
     <div class="sync"><b>نقل التقدّم برمز (احتياطي)</b><small>انسخ الرمز هنا، ثم الصقه في الموقع على الجهاز الآخر واضغط «استعادة». يُدمج مع ما فيه ولا يمحوه.</small>
@@ -1769,7 +1769,7 @@ async function hqDemoReq(){renderNav(-12);const{F,db}=FB,L={p:"بانتظار ا
 /* الترحيب عند أول زيارة: الدخول ثم اختيار الوضع (طالب أو معلّم)، أو المتابعة زائرًا دون حساب */
 const ROLES=[["v","زائر","تتصفّح وتحفظ دون حساب، ويبقى تقدّمك على هذا الجهاز فقط."],["s","طالب","يُزامَن تقدّمك بين أجهزتك، وتنضم إلى حلقة معلّمك وترى مهامك."],["t","معلّم","تطلب الاعتماد من صاحب الموقع، ثم تنشئ حلقات وتدير طلابك."]];
 const RIC={v:"👤",s:"🎓",t:"👨‍🏫"};
-const tOn=()=>{if(localStorage.getItem("jzrole")=="owner")return true;try{return !featOff("tmode")}catch(e){return false}};
+const tOn=()=>{if(localStorage.getItem("jzrole")=="owner"&&!sessionStorage.getItem("jzpv"))return true;try{return !featOff("tmode")}catch(e){return false}};
 const effRole=()=>st.role=="t"&&!tOn()?"s":(st.role||"v"),ROLESon=()=>ROLES.filter(r=>r[0]!="t"||tOn());
 const roleSeg=()=>!tOn()?"":`<div class="seg rlseg" role="group" aria-label="وضعي">${ROLESon().map(([k,t])=>`<button data-rl="${k}" aria-pressed="${effRole()==k}">${RIC[k]} ${t}</button>`).join("")}</div>`;
 function rlUI(){const on=tOn(),r=document.getElementById("rlset");if(r)r.innerHTML=roleSeg();const rr=document.querySelector(".rlrow");if(rr)rr.hidden=!on;const hm=document.getElementById("rlhm");if(hm){hm.hidden=!on;hm.querySelector(".rlhs").innerHTML=roleSeg()}document.querySelectorAll("[data-rl]").forEach(b=>b.setAttribute("aria-pressed",String(effRole()==b.dataset.rl)));const t=document.getElementById("hqtab");if(t)t.hidden=!on||!(st.role=="s"||st.role=="t")}
@@ -2620,12 +2620,12 @@ async function banCheck(){if(!FB||!FB.auth.currentUser)return;const{F,db,auth}=F
  if(!b){b=document.createElement("div");b.id="banb";b.className="annb";document.querySelector("header").after(b)}const u=d.data().until;
  b.innerHTML=`<div class="wrap"><span>حسابك موقوف ${u&&u.toMillis()<4e12?"حتى "+fmtD(u):""}${d.data().why?" · "+esc(d.data().why):""}. لا تُزامن بياناتك ولا يمكنك المشاركة في الحلقات خلال ذلك، ويبقى الموقع متاحًا للتعلّم.</span></div>`}catch(e){}}
 /* ٤ المعاينة كزائر أو كمشرف */
-document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("#pvv"))return;sessionStorage.setItem("jzpv","v");const sx=document.getElementById("setx");if(sx&&!document.getElementById("set").hidden)sx.click();roleCheck().then(()=>{location.hash="#home";route();toast("تعرض الموقع الآن كما يراه الزائر. للرجوع اضغط «إنهاء المعاينة» في الشريط السفلي.")})});
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("#pvv"))return;sessionStorage.setItem("jzpv","v");location.hash="#home";location.reload()});
 
 const PV=()=>sessionStorage.getItem("jzpv")||"";
 {const _rc=roleCheck;roleCheck=async function(){await _rc();banCheck();const p=PV();let b=document.getElementById("pvb");
  if(p&&ROLE=="owner"){ROLE=p=="m"?"mod":"";roleUI();if(!b){b=document.createElement("div");b.id="pvb";b.className="pvb";document.body.appendChild(b)}
-  b.innerHTML=`<span>👁 تعاين الموقع ${p=="m"?"كمشرف":"كزائر"}</span><button class="tbtn" id="pvx">إنهاء المعاينة</button>`;document.getElementById("pvx").onclick=()=>{sessionStorage.removeItem("jzpv");b.remove();roleCheck().then(()=>{if(location.hash=="#admin")route()})}}
+  b.innerHTML=`<span>👁 تعاين الموقع ${p=="m"?"كمشرف":"كزائر"}</span><button class="tbtn" id="pvx">إنهاء المعاينة</button>`;document.getElementById("pvx").onclick=()=>{sessionStorage.removeItem("jzpv");b.remove();if(!location.hash.startsWith("#admin")){location.reload();return}roleCheck().then(()=>{if(location.hash=="#admin")route()})}}
  else if(b&&!p)b.remove()}}
 /* معاينة تعديل بيت قبل نشره */
 function pvVerse(n,a){const v=VT[n];if(!v)return;const old=[v[1],v[2],v[3]];[v[1],v[2],v[3]]=[a[0]||v[1],a[1]||v[2],a[2]||v[3]];let b=document.getElementById("pvb2");if(!b){b=document.createElement("div");b.id="pvb2";b.className="pvb";document.body.appendChild(b)}
@@ -2706,7 +2706,7 @@ function pvVerse(n,a){const v=VT[n];if(!v)return;const old=[v[1],v[2],v[3]];[v[1
   const els=ws[i].els;if(wOn===els)return;clr();els.forEach(x=>x.classList.add("won"));wOn=els};
  au.addEventListener("play",()=>{if(!raf)raf=requestAnimationFrame(tick)});au.addEventListener("pause",clr)}
 /* زر الدخول في الشريط العلوي */
-function lgbUpd(u){const b=document.getElementById("lgb");if(!b)return;if(u){const n=(u.displayName||u.email||u.phoneNumber||"؟").trim();b.classList.add("in");b.textContent=n.replace(/^\+/,"").charAt(0).toUpperCase();b.title="حسابك: "+n;b.setAttribute("aria-label","حسابك: "+n)}else{b.classList.remove("in");b.textContent="تسجيل الدخول";b.title="";b.setAttribute("aria-label","تسجيل الدخول")}}
+function lgbUpd(u){const b=document.getElementById("lgb");if(!b)return;if(sessionStorage.getItem("jzpv"))u=null;if(u){const n=(u.displayName||u.email||u.phoneNumber||"؟").trim();b.classList.add("in");b.textContent=n.replace(/^\+/,"").charAt(0).toUpperCase();b.title="حسابك: "+n;b.setAttribute("aria-label","حسابك: "+n)}else{b.classList.remove("in");b.textContent="تسجيل الدخول";b.title="";b.setAttribute("aria-label","تسجيل الدخول")}}
 {const b=document.getElementById("lgb");if(localStorage.getItem("jzfb"))b.hidden=true;
  b.onclick=()=>{const S=document.getElementById("set");if(S.hidden)document.getElementById("gb").click();const x=document.getElementById("fbx"),d=x&&x.closest("details");if(d)d.open=true;fbInit();setTimeout(()=>{if(x){x.hidden=false;x.scrollIntoView({block:"start",behavior:"smooth"})}},150)};
  const t=setInterval(()=>{if(typeof FB!="undefined"&&FB&&FB.auth){clearInterval(t);b.hidden=false;lgbUpd(FB.auth.currentUser)}},700);setTimeout(()=>{if(!localStorage.getItem("jzfb"))b.hidden=false},0)}
