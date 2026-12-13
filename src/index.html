@@ -203,6 +203,7 @@ body{font-size:calc(17px*var(--fs,1))}
 .act button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--verse);font-size:15px}
 .shp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 12px}.shp[hidden]{display:none}.shp a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
 .act button.mem[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.pvb{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:var(--gold,#c9a227);color:#1d1a12;font-weight:700}.rpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rpg .dc{padding:10px;text-align:center}.rpg .dc b{display:block;font-size:22px}.rpo{padding-inline-start:22px;line-height:1.9}.lgr{justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
 .w.won{background:color-mix(in srgb,var(--teal) 32%,transparent);border-radius:6px;box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 32%,transparent)}
 .v.playing,.ml.playing{border-color:var(--teal)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
 .v.mem-on .num{background:var(--ok);color:#fff;border-color:var(--ok)}
@@ -1631,7 +1632,7 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
    if(/^#(halaqa|join=)/.test(location.hash))route();if(!u)return;
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
-   const send=async()=>{if(busy){again=true;return}busy=true;try{await F.setDoc(ref,{p:JSON.stringify(snapObj()),t:st.t||Date.now()})}catch(e){}hqPush();busy=false;if(again){again=false;send()}};
+   const send=async()=>{if(busy){again=true;return}busy=true;try{await F.setDoc(ref,{p:JSON.stringify(snapObj()),t:st.t||Date.now(),e:u.email||"",n:u.displayName||""})}catch(e){}hqPush();busy=false;if(again){again=false;send()}};
    push=()=>{if(first)return;clearTimeout(T);T=setTimeout(send,1500)};
    unsub=F.onSnapshot(ref,sn=>{if(sn.metadata.hasPendingWrites||sn.metadata.fromCache)return;
     const r=sn.exists()?sn.data():null;let o=null;if(r)try{o=JSON.parse(r.p)}catch(e){}
@@ -2084,6 +2085,7 @@ const ICP='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidd
 function printCh(){document.body.classList.add("prch");const done=()=>{document.body.classList.remove("prch");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)}
 /* ٣٨ ما الجديد */
 const NEWS=[
+ ["2026-12-13b","أدوات الإدارة",["تعديلات المشرفين تنتظر موافقة صاحب الموقع","سجل التعديلات مع الاسترجاع","المعاينة كزائر أو كمشرف","مراقبة الكلمات الممنوعة","إدارة المستخدمين والتقارير","إعلانات مجدولة وموجّهة لحلقات معيّنة"]],
  ["2026-12-13a","تمييز الكلمة أثناء التلاوة",["عند الاستماع تُضاء الكلمة التي يقرؤها الشيخ داخل البيت، في صفحة المتن وصفحات الأبواب (التوقيت تقريبي)"]],
  ["2026-12-12j","الوضع البسيط",["وضع بسيط يُظهر الأساسيات فقط بخط أكبر: من الإعدادات ← المظهر، أو من أسفل الرئيسية"]],
  ["2026-12-12i","خيارات التكرار",["زر التكرار في شريط الاستماع صار يعرض: تكرار البيت الحالي، أو الباب كاملًا، أو المتن كاملًا","الاختبار يُفتح في شاشة مستقلة"]],
@@ -2315,7 +2317,7 @@ const siteApply=()=>{const P=SITE.pub||{},X=SITE.fix||{};
  /* ٥ التصحيحات */for(const [n,a] of Object.entries(X.v||{})){const v=VT[n];if(!v)continue;v._o=v._o||[v[1],v[2],v[3]];[v[1],v[2],v[3]]=[a[0]||v._o[0],a[1]||v._o[1],a[2]||v._o[2]]}
  /* ٤ ما الجديد */NEWS.splice(0,NEWS.length-SITE0,...(P.news||[]).filter(x=>x&&x[0]&&x[1]));
  /* ٨ الميزات الموقوفة */const off=P.off||[];document.body.className=document.body.className.replace(/\boff-\w+/g,"").trim();off.forEach(k=>document.body.classList.add("off-"+k));
- /* ٣ الإعلان */let a=document.getElementById("annb");const A=P.ann;if(A&&A.on&&A.t&&localStorage.getItem("jzann")!=A.id){if(!a){a=document.createElement("div");a.id="annb";a.className="annb";document.querySelector("header").after(a)}
+ /* ٣ الإعلان */let a=document.getElementById("annb");const A=P.ann,now=Date.now();if(A&&A.on&&A.t&&localStorage.getItem("jzann")!=A.id&&(!A.s||now>=A.s)&&(!A.e||now<A.e)&&(!A.h||!A.h.length||A.id=="pv"||(st.hq||[]).some(x=>A.h.includes(x.c)))){if(!a){a=document.createElement("div");a.id="annb";a.className="annb";document.querySelector("header").after(a)}
   a.innerHTML=`<div class="wrap"><span>${esc(A.t)}</span>${A.u?`<a class="tbtn" href="${esc(A.u)}">${esc(A.l||"التفاصيل")}</a>`:""}<button class="ib sm" aria-label="إخفاء الإعلان">✕</button></div>`;a.querySelector("button").onclick=()=>{localStorage.setItem("jzann",A.id);a.remove()}}else if(a)a.remove()};
 const FEAT=[["halaqa","الحلقات ولوحة الصدارة"],["teacher","وضع المعلّم"],["voice","التسميع الصوتي"],["rec","سجّل تلاوتك"],["contact","تواصل معنا والإبلاغ عن خطأ"]];
 const featOff=k=>(SITE.pub.off||[]).includes(k);
@@ -2342,7 +2344,7 @@ async function roleUI(){let row=document.getElementById("admr");if(!ROLE){if(row
  document.getElementById("gb").classList.toggle("adot",n>0)}
 {const t=setInterval(()=>{if(FB&&FB.auth){clearInterval(t);FB.auth.onAuthStateChanged(()=>roleCheck())}},500)}
 if(localStorage.getItem("jzrole"))fbInit();
-async function siteSave(d,obj){const{F,db}=FB;await F.setDoc(F.doc(db,"site",d),{j:JSON.stringify(obj),at:F.serverTimestamp()});SITE[d]=obj;localStorage.setItem("jzsite",JSON.stringify(SITE));siteApply()}
+async function siteSave(d,obj,what){const{F,db}=FB;const prev=JSON.stringify(SITE[d]||{});await F.setDoc(F.doc(db,"site",d),{j:JSON.stringify(obj),at:F.serverTimestamp()});SITE[d]=obj;localStorage.setItem("jzsite",JSON.stringify({pub:SITE.pub,fix:SITE.fix}));siteApply();logAdd(what||(d=="pub"?"تعديل الإعدادات العامة":"تعديل التصحيحات"),d,prev)}
 /* اللوحة */
 async function adminPage(){renderNav(-31);app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">خاص</div><h2>لوحة صاحب الموقع</h2><p>لا تظهر هذه الصفحة إلا لصاحب الموقع ومن يضيفهم مشرفين.</p></div></section><section class="band"><div class="wrap adm" id="adw"><p class="hint">جارٍ التحميل…</p></div></section>`;scrollTo(0,0);
  const w=document.getElementById("adw");await fbInit();if(!FB){w.innerHTML=`<p class="hint">تحتاج اتصالًا بالإنترنت.</p>`;return}
@@ -2359,8 +2361,8 @@ async function adminPage(){renderNav(-31);app.innerHTML=`<section class="band ch
  ${O?sec("mods","المشرفون المساعدون",`<p class="hint sm">المشرف يقرأ الرسائل ويصحّح الأبيات فقط. أضف بريد حساب Google الذي يدخل به.</p><div class="nb"><input class="srch" id="mde" type="email" placeholder="البريد"><button class="tbtn" id="mda">إضافة</button></div><div id="mdl"></div>`):""}`;
  const $=id=>document.getElementById(id);
  /* ٥ */const fxDraw=k=>{const v=VT[k];if(!v){$("fxf").innerHTML=`<p class="hint">لا يوجد بيت بهذا الرقم.</p>`;return}const o=v._o||[v[1],v[2],v[3]];
-  $("fxf").innerHTML=`<label class="cdl">الشطر الأول<input class="srch" id="fx1" value="${esc(v[1])}"></label><label class="cdl">الشطر الثاني<input class="srch" id="fx2" value="${esc(v[2])}"></label><label class="cdl">الشرح<textarea class="srch" id="fx3" rows="5">${esc(v[3])}</textarea></label><div class="syr"><button class="cta sm2" id="fxs1">حفظ التصحيح</button>${(SITE.fix.v||{})[k]?`<button class="tbtn" id="fxr">إلغاء التصحيح والعودة للأصل</button>`:""}<small id="fxm" role="status"></small></div>`;
-  $("fxs1").onclick=async()=>{const X=JSON.parse(JSON.stringify(SITE.fix||{}));X.v=X.v||{};const a=[$("fx1").value.trim(),$("fx2").value.trim(),$("fx3").value.trim()];X.v[k]=a.map((x,i)=>x==o[i]?"":x);if(X.v[k].every(x=>!x))delete X.v[k];try{await siteSave("fix",X);$("fxm").textContent="حُفظ التصحيح وظهر للزوار."}catch(e){$("fxm").textContent="تعذّر الحفظ. تأكد من لصق قواعد Firestore."}};
+  $("fxf").innerHTML=`<label class="cdl">الشطر الأول<input class="srch" id="fx1" value="${esc(v[1])}"></label><label class="cdl">الشطر الثاني<input class="srch" id="fx2" value="${esc(v[2])}"></label><label class="cdl">الشرح<textarea class="srch" id="fx3" rows="5">${esc(v[3])}</textarea></label><div class="syr"><button class="cta sm2" id="fxs1">${O?"حفظ التصحيح":"إرسال للموافقة"}</button>${O&&(SITE.fix.v||{})[k]?`<button class="tbtn" id="fxr">إلغاء التصحيح والعودة للأصل</button>`:""}<small id="fxm" role="status"></small></div>`;
+  $("fxs1").onclick=async()=>{const X=JSON.parse(JSON.stringify(SITE.fix||{}));X.v=X.v||{};const a=[$("fx1").value.trim(),$("fx2").value.trim(),$("fx3").value.trim()];X.v[k]=a.map((x,i)=>x==o[i]?"":x);if(X.v[k].every(x=>!x))delete X.v[k];if(!O){try{await F.addDoc(F.collection(db,"drafts"),{n:+k,a:a.map((x,i)=>x==v[i+1]?"":x),by:FB.auth.currentUser.email||"",at:F.serverTimestamp()});$("fxm").textContent="أُرسل التعديل إلى صاحب الموقع، ويظهر للزوار بعد موافقته."}catch(e){$("fxm").textContent="تعذّر الإرسال."}return}try{await siteSave("fix",X,"تصحيح البيت "+k);$("fxm").textContent="حُفظ التصحيح وظهر للزوار."}catch(e){$("fxm").textContent="تعذّر الحفظ. تأكد من لصق قواعد Firestore."}};
   const rr=$("fxr");if(rr)rr.onclick=async()=>{const X=JSON.parse(JSON.stringify(SITE.fix||{}));delete X.v[k];try{await siteSave("fix",X);[v[1],v[2],v[3]]=o;fxDraw(k)}catch(e){$("fxm").textContent="تعذّر الحفظ."}}};
  $("fxl").onclick=()=>fxDraw(numIn($("fxn").value));
  if(!O)return;
@@ -2376,6 +2378,96 @@ async function adminPage(){renderNav(-31);app.innerHTML=`<section class="band ch
  /* ٩ */const mdDraw=async()=>{try{const q=await F.getDocs(F.collection(db,"admins"));$("mdl").innerHTML=q.docs.map(d=>`<div class="syr"><span>${esc(d.id)}</span><button class="tbtn danger" data-mr="${esc(d.id)}">إزالة</button></div>`).join("")||`<p class="hint sm">لا مشرفين.</p>`}catch(e){$("mdl").innerHTML=`<p class="hint sm">تعذّر التحميل.</p>`}};mdDraw();
  $("mda").onclick=async()=>{const e=$("mde").value.trim().toLowerCase();if(!/^[^@\s\/]+@[^@\s\/]+$/.test(e)){toast("اكتب بريدًا صحيحًا");return}try{await F.setDoc(F.doc(db,"admins",e),{at:F.serverTimestamp()});$("mde").value="";mdDraw()}catch(x){toast("تعذّر الإضافة")}};
  $("mdl").onclick=async e=>{const b=e.target.closest("[data-mr]");if(!b)return;try{await F.deleteDoc(F.doc(db,"admins",b.dataset.mr));mdDraw()}catch(x){toast("تعذّر الحذف")}}}
+/* ===== أدوات الإدارة: المسودات، السجل، المعاينة، المراقبة، المستخدمون، التقارير، الإعلان المجدول ===== */
+const logAdd=(w,d,j)=>{try{const{F,db,auth}=FB;F.addDoc(F.collection(db,"log"),{w:String(w).slice(0,200),d:d||"",j:j||"",by:(auth.currentUser&&auth.currentUser.email)||"",at:F.serverTimestamp()}).catch(()=>{})}catch(e){}};
+const fmtD=t=>{try{return new Intl.DateTimeFormat("ar-EG-u-nu-arab",{dateStyle:"medium",timeStyle:"short"}).format(t&&t.toDate?t.toDate():new Date(t))}catch(e){return ""}};
+/* ٥ المراقبة: site/cfg {mod:0|1, bw:[كلمات]} يقرؤه كل الزوار */
+SITE.cfg=(()=>{try{return JSON.parse(localStorage.getItem("jzcfg")||"{}")}catch(e){return {}}})();
+const badWord=t=>{const c=SITE.cfg||{};if(!c.mod||!t)return "";const n=strip(String(t));return (c.bw||[]).find(w=>w&&n.includes(strip(w)))||""};
+async function cfgFetch(){const cfg=window.FIREBASE_CONFIG;if(!cfg||!cfg.apiKey||navigator.onLine===false)return;try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/site/cfg?key=${cfg.apiKey}`);if(r.status==404){SITE.cfg={};localStorage.removeItem("jzcfg");return}if(!r.ok)return;const f=(await r.json()).fields||{};
+ SITE.cfg={mod:+(f.mod&&f.mod.integerValue||0),bw:((f.bw&&f.bw.arrayValue&&f.bw.arrayValue.values)||[]).map(x=>x.stringValue||"")};localStorage.setItem("jzcfg",JSON.stringify(SITE.cfg))}catch(e){}}
+setTimeout(cfgFetch,1500);
+/* الأسماء التي تظهر للآخرين (اسم الحلقة واسم الطالب وإعلان الحلقة) تُفحص قبل الحفظ */
+{const t=setInterval(()=>{if(!FB||!FB.F)return;clearInterval(t);const F0=FB.F,F={...F0};
+ const chk=(ref,data)=>{if(!ref||!data||!/^halaqat\//.test(ref.path||""))return;for(const k of ["nm","ann"]){const w=badWord(data[k]);if(w){toast("يحتوي النص كلمة غير مسموحة في الموقع");throw new Error("blocked")}}};
+ F.setDoc=(r,d,...x)=>{chk(r,d);return F0.setDoc(r,d,...x)};F.updateDoc=(r,d,...x)=>{chk(r,d);return F0.updateDoc(r,d,...x)};F.addDoc=(r,d,...x)=>{chk(r,d);return F0.addDoc(r,d,...x)};FB.F=F},400)}
+/* ٦ الحظر: يُفحص عند الدخول */
+async function banCheck(){if(!FB||!FB.auth.currentUser)return;const{F,db,auth}=FB;try{const d=await F.getDoc(F.doc(FB.db,"bans",auth.currentUser.uid));let b=document.getElementById("banb");
+ const on=d.exists()&&(!d.data().until||d.data().until.toMillis()>Date.now());if(!on){if(b)b.remove();return}
+ if(!b){b=document.createElement("div");b.id="banb";b.className="annb";document.querySelector("header").after(b)}const u=d.data().until;
+ b.innerHTML=`<div class="wrap"><span>حسابك موقوف ${u&&u.toMillis()<4e12?"حتى "+fmtD(u):""}${d.data().why?" · "+esc(d.data().why):""}. لا تُزامن بياناتك ولا يمكنك المشاركة في الحلقات خلال ذلك، ويبقى الموقع متاحًا للتعلّم.</span></div>`}catch(e){}}
+/* ٤ المعاينة كزائر أو كمشرف */
+const PV=()=>sessionStorage.getItem("jzpv")||"";
+{const _rc=roleCheck;roleCheck=async function(){await _rc();banCheck();const p=PV();let b=document.getElementById("pvb");
+ if(p&&ROLE=="owner"){ROLE=p=="m"?"mod":"";roleUI();if(!b){b=document.createElement("div");b.id="pvb";b.className="pvb";document.body.appendChild(b)}
+  b.innerHTML=`<span>👁 تعاين الموقع ${p=="m"?"كمشرف":"كزائر"}</span><button class="tbtn" id="pvx">إنهاء المعاينة</button>`;document.getElementById("pvx").onclick=()=>{sessionStorage.removeItem("jzpv");b.remove();roleCheck().then(()=>{if(location.hash=="#admin")route()})}}
+ else if(b&&!p)b.remove()}}
+/* معاينة تعديل بيت قبل نشره */
+function pvVerse(n,a){const v=VT[n];if(!v)return;const old=[v[1],v[2],v[3]];[v[1],v[2],v[3]]=[a[0]||v[1],a[1]||v[2],a[2]||v[3]];let b=document.getElementById("pvb2");if(!b){b=document.createElement("div");b.id="pvb2";b.className="pvb";document.body.appendChild(b)}
+ b.innerHTML=`<span>👁 معاينة البيت ${ar(n)} قبل النشر، ولا يراها غيرك</span><button class="tbtn" id="pvx2">رجوع للوحة</button>`;document.getElementById("pvx2").onclick=()=>{[v[1],v[2],v[3]]=old;b.remove();location.hash="#admin"};location.hash="#b"+n}
+/* أقسام إضافية في اللوحة */
+{const _a=adminPage;adminPage=async function(...x){await _a(...x);const w=document.getElementById("adw");if(!w||!ROLE||!FB)return;const{F,db}=FB,O=ROLE=="owner",$=id=>document.getElementById(id);
+ const sec=(id,t,body)=>`<details class="mmi" data-s="${id}"><summary><b>${t}</b></summary><div class="admb">${body}</div></details>`;
+ if(!O){const fx=w.querySelector('[data-s="fix"] .hint');if(fx)fx.textContent="يُرسل تعديلك إلى صاحب الموقع، ولا يظهر للزوار حتى يوافق عليه.";return}
+ const C=SITE.cfg||{};
+ w.insertAdjacentHTML("beforeend",
+  sec("drafts",`تعديلات المشرفين بانتظار موافقتك <span class="nbad" id="drc" hidden></span>`,`<div id="drl"><p class="hint sm">جارٍ التحميل…</p></div>`)+
+  sec("log","سجل التعديلات",`<p class="hint sm">كل تغيير في الإعدادات العامة أو التصحيحات، ومن غيّره ومتى. «استرجاع» يعيد النسخة التي كانت قبل ذلك التغيير.</p><button class="tbtn" id="lgl">عرض السجل</button><div id="lgw"></div>`)+
+  sec("pv","المعاينة",`<p class="hint sm">شاهد الموقع كما يراه الزائر، أو اللوحة كما يراها المشرف. تبقى المعاينة في هذه النافذة فقط حتى تنهيها.</p><div class="syr"><button class="tbtn" data-pv="v">عرض الموقع كزائر</button><button class="tbtn" data-pv="m">عرض اللوحة كمشرف</button></div>`)+
+  sec("mod","مراقبة ما يكتبه الزوار",`<p class="hint sm">تُطبَّق على اسم الحلقة واسم الطالب في لوحة الصدارة وإعلان الحلقة. موافقة إنشاء الحلقات نفسها تتم من طلبات المعلّمين.</p><label class="srow2"><input type="radio" name="mdl" value="0" ${C.mod?"":"checked"}> <span>بلا مراقبة: يُنشر كل شيء فورًا</span></label><label class="srow2"><input type="radio" name="mdl" value="1" ${C.mod?"checked":""}> <span>تلقائية: يُمنع النص الذي فيه كلمة من القائمة</span></label><textarea class="srch" id="bwl" rows="3" placeholder="الكلمات الممنوعة، كل كلمة في سطر">${esc((C.bw||[]).join("\n"))}</textarea><div class="syr"><button class="cta sm2" id="mds">حفظ</button><small id="mdm" role="status"></small></div>`)+
+  sec("users","المستخدمون",`<p class="hint sm">من سجّل الدخول بحساب Google. الإيقاف يمنع المزامنة والمشاركة في الحلقات حتى ينتهي، ويبقى الموقع متاحًا له للتعلّم.</p><div class="nb"><input class="srch" id="usq" placeholder="ابحث بالاسم أو البريد"><button class="tbtn" id="usl">تحميل</button></div><div id="usw"></div>`)+
+  sec("rep","التقارير",`<button class="tbtn" id="rpl">إنشاء التقرير</button><div id="rpw"></div>`));
+ /* ٢ المسودات */const drDraw=async()=>{let q;try{q=await F.getDocs(F.query(F.collection(db,"drafts"),F.orderBy("at","desc")))}catch(e){$("drl").innerHTML=`<p class="hint sm">تعذّر التحميل. تأكد من لصق قواعد Firestore.</p>`;return}
+  const c=$("drc");c.hidden=!q.size;c.textContent=ar(q.size);
+  $("drl").innerHTML=q.size?q.docs.map(d=>{const x=d.data(),v=VT[x.n]||[];return `<div class="inb" data-dr="${d.id}"><header><b>البيت ${ar(x.n)}</b><span>${esc(x.by||"")}</span><span>${fmtD(x.at)}</span></header>${["الشطر الأول","الشطر الثاني","الشرح"].map((l,i)=>x.a[i]&&x.a[i]!=v[i+1]?`<p><b>${l}:</b> ${esc(x.a[i])}<br><small class="hint">الحالي: ${esc(v[i+1]||"")}</small></p>`:"").join("")}<div class="syr"><button class="cta sm2" data-da="${d.id}">موافقة ونشر</button><button class="tbtn" data-dp="${d.id}">معاينة</button><button class="tbtn danger" data-dx="${d.id}">رفض</button></div></div>`}).join(""):`<p class="hint sm">لا تعديلات بانتظار الموافقة.</p>`;
+  $("drl").onclick=async e=>{const b=e.target.closest("[data-da],[data-dp],[data-dx]");if(!b)return;const id=b.dataset.da||b.dataset.dp||b.dataset.dx,d=q.docs.find(z=>z.id==id),x=d.data();
+   if(b.dataset.dp)return pvVerse(x.n,x.a);
+   if(b.dataset.dx){try{await F.deleteDoc(F.doc(db,"drafts",id));logAdd("رفض تعديل "+(x.by||"")+" للبيت "+x.n);drDraw()}catch(z){toast("تعذّر الحذف")}return}
+   const v=VT[x.n],o=v._o||[v[1],v[2],v[3]],X=JSON.parse(JSON.stringify(SITE.fix||{}));X.v=X.v||{};const cur=X.v[x.n]||["","",""];X.v[x.n]=[0,1,2].map(i=>{const t=x.a[i]||cur[i]||"";return t==o[i]?"":t});if(X.v[x.n].every(z=>!z))delete X.v[x.n];
+   try{await siteSave("fix",X,"اعتماد تعديل "+(x.by||"")+" للبيت "+x.n);await F.deleteDoc(F.doc(db,"drafts",id));toast("نُشر التعديل");drDraw()}catch(z){toast("تعذّر النشر")}}};drDraw();
+ /* ٣ السجل */$("lgl").onclick=async()=>{const g=$("lgw");g.innerHTML=`<p class="hint">جارٍ التحميل…</p>`;let q;try{q=await F.getDocs(F.query(F.collection(db,"log"),F.orderBy("at","desc"),F.limit(150)))}catch(e){g.innerHTML=`<p class="hint">تعذّر التحميل. تأكد من لصق قواعد Firestore.</p>`;return}
+  g.innerHTML=q.size?q.docs.map(d=>{const x=d.data();return `<div class="syr lgr"><span><b>${esc(x.w)}</b><br><small class="hint">${esc(x.by)} · ${fmtD(x.at)}</small></span>${x.d&&x.j?`<button class="tbtn" data-lr="${d.id}">استرجاع</button>`:""}</div>`}).join(""):`<p class="hint sm">السجل فارغ.</p>`;
+  g.onclick=async e=>{const b=e.target.closest("[data-lr]");if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent="اضغط للتأكيد";return}const x=q.docs.find(z=>z.id==b.dataset.lr).data();
+   try{const o=JSON.parse(x.j);if(x.d=="fix")Object.keys((SITE.fix||{}).v||{}).forEach(n=>{const v=VT[n];if(v&&v._o)[v[1],v[2],v[3]]=v._o});await siteSave(x.d,o,"استرجاع نسخة "+fmtD(x.at));b.textContent="استُرجعت ✓";b.disabled=true}catch(z){toast("تعذّر الاسترجاع")}}};
+ /* ٤ */w.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{sessionStorage.setItem("jzpv",b.dataset.pv);roleCheck().then(()=>{location.hash=b.dataset.pv=="m"?"#admin":"#home";route()})});
+ /* ٥ */$("mds").onclick=async()=>{const mod=+w.querySelector('input[name=mdl]:checked').value,bw=$("bwl").value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,200);
+  try{await F.setDoc(F.doc(db,"site","cfg"),{mod,bw,at:F.serverTimestamp()});SITE.cfg={mod,bw};localStorage.setItem("jzcfg",JSON.stringify(SITE.cfg));logAdd(mod?"تشغيل المراقبة التلقائية ("+bw.length+" كلمة)":"إيقاف المراقبة");$("mdm").textContent="حُفظ."}catch(e){$("mdm").textContent="تعذّر الحفظ. تأكد من لصق قواعد Firestore."}};
+ /* ٦ المستخدمون و٧ التقارير يشتركان في تحميل users */let US=null,BN={};
+ const usLoad=async()=>{if(US)return US;const q=await F.getDocs(F.query(F.collection(db,"users"),F.orderBy("t","desc"),F.limit(1000)));US=q.docs.map(d=>{const x=d.data();let p={};try{p=JSON.parse(x.p||"{}")}catch(e){}return {id:d.id,e:x.e||"",n:x.n||p.name||"",t:x.t||0,p}});
+  try{(await F.getDocs(F.collection(db,"bans"))).docs.forEach(d=>BN[d.id]=d.data())}catch(e){}return US};
+ const banOn=id=>{const b=BN[id];return b&&(!b.until||b.until.toMillis()>Date.now())};
+ const usDraw=()=>{const qq=strip($("usq").value.trim()),L=US.filter(u=>!qq||strip(u.n+" "+u.e).includes(qq)).slice(0,100);
+  $("usw").innerHTML=`<p class="hint sm">${ar(US.length)} مستخدمًا${qq?` · المطابق ${ar(L.length)}`:""}</p>`+L.map(u=>`<div class="inb" data-u="${u.id}"><header><b>${esc(u.n||"بلا اسم")}</b><span>${esc(u.e)}</span><span>آخر نشاط ${u.t?fmtD(u.t):"—"}</span></header><p class="hint sm">حفظ ${ar(Array.isArray(u.p.mem)?u.p.mem.length:0)} بيتًا · ${ar((u.p.att||[]).length)} اختبارًا${banOn(u.id)?` · <b style="color:var(--rose,#b33)">موقوف${BN[u.id].until&&BN[u.id].until.toMillis()<4e12?" حتى "+fmtD(BN[u.id].until):""}</b>`:""}</p><div class="syr">${banOn(u.id)?`<button class="tbtn" data-ub="0">رفع الإيقاف</button>`:`<button class="tbtn" data-ub="7">إيقاف أسبوع</button><button class="tbtn danger" data-ub="-1">حظر دائم</button>`}<button class="tbtn danger" data-ur="1">تصفير التقدّم</button></div></div>`).join("")};
+ $("usl").onclick=async()=>{$("usw").innerHTML=`<p class="hint">جارٍ التحميل…</p>`;try{US=null;await usLoad();usDraw()}catch(e){$("usw").innerHTML=`<p class="hint">تعذّر التحميل. تأكد من لصق قواعد Firestore.</p>`}};
+ $("usq").oninput=()=>{if(US)usDraw()};
+ $("usw").onclick=async e=>{const b=e.target.closest("[data-ub],[data-ur]");if(!b)return;const id=b.closest("[data-u]").dataset.u,u=US.find(z=>z.id==id),who=u.n||u.e||id;
+  if(b.dataset.ur||b.dataset.ub=="-1"){if(!b.dataset.c){b.dataset.c=1;b.textContent="اضغط للتأكيد";return}}
+  try{if(b.dataset.ur){await F.setDoc(F.doc(db,"users",id),{p:JSON.stringify({v:1,reset:1}),t:Date.now()+60000,e:u.e,n:u.n});u.p={};logAdd("تصفير تقدّم "+who)}
+   else if(b.dataset.ub=="0"){await F.deleteDoc(F.doc(db,"bans",id));delete BN[id];logAdd("رفع الإيقاف عن "+who)}
+   else{const days=+b.dataset.ub,why=(prompt("سبب الإيقاف (اختياري، يراه المستخدم):")||"").slice(0,200);const until=F.Timestamp.fromMillis(days>0?Date.now()+days*864e5:4102444800000);
+    await F.setDoc(F.doc(db,"bans",id),{until,why,at:F.serverTimestamp()});BN[id]={until,why};logAdd((days>0?"إيقاف أسبوع: ":"حظر دائم: ")+who)}
+   usDraw()}catch(z){toast("تعذّر التنفيذ. تأكد من لصق قواعد Firestore.")}};
+ /* ٧ */$("rpl").onclick=async()=>{const r=$("rpw");r.innerHTML=`<p class="hint">جارٍ الحساب…</p>`;let U,FBk=[],HQ=0;try{U=await usLoad()}catch(e){r.innerHTML=`<p class="hint">تعذّر التحميل. تأكد من لصق قواعد Firestore.</p>`;return}
+  try{FBk=(await F.getDocs(F.query(F.collection(db,"feedback"),F.orderBy("at","desc"),F.limit(500)))).docs.map(d=>d.data())}catch(e){}try{HQ=(await F.getCountFromServer(F.collection(db,"halaqat"))).data().count}catch(e){}
+  const now=Date.now(),act=d=>U.filter(u=>now-u.t<d*864e5).length,memC={},wq={},chS={};
+  U.forEach(u=>{(Array.isArray(u.p.mem)?u.p.mem:[]).forEach(n=>memC[n]=(memC[n]||0)+1);for(const[k,q]of Object.entries(u.p.wq||{})){if(!wq[k])wq[k]={p:q.p,c:0};wq[k].c++}(u.p.att||[]).forEach(a=>{const c=a[2];if(c==null||!a[5])return;chS[c]=chS[c]||[0,0];chS[c][0]+=a[4];chS[c][1]+=a[5]})});
+  const allV=Object.keys(VT).map(Number),low=allV.sort((a,b)=>(memC[a]||0)-(memC[b]||0)).slice(0,10),topW=Object.values(wq).sort((a,b)=>b.c-a.c).slice(0,10);
+  const types={};FBk.forEach(f=>types[f.type]=(types[f.type]||0)+1);const audV={};FBk.filter(f=>/التلاوة/.test(f.type)).forEach(f=>{const m=String(f.loc||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/\d+/);if(m)audV[m[0]]=(audV[m[0]]||0)+1});
+  const avg=U.length?Math.round(U.reduce((s,u)=>s+(Array.isArray(u.p.mem)?u.p.mem.length:0),0)/U.length):0;
+  const li=a=>a.length?`<ol class="rpo">${a.join("")}</ol>`:`<p class="hint sm">لا بيانات بعد.</p>`;
+  r.innerHTML=`<div class="rpg"><div class="dc"><b>${ar(U.length)}</b><span>مستخدمًا مسجّلًا</span></div><div class="dc"><b>${ar(act(7))}</b><span>نشط هذا الأسبوع</span></div><div class="dc"><b>${ar(act(30))}</b><span>نشط هذا الشهر</span></div><div class="dc"><b>${ar(avg)}</b><span>متوسط الأبيات المحفوظة</span></div><div class="dc"><b>${ar(HQ)}</b><span>حلقة</span></div><div class="dc"><b>${ar(FBk.length)}</b><span>رسالة</span></div></div>
+  <h4>أكثر الأسئلة خطأً</h4>${li(topW.map(x=>`<li>${esc(x.p)} <small class="hint">(${ar(x.c)})</small></li>`))}
+  <h4>أضعف الأبواب في الاختبارات</h4>${li(Object.entries(chS).map(([c,s])=>[+c,Math.round(s[0]/s[1]*100)]).sort((a,b)=>a[1]-b[1]).slice(0,5).map(([c,p])=>`<li>${esc((ALL[c]||{}).t||"الباب "+(c+1))} <small class="hint">${ar(p)}٪</small></li>`))}
+  <h4>أقل الأبيات حفظًا</h4>${li(low.map(n=>`<li><a href="#b${n}">البيت ${ar(n)}</a> <small class="hint">${ar(memC[n]||0)} حافظ</small></li>`))}
+  <h4>أبيات أُبلغ عن صوتها</h4>${li(Object.entries(audV).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,c])=>`<li><a href="#b${n}">البيت ${ar(+n)}</a> <small class="hint">${ar(c)} بلاغ</small></li>`))}
+  <h4>الرسائل حسب النوع</h4>${li(Object.entries(types).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<li>${esc(t)} <small class="hint">${ar(c)}</small></li>`))}`};
+ /* ٨ حقول الجدولة والاستهداف في قسم الإعلان */const P=SITE.pub||{},A=P.ann||{},an=$("anl");if(an){const dl=t=>t?new Date(t-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16):"";
+  an.insertAdjacentHTML("afterend",`<label class="cdl">يبدأ الظهور (اختياري)<input class="srch" id="ans1" type="datetime-local" value="${dl(A.s)}"></label><label class="cdl">ينتهي تلقائيًا (اختياري)<input class="srch" id="ane1" type="datetime-local" value="${dl(A.e)}"></label><label class="cdl">لحلقات معيّنة فقط (اختياري): رموز الحلقات مفصولة بفاصلة<input class="srch" id="anh1" placeholder="مثل ABC123, XYZ789" value="${esc((A.h||[]).join(", "))}"></label><button class="tbtn" id="anp">معاينة الإعلان</button>`);
+  $("anp").onclick=()=>{const t=$("ant").value.trim();if(!t)return;localStorage.removeItem("jzann");const keep=SITE.pub.ann;SITE.pub.ann={t,u:$("anu").value.trim(),l:$("anl").value.trim(),on:1,id:"pv"};siteApply();SITE.pub.ann=keep;scrollTo(0,0)};
+  $("ans").onclick=async()=>{const t=$("ant").value.trim();if(!t){$("anm").textContent="اكتب نص الإعلان.";return}const ts=id=>{const v=$(id).value;return v?new Date(v).getTime():0};const pp=JSON.parse(JSON.stringify(SITE.pub||{}));
+   pp.ann={t,u:$("anu").value.trim(),l:$("anl").value.trim(),on:1,id:String(Date.now()),s:ts("ans1"),e:ts("ane1"),h:$("anh1").value.split(/[,،\s]+/).map(x=>x.trim().toUpperCase()).filter(Boolean)};
+   try{await siteSave("pub",pp,"نشر إعلان"+(pp.ann.s||pp.ann.e?" مجدول":"")+(pp.ann.h.length?" لحلقات معيّنة":""));$("anm").textContent=pp.ann.s>Date.now()?"سيظهر الإعلان في "+fmtD(pp.ann.s):"نُشر الإعلان.";setTimeout(()=>{if(location.hash=="#admin")route()},1200)}catch(e){$("anm").textContent="تعذّر النشر. تأكد من لصق قواعد Firestore."}}}}}
+/* ٨ يعاد فحص موعد الإعلان كل دقيقة */setInterval(()=>{const A=(SITE.pub||{}).ann;if(A&&(A.s||A.e))siteApply()},60000);
 {const _r=route;route=function(...a){if(location.hash=="#admin"){document.body.classList.remove("quiet");return adminPage()}const r=_r(...a);if(location.hash=="#inbox")setTimeout(roleUI,1500);return r}}
 /* تمييز الكلمة المقروءة أثناء التلاوة (توقيت تقريبي داخل كل شطر بحسب طول الكلمة) */
 {const wWrap=el=>{if(el._ws)return el._ws;const hs=el.id[0]=="m"?[...el.children].filter(c=>!c.classList.contains("num")):[...el.querySelectorAll(".txt>span")];
