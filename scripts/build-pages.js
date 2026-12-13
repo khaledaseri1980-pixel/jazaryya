@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path');const R=require('path').join(__dirname,'..');const BASE='https://khaledaseri1980-pixel.github.io/jazaryya/';
-let s=fs.readFileSync(R+'/index.html','utf8');
+let s=fs.readFileSync(R+'/src/index.html','utf8');
 const i=s.indexOf('const ALL=[');const j=s.indexOf('\n];',i);const ALL=new Function(s.slice(i,j+3)+';return ALL')();
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>String(h).replace(/<[^>]+>/g,'');

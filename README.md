@@ -18,3 +18,13 @@ Settings ← Pages ← Source: Deploy from a branch ← `main` / `(root)`.
 
 ## عند تحديث الموقع
 غيّر `VERSION` في `sw.js` ليحصل المثبّتون على الملفات الجديدة.
+
+## البناء (مهم)
+الملفان المنشوران `index.html` و`sw.js` **مولَّدان ومشوَّشان**: لا تعدّلهما. عدّل المصدر المقروء في `src/index.html` و`src/sw.js`، ثم شغّل:
+
+```
+npm install   # أول مرة فقط
+npm run build
+```
+
+وارفع `VERSION` في `src/sw.js` عند كل تحديث. وصفحات الأبواب الثابتة تُولَّد بـ `node scripts/build-pages.js` من `src/index.html`.

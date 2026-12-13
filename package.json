@@ -1,0 +1,6 @@
+{
+  "name": "jazaryya",
+  "private": true,
+  "scripts": { "build": "node scripts/build.js" },
+  "devDependencies": { "html-minifier-terser": "^7.2.0", "terser": "^5.31.0" }
+}
