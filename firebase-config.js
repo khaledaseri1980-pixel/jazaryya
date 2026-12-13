@@ -9,5 +9,7 @@ window.FIREBASE_CONFIG = {
   appId: "1:458702354497:web:45e6d3cc173d670f4c6ec0",
   measurementId: "G-0HXC0JJHB6",
   /* مفتاح موقع reCAPTCHA v3 لتفعيل App Check (اتركه فارغًا لتعطيله) */
-  appCheckKey: ""
+  appCheckKey: "",
+  /* مفتاح Web Push (Cloud Messaging ← Web Push certificates) لتفعيل إشعارات الورد والموقع مغلق */
+  vapidKey: ""
 };

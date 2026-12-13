@@ -1,5 +1,5 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v75";
+const VERSION = "v76";
 const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime", AUDIO = "jz-audio";
 /* التلاوة الكاملة (٨ م.ب) لا تُنزَّل تلقائيًا: يُنزّلها المستخدم من الإعدادات إلى AUDIO، ولا تُحذف عند التحديث */
 const FILES = ["./", "index.html", "firebase-config.js", "manifest.webmanifest",
@@ -61,6 +61,13 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.match(req).then(r => r || fetch(req).then(n => {
       if (n.ok || n.type === "opaque") { const c = n.clone(); caches.open(RUNTIME).then(x => x.put(req, c)); } return n; })));
   }
+});
+
+/* إشعار الورد القادم من الخادم (Firebase Cloud Messaging) */
+self.addEventListener("push", e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  const n = d.notification || d.data || {};
+  e.waitUntil(self.registration.showNotification(n.title || "حان وقت ورد الجزرية", { body: n.body || "راجع أبياتك وحفظك اليوم.", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "jz-wird", lang: "ar", dir: "rtl", data: { url: self.registration.scope + "#home" } }));
 });
 
 /* فتح الموقع عند الضغط على تنبيه الورد */
