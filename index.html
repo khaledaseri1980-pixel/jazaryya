@@ -2095,7 +2095,7 @@ const NEWS=[
  ["2026-12-12a","الحلقات والتواصل",["حلقات الحفظ ولوحة الصدارة للمعلّم وطلابه","نموذج «تواصل معنا» والإبلاغ عن خطأ في بيت أو باب","ملاحظات شخصية لكل بيت، وقراءة هادئة، وجلسة مذاكرة"]],
  ["2026-12-11","الأبواب كاملة",["الأبواب الخمسة عشر بشرحها وشرائحها واختباراتها","أمثلة قرآنية وفهرس الأحكام ومعجم المصطلحات","خطة الحفظ اليومية والمراجعة المتباعدة والأوسمة","المزامنة بين الأجهزة بحساب Google"]]];
 const newsNew=()=>localStorage.getItem("jznews")!=NEWS[0][0];
-const newsDot=()=>{const n=newsNew();document.querySelectorAll('a[href="#news"]:not(.hnew)').forEach(a=>a.classList.toggle("ndot",n))};
+const newsDot=()=>{const n=newsNew();document.querySelectorAll('a[href="#news"]:not(.hnew):not(.annb a)').forEach(a=>a.classList.toggle("ndot",n))};
 function newsPage(){renderNav(-20);localStorage.setItem("jznews",NEWS[0][0]);
  app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">سجل التحديثات</div><h2>ما الجديد</h2><p>أحدث ما أُضيف إلى الموقع والتطبيق. اقترح ما تريد من <a href="#" data-rep="g">تواصل معنا</a>.</p></div></section>
  <section class="band"><div class="wrap nws">${NEWS.map(([d,t,L],k)=>`<article class="dc"><h3>${t}${k==0?' <span class="nbad">جديد</span>':""}</h3><ul>${L.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div></section>`;newsDot();scrollTo(0,0)}
