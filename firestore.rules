@@ -8,10 +8,29 @@ service cloud.firestore {
     function isSiteOwner() {
       return request.auth != null && request.auth.token.email == 'OWNER_EMAIL' && request.auth.token.email_verified == true;
     }
+    // المشرفون المساعدون: يضيفهم صاحب الموقع بالبريد (admins/<البريد>)، ولهم قراءة الرسائل وتصحيح الأبيات فقط
+    function isMod() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+    function isStaff() { return isSiteOwner() || isMod(); }
+    match /admins/{email} {
+      allow get: if isSiteOwner() || (request.auth != null && request.auth.token.email == email);
+      allow list, delete: if isSiteOwner();
+      allow create, update: if isSiteOwner() && request.resource.data.keys().hasOnly(['at']) && email.matches('^[^@/ ]+@[^@/ ]+$');
+    }
+    // إعدادات الموقع العامة: يقرؤها كل الزوار. pub (الإعلان والميزات الموقوفة وما الجديد) لصاحب الموقع، وfix (تصحيح الأبيات) له وللمشرفين
+    // owner: مستند فارغ لا يُقرأ إلا لصاحب الموقع، يستعمله الموقع ليعرف أن الداخل هو صاحبه
+    match /site/{d} {
+      allow get: if d != 'owner' || isSiteOwner();
+      allow create, update: if (d == 'pub' && isSiteOwner() || d == 'fix' && isStaff())
+        && request.resource.data.keys().hasOnly(['j','at']) && request.resource.data.j is string
+        && request.resource.data.j.size() <= 300000 && request.resource.data.at == request.time;
+    }
     // رسائل الزوار (تواصل معنا والإبلاغ عن خطأ): يرسلها أي زائر، ويقرؤها صاحب الموقع وحده من صفحة #inbox أو من لوحة Firebase
     match /feedback/{id} {
-      allow read, delete: if isSiteOwner();
-      allow update: if isSiteOwner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rd']) && request.resource.data.rd == true;
+      allow read, delete: if isStaff();
+      allow update: if isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rd']) && request.resource.data.rd == true;
       allow create: if request.resource.data.keys().hasOnly(['type','loc','msg','name','contact','page','at'])
         && request.resource.data.msg is string
         && request.resource.data.msg.size() >= 3 && request.resource.data.msg.size() <= 1500
@@ -25,14 +44,14 @@ service cloud.firestore {
     // الحلقات: يقرأ الحلقةَ برمزها من سجّل دخوله، ويعدّلها أو يحذفها المعلّم وحده
     match /halaqat/{code} {
       allow get: if request.auth != null;
-      allow list: if request.auth != null && resource.data.own == request.auth.uid;
+      allow list: if request.auth != null && (resource.data.own == request.auth.uid || isSiteOwner());
       allow create: if request.auth != null && code.matches('^[A-Z0-9]{6}$')
         && request.resource.data.keys().hasOnly(['nm','own','at'])
         && request.resource.data.own == request.auth.uid
         && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 60
         && request.resource.data.at == request.time;
       allow update: if false;
-      allow delete: if request.auth != null && resource.data.own == request.auth.uid;
+      allow delete: if request.auth != null && (resource.data.own == request.auth.uid || isSiteOwner());
 
       // الطالب يكتب سجلّه فقط. يراه هو ومعلّم الحلقة، ويرى أعضاءُ الحلقة من اختار الظهور في لوحة الصدارة فقط
       match /members/{uid} {
@@ -50,7 +69,7 @@ service cloud.firestore {
           && request.resource.data.av is int && request.resource.data.av >= 0 && request.resource.data.av <= 100
           && request.resource.data.ld is int
           && request.resource.data.at == request.time;
-        allow delete: if request.auth != null && (request.auth.uid == uid || isOwner());
+        allow delete: if request.auth != null && (request.auth.uid == uid || isOwner() || isSiteOwner());
       }
     }
   }

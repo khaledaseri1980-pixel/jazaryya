@@ -137,7 +137,11 @@ th{color:var(--mute);font-weight:500}
 .rcl{margin:6px 0 10px}.rcl .lnk{color:var(--verse);text-decoration:underline;background:none;border:0;padding:6px 2px;font:inherit;cursor:pointer}
 .v:not(.open) .act [data-share],.v:not(.open) .act [data-bm]{display:none}
 .ttypes{margin-top:14px}
-#spg{flex-wrap:wrap;border-radius:20px}#spg button{min-width:40px;padding:0 10px}.rec{margin:8px 0}.rec .syr{gap:6px}.ndot{position:relative}.ndot::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--band)}
+#spg{flex-wrap:wrap;border-radius:20px}#spg button{min-width:40px;padding:0 10px}.annb{background:var(--gold);color:#1d1615}.annb .wrap{display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px);flex-wrap:wrap}.annb span{flex:1;font-weight:700}.annb .tbtn{background:#fff8;text-decoration:none}.annb .ib{background:#0001;color:inherit;border-color:#0003}
+body.off-rec .rec,body.off-voice [data-x="voice"],body.off-contact [data-rep],body.off-halaqa a[href="#halaqa"],body.off-teacher a[href="#teacher"]{display:none!important}
+#gb.adot{position:relative}#gb.adot::after{content:"";position:absolute;top:8px;inset-inline-end:calc(50% - 18px);width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--band)}
+.cnt{background:var(--gold);color:#1d1615;border-radius:999px;padding:0 8px;font-size:13px}.adm{display:grid;gap:10px;max-width:820px}.admb{padding:0 14px 14px;display:grid;gap:8px}.admb .srch{width:100%}
+.rec{margin:8px 0}.rec .syr{gap:6px}.ndot{position:relative}.ndot::after{content:"";position:absolute;top:4px;inset-inline-end:4px;width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--band)}
 .nbad{font-size:12px;background:var(--gold);color:#1d1615;border-radius:999px;padding:2px 10px;vertical-align:middle;font-family:"IBM Plex Sans Arabic",sans-serif}.nws{display:grid;gap:12px;max-width:820px}.nws ul{margin:6px 0 0;padding-inline-start:20px}
 .faq{max-width:820px}.faq .mmi{margin-bottom:8px}.faq .mmi p{margin:0;padding:0 16px 14px;line-height:1.9}.faq h2.sec{margin:18px 0 10px}
 @media print{body.prch header,body.prch nav,body.prch footer,body.prch .tools,body.prch .act,body.prch .quiz,body.prch .fcband,body.prch .slband,body.prch .pager,body.prch .rpl,body.prch .vnote,body.prch .rec,body.prch .shp,body.prch .tjn,body.prch .tjleg,body.prch .hint,body.prch .pl,body.prch #set,body.prch .stb,body.prch .toast,body.prch .ssp,body.prch .mk{display:none!important}
@@ -2303,6 +2307,74 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
 {const _r=route;route=function(...a){const r=_r(...a);document.body.classList.toggle("simple",!!st.sm&&location.hash!="#tests");return r}}
 /* ٧: أنواع الأسئلة المنفردة مطويّة تحت مركز الاختبارات */
 {const _t=tests;tests=function(...a){const r=_t(...a);const tl=app.querySelector(".tl");if(tl&&!tl.closest(".tmore")){const h=tl.previousElementSibling,d=document.createElement("details");d.className="tmore ttypes";d.innerHTML="<summary>أنواع الأسئلة منفردة</summary>";tl.before(d);d.appendChild(tl);if(h&&h.classList.contains("tgh"))h.remove()}return r}}
+/* ===== صاحب الموقع: إعدادات عامة يقرؤها كل الزوار (site/pub وsite/fix) ولوحة لا تظهر إلا للمالك والمشرفين ===== */
+const SITE={pub:{},fix:{}};const SITE0=NEWS.length;
+const siteApply=()=>{const P=SITE.pub||{},X=SITE.fix||{};
+ /* ٥ التصحيحات */for(const [n,a] of Object.entries(X.v||{})){const v=VT[n];if(!v)continue;v._o=v._o||[v[1],v[2],v[3]];[v[1],v[2],v[3]]=[a[0]||v._o[0],a[1]||v._o[1],a[2]||v._o[2]]}
+ /* ٤ ما الجديد */NEWS.splice(0,NEWS.length-SITE0,...(P.news||[]).filter(x=>x&&x[0]&&x[1]));
+ /* ٨ الميزات الموقوفة */const off=P.off||[];document.body.className=document.body.className.replace(/\boff-\w+/g,"").trim();off.forEach(k=>document.body.classList.add("off-"+k));
+ /* ٣ الإعلان */let a=document.getElementById("annb");const A=P.ann;if(A&&A.on&&A.t&&localStorage.getItem("jzann")!=A.id){if(!a){a=document.createElement("div");a.id="annb";a.className="annb";document.querySelector("header").after(a)}
+  a.innerHTML=`<div class="wrap"><span>${esc(A.t)}</span>${A.u?`<a class="tbtn" href="${esc(A.u)}">${esc(A.l||"التفاصيل")}</a>`:""}<button class="ib sm" aria-label="إخفاء الإعلان">✕</button></div>`;a.querySelector("button").onclick=()=>{localStorage.setItem("jzann",A.id);a.remove()}}else if(a)a.remove()};
+const FEAT=[["halaqa","الحلقات ولوحة الصدارة"],["teacher","وضع المعلّم"],["voice","التسميع الصوتي"],["rec","سجّل تلاوتك"],["contact","تواصل معنا والإبلاغ عن خطأ"]];
+const featOff=k=>(SITE.pub.off||[]).includes(k);
+{const _r=route;route=function(...a){const h=location.hash;
+ const blk=(featOff("halaqa")&&/^#(halaqa|join=)/.test(h))||(featOff("teacher")&&/^#(teacher|t=)/.test(h));
+ if(blk){renderNav(-30);app.innerHTML=`<section class="band"><div class="wrap"><div class="dc empty"><h3>هذه الميزة متوقفة مؤقتًا</h3><p class="hint">أوقفها صاحب الموقع مؤقتًا، وستعود قريبًا بإذن الله.</p><a class="cta" href="#home">الرئيسية</a></div></div></section>`;return}
+ return _r(...a)}}
+try{const c=JSON.parse(localStorage.getItem("jzsite")||"null");if(c){SITE.pub=c.pub||{};SITE.fix=c.fix||{}}}catch(e){}siteApply();
+/* تُقرأ الإعدادات العامة بطلب REST خفيف دون تحميل مكتبة Firebase */
+async function siteFetch(){const cfg=window.FIREBASE_CONFIG;if(!cfg||!cfg.apiKey||navigator.onLine===false)return;const out={};
+ for(const d of ["pub","fix"]){try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/site/${d}?key=${cfg.apiKey}`);if(r.status==404){out[d]={};continue}if(!r.ok)return;const j=await r.json();out[d]=JSON.parse(j.fields&&j.fields.j&&j.fields.j.stringValue||"{}")}catch(e){return}}
+ const s=JSON.stringify(out);if(s==localStorage.getItem("jzsite"))return;localStorage.setItem("jzsite",s);SITE.pub=out.pub;SITE.fix=out.fix;siteApply();if(!/^#(admin|inbox)/.test(location.hash))route()}
+setTimeout(siteFetch,1200);
+/* معرفة صاحب الموقع والمشرف بعد الدخول */
+let ROLE="";
+async function roleCheck(){if(!FB||!FB.auth.currentUser){ROLE="";roleUI();return}const{F,db,auth}=FB,u=auth.currentUser;
+ try{await F.getDoc(F.doc(db,"site","owner"));ROLE="owner"}catch(e){try{const d=await F.getDoc(F.doc(db,"admins",u.email));ROLE=d.exists()?"mod":""}catch(x){ROLE=""}}
+ if(ROLE)localStorage.setItem("jzrole",ROLE);else localStorage.removeItem("jzrole");roleUI()}
+async function unread(){if(!ROLE||!FB)return 0;try{const{F,db}=FB;const r=await F.getCountFromServer(F.query(F.collection(db,"feedback"),F.where("rd","==",false)));const all=await F.getCountFromServer(F.collection(db,"feedback"));
+ /* الرسائل القديمة بلا حقل rd تُحسب جديدة */const rd=await F.getCountFromServer(F.query(F.collection(db,"feedback"),F.where("rd","==",true)));return all.data().count-rd.data().count}catch(e){return 0}}
+async function roleUI(){let row=document.getElementById("admr");if(!ROLE){if(row)row.remove();document.getElementById("gb").classList.remove("adot");return}
+ if(!row){row=document.createElement("div");row.id="admr";row.className="srow2";document.querySelector("#set .seth").after(row)}
+ const n=await unread();row.innerHTML=`<span>${ROLE=="owner"?"صاحب الموقع":"مشرف"}</span><a class="tbtn" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">لوحة ${ROLE=="owner"?"صاحب الموقع":"المشرف"}${n?`<b class="cnt">${ar(n)}</b>`:""}</a>`;
+ document.getElementById("gb").classList.toggle("adot",n>0)}
+{const t=setInterval(()=>{if(FB&&FB.auth){clearInterval(t);FB.auth.onAuthStateChanged(()=>roleCheck())}},500)}
+if(localStorage.getItem("jzrole"))fbInit();
+async function siteSave(d,obj){const{F,db}=FB;await F.setDoc(F.doc(db,"site",d),{j:JSON.stringify(obj),at:F.serverTimestamp()});SITE[d]=obj;localStorage.setItem("jzsite",JSON.stringify(SITE));siteApply()}
+/* اللوحة */
+async function adminPage(){renderNav(-31);app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">خاص</div><h2>لوحة صاحب الموقع</h2><p>لا تظهر هذه الصفحة إلا لصاحب الموقع ومن يضيفهم مشرفين.</p></div></section><section class="band"><div class="wrap adm" id="adw"><p class="hint">جارٍ التحميل…</p></div></section>`;scrollTo(0,0);
+ const w=document.getElementById("adw");await fbInit();if(!FB){w.innerHTML=`<p class="hint">تحتاج اتصالًا بالإنترنت.</p>`;return}
+ if(!FB.auth.currentUser)await new Promise(r=>{const u=FB.auth.onAuthStateChanged(()=>{u();r()})});await roleCheck();
+ if(!ROLE){w.innerHTML=`<div class="dc empty"><h3>هذه الصفحة لصاحب الموقع فقط</h3><p class="hint">إن كنت صاحب الموقع فسجّل الدخول بحسابك من الإعدادات ← البيانات والمزامنة.</p></div>`;return}
+ const{F,db}=FB,O=ROLE=="owner",P=JSON.parse(JSON.stringify(SITE.pub||{})),n=await unread();
+ const sec=(id,t,body)=>`<details class="mmi" data-s="${id}"><summary><b>${t}</b></summary><div class="admb">${body}</div></details>`;
+ w.innerHTML=`<a class="tc" href="#inbox"><b>الرسائل ${n?`<span class="nbad">${ar(n)} جديدة</span>`:""}</b><span>رسائل «تواصل معنا» وبلاغات الأخطاء، مصنّفة حسب النوع، مع الرد بالبريد أو واتساب.</span></a>
+ ${sec("fix","تصحيح بيت أو شرحه",`<p class="hint sm">يظهر التصحيح لكل الزوار فورًا. اترك الحقل كما هو إن لم يتغير.</p><div class="nb"><input class="srch" id="fxn" inputmode="numeric" placeholder="رقم البيت"><button class="tbtn" id="fxl">تحميل</button></div><div id="fxf"></div><div id="fxs"></div>`)}
+ ${O?sec("ann","إعلان للزوار",`<textarea class="srch" id="ant" rows="2" maxlength="300" placeholder="نص الإعلان">${esc(P.ann&&P.ann.t||"")}</textarea><input class="srch" id="anu" placeholder="رابط اختياري، مثل #news" value="${esc(P.ann&&P.ann.u||"")}"><input class="srch" id="anl" placeholder="نص الزر" value="${esc(P.ann&&P.ann.l||"")}"><div class="syr"><button class="cta sm2" id="ans">نشر الإعلان</button><button class="tbtn" id="anx">إخفاء الإعلان</button><small id="anm" role="status">${P.ann&&P.ann.on?"الإعلان ظاهر الآن.":"لا إعلان ظاهر."}</small></div>`):""}
+ ${O?sec("news","«ما الجديد»",`<p class="hint sm">التحديثات التي تضيفها هنا تظهر أعلى صفحة «ما الجديد» مع النقطة الحمراء للزوار.</p><input class="srch" id="nwt" placeholder="عنوان التحديث"><textarea class="srch" id="nwi" rows="3" placeholder="كل سطر بند"></textarea><div class="syr"><button class="cta sm2" id="nws">إضافة</button><small id="nwm" role="status"></small></div><div id="nwl"></div>`):""}
+ ${O?sec("feat","تشغيل الميزات وإيقافها",`<p class="hint sm">الميزة الموقوفة تختفي عن الزوار دون حذف بياناتها.</p>${FEAT.map(([k,t])=>`<label class="srow2 tgl"><span>${t}</span><input type="checkbox" role="switch" data-ft="${k}" ${featOff(k)?"":"checked"}></label>`).join("")}<small id="ftm" role="status"></small>`):""}
+ ${O?sec("hq","الحلقات",`<button class="tbtn" id="hql">عرض كل الحلقات</button><div id="hqw2"></div>`):""}
+ ${O?sec("mods","المشرفون المساعدون",`<p class="hint sm">المشرف يقرأ الرسائل ويصحّح الأبيات فقط. أضف بريد حساب Google الذي يدخل به.</p><div class="nb"><input class="srch" id="mde" type="email" placeholder="البريد"><button class="tbtn" id="mda">إضافة</button></div><div id="mdl"></div>`):""}`;
+ const $=id=>document.getElementById(id);
+ /* ٥ */const fxDraw=k=>{const v=VT[k];if(!v){$("fxf").innerHTML=`<p class="hint">لا يوجد بيت بهذا الرقم.</p>`;return}const o=v._o||[v[1],v[2],v[3]];
+  $("fxf").innerHTML=`<label class="cdl">الشطر الأول<input class="srch" id="fx1" value="${esc(v[1])}"></label><label class="cdl">الشطر الثاني<input class="srch" id="fx2" value="${esc(v[2])}"></label><label class="cdl">الشرح<textarea class="srch" id="fx3" rows="5">${esc(v[3])}</textarea></label><div class="syr"><button class="cta sm2" id="fxs1">حفظ التصحيح</button>${(SITE.fix.v||{})[k]?`<button class="tbtn" id="fxr">إلغاء التصحيح والعودة للأصل</button>`:""}<small id="fxm" role="status"></small></div>`;
+  $("fxs1").onclick=async()=>{const X=JSON.parse(JSON.stringify(SITE.fix||{}));X.v=X.v||{};const a=[$("fx1").value.trim(),$("fx2").value.trim(),$("fx3").value.trim()];X.v[k]=a.map((x,i)=>x==o[i]?"":x);if(X.v[k].every(x=>!x))delete X.v[k];try{await siteSave("fix",X);$("fxm").textContent="حُفظ التصحيح وظهر للزوار."}catch(e){$("fxm").textContent="تعذّر الحفظ. تأكد من لصق قواعد Firestore."}};
+  const rr=$("fxr");if(rr)rr.onclick=async()=>{const X=JSON.parse(JSON.stringify(SITE.fix||{}));delete X.v[k];try{await siteSave("fix",X);[v[1],v[2],v[3]]=o;fxDraw(k)}catch(e){$("fxm").textContent="تعذّر الحفظ."}}};
+ $("fxl").onclick=()=>fxDraw(numIn($("fxn").value));
+ if(!O)return;
+ /* ٣ */$("ans").onclick=async()=>{const t=$("ant").value.trim();if(!t){$("anm").textContent="اكتب نص الإعلان.";return}P.ann={t,u:$("anu").value.trim(),l:$("anl").value.trim(),on:1,id:String(Date.now())};try{await siteSave("pub",P);$("anm").textContent="نُشر الإعلان."}catch(e){$("anm").textContent="تعذّر النشر. تأكد من لصق قواعد Firestore."}};
+ $("anx").onclick=async()=>{if(P.ann)P.ann.on=0;try{await siteSave("pub",P);$("anm").textContent="أُخفي الإعلان."}catch(e){$("anm").textContent="تعذّر الحفظ."}};
+ /* ٤ */const nwDraw=()=>{$("nwl").innerHTML=(P.news||[]).map((x,i)=>`<div class="inb"><header><b>${esc(x[1])}</b></header><p>${x[2].map(esc).join("، ")}</p><button class="tbtn danger" data-nd="${i}">حذف</button></div>`).join("")};nwDraw();
+ $("nws").onclick=async()=>{const t=$("nwt").value.trim(),it=$("nwi").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!t||!it.length){$("nwm").textContent="اكتب العنوان وبندًا واحدًا على الأقل.";return}P.news=[["u"+Date.now(),t,it],...(P.news||[])];try{await siteSave("pub",P);$("nwt").value=$("nwi").value="";$("nwm").textContent="أُضيف.";nwDraw()}catch(e){$("nwm").textContent="تعذّر الحفظ."}};
+ $("nwl").onclick=async e=>{const b=e.target.closest("[data-nd]");if(!b)return;P.news.splice(+b.dataset.nd,1);try{await siteSave("pub",P);nwDraw()}catch(x){toast("تعذّر الحذف")}};
+ /* ٨ */w.querySelectorAll("[data-ft]").forEach(c=>c.onchange=async()=>{P.off=FEAT.map(f=>f[0]).filter(k=>{const x=w.querySelector(`[data-ft="${k}"]`);return x&&!x.checked});try{await siteSave("pub",P);$("ftm").textContent="حُفظ."}catch(e){$("ftm").textContent="تعذّر الحفظ."}});
+ /* ٧ */$("hql").onclick=async()=>{const h=$("hqw2");h.innerHTML=`<p class="hint">جارٍ التحميل…</p>`;try{const q=await F.getDocs(F.collection(db,"halaqat"));const fmt=t=>{try{return new Intl.DateTimeFormat("ar-EG-u-nu-arab",{dateStyle:"medium"}).format(t.toDate())}catch(e){return ""}};
+  h.innerHTML=q.size?q.docs.map(d=>`<div class="inb"><header><b>${esc(d.data().nm||"")}</b><span>الرمز ${esc(d.id)}</span><span>${fmt(d.data().at)}</span></header><button class="tbtn danger" data-hd="${d.id}">حذف الحلقة</button></div>`).join(""):`<p class="hint">لا حلقات.</p>`}catch(e){h.innerHTML=`<p class="hint">تعذّر التحميل. تأكد من لصق قواعد Firestore.</p>`}};
+ $("hqw2").onclick=async e=>{const b=e.target.closest("[data-hd]");if(!b)return;if(!b.dataset.c){b.dataset.c=1;b.textContent="اضغط للتأكيد";return}try{await F.deleteDoc(F.doc(db,"halaqat",b.dataset.hd));b.closest(".inb").remove()}catch(x){toast("تعذّر الحذف")}};
+ /* ٩ */const mdDraw=async()=>{try{const q=await F.getDocs(F.collection(db,"admins"));$("mdl").innerHTML=q.docs.map(d=>`<div class="syr"><span>${esc(d.id)}</span><button class="tbtn danger" data-mr="${esc(d.id)}">إزالة</button></div>`).join("")||`<p class="hint sm">لا مشرفين.</p>`}catch(e){$("mdl").innerHTML=`<p class="hint sm">تعذّر التحميل.</p>`}};mdDraw();
+ $("mda").onclick=async()=>{const e=$("mde").value.trim().toLowerCase();if(!/^[^@\s\/]+@[^@\s\/]+$/.test(e)){toast("اكتب بريدًا صحيحًا");return}try{await F.setDoc(F.doc(db,"admins",e),{at:F.serverTimestamp()});$("mde").value="";mdDraw()}catch(x){toast("تعذّر الإضافة")}};
+ $("mdl").onclick=async e=>{const b=e.target.closest("[data-mr]");if(!b)return;try{await F.deleteDoc(F.doc(db,"admins",b.dataset.mr));mdDraw()}catch(x){toast("تعذّر الحذف")}}}
+{const _r=route;route=function(...a){if(location.hash=="#admin"){document.body.classList.remove("quiet");return adminPage()}const r=_r(...a);if(location.hash=="#inbox")setTimeout(roleUI,1500);return r}}
 addEventListener("hashchange",()=>{if(location.hash!="#q"&&!/^#g\d/.test(location.hash))route()});applyPrefs();
 route();
 }
