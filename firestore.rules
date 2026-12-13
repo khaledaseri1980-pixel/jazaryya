@@ -72,35 +72,81 @@ service cloud.firestore {
         && request.resource.data.page is string && request.resource.data.page.size() <= 60
         && request.resource.data.at == request.time;
     }
-    // الحلقات: يقرأ الحلقةَ برمزها من سجّل دخوله، ويعدّلها أو يحذفها المعلّم وحده
+    // المعلّمون: من يختار «معلّم» يرسل طلبًا (st:'p')، ويقبله صاحب الموقع (st:'ok') أو يرفضه/يسحبه (st:'no')
+    function isTeacher() {
+      return request.auth != null && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.st == 'ok';
+    }
+    match /teachers/{uid} {
+      function validReq() {
+        return request.resource.data.keys().hasOnly(['nm','em','note','st','at'])
+          && request.resource.data.st == 'p'
+          && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 60
+          && request.resource.data.em == request.auth.token.email
+          && request.resource.data.note is string && request.resource.data.note.size() <= 300
+          && request.resource.data.at == request.time;
+      }
+      allow get: if request.auth != null && (request.auth.uid == uid || isSiteOwner());
+      allow list: if isSiteOwner();
+      allow create: if request.auth != null && request.auth.uid == uid && notBanned() && validReq();
+      allow update: if (isSiteOwner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['st']) && request.resource.data.st in ['p','ok','no'])
+        || (request.auth != null && request.auth.uid == uid && resource.data.st == 'no' && validReq());
+      allow delete: if isSiteOwner() || (request.auth != null && request.auth.uid == uid);
+    }
+    // الحلقات: ينشئها المعلّم المعتمد فقط. يقرؤها معلّمها ومساعدوه وأعضاؤها. يعدّلها المعلّم، ويعدّل المساعد الإعلان والمهام فقط
     match /halaqat/{code} {
-      allow get: if request.auth != null;
+      function hq() { return get(/databases/$(database)/documents/halaqat/$(code)).data; }
+      function hqStaff() { return request.auth != null && (hq().own == request.auth.uid || request.auth.uid in hq().get('as', [])); }
+      function isMember() { return request.auth != null && exists(/databases/$(database)/documents/halaqat/$(code)/members/$(request.auth.uid)); }
+      allow get: if request.auth != null && (resource.data.own == request.auth.uid || request.auth.uid in resource.data.get('as', []) || isMember() || isSiteOwner());
       allow list: if request.auth != null && (resource.data.own == request.auth.uid || isSiteOwner());
-      allow create: if request.auth != null && code.matches('^[A-Z0-9]{6}$')
-        && request.resource.data.keys().hasOnly(['nm','own','at'])
+      allow create: if isTeacher() && notBanned() && code.matches('^[A-Z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['nm','own','open','at'])
         && request.resource.data.own == request.auth.uid
         && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 60
+        && request.resource.data.open is bool
         && request.resource.data.at == request.time;
-      allow update: if false;
+      allow update: if request.auth != null && (
+          (resource.data.own == request.auth.uid && isTeacher() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nm','as','open','ann','tk']))
+          || (request.auth.uid in resource.data.get('as', []) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ann','tk'])))
+        && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 60
+        && request.resource.data.get('as', []) is list && request.resource.data.get('as', []).size() <= 5
+        && request.resource.data.get('open', true) is bool
+        && request.resource.data.get('ann', '') is string && request.resource.data.get('ann', '').size() <= 500
+        && request.resource.data.get('tk', []) is list && request.resource.data.get('tk', []).size() <= 40;
       allow delete: if request.auth != null && (resource.data.own == request.auth.uid || isSiteOwner());
 
-      // الطالب يكتب سجلّه فقط. يراه هو ومعلّم الحلقة، ويرى أعضاءُ الحلقة من اختار الظهور في لوحة الصدارة فقط
+      // سجلّ الطالب: يكتبه الطالب وحده (ولا يغيّر حالة قبوله). يراه هو ومعلّم الحلقة ومساعدوه، ويرى الأعضاءُ المقبولون من اختار الظهور في لوحة الصدارة
       match /members/{uid} {
-        function isOwner() { return get(/databases/$(database)/documents/halaqat/$(code)).data.own == request.auth.uid; }
-        allow read: if request.auth != null && (request.auth.uid == uid || isOwner()
-          || (resource.data.show == true && exists(/databases/$(database)/documents/halaqat/$(code)/members/$(request.auth.uid))));
-        allow create, update: if request.auth != null && request.auth.uid == uid
-          && exists(/databases/$(database)/documents/halaqat/$(code))
-          && request.resource.data.keys().hasOnly(['nm','show','mem','str','tc','av','ld','at'])
-          && request.resource.data.nm is string && request.resource.data.nm.size() >= 1 && request.resource.data.nm.size() <= 40
-          && request.resource.data.show is bool
-          && request.resource.data.mem is int && request.resource.data.mem >= 0 && request.resource.data.mem <= 200
-          && request.resource.data.str is int && request.resource.data.str >= 0
-          && request.resource.data.tc is int && request.resource.data.tc >= 0
-          && request.resource.data.av is int && request.resource.data.av >= 0 && request.resource.data.av <= 100
-          && request.resource.data.ld is int
-          && request.resource.data.at == request.time;
-        allow delete: if request.auth != null && (request.auth.uid == uid || isOwner() || isSiteOwner());
+        function d() { return request.resource.data; }
+        function valid() {
+          return d().keys().hasOnly(['nm','show','ok','mem','ms','str','tc','av','ld','r7','r30','srv','srd','tr','tkd','at'])
+            && d().nm is string && d().nm.size() >= 1 && d().nm.size() <= 40
+            && d().show is bool
+            && d().mem is int && d().mem >= 0 && d().mem <= 200
+            && d().get('ms', []) is list && d().get('ms', []).size() <= 200
+            && d().str is int && d().str >= 0
+            && d().tc is int && d().tc >= 0
+            && d().av is int && d().av >= 0 && d().av <= 100
+            && d().ld is int
+            && d().get('r7', 0) is int && d().get('r30', 0) is int && d().get('srv', 0) is int && d().get('srd', 0) is int
+            && d().get('tr', []) is list && d().get('tr', []).size() <= 10
+            && d().get('tkd', {}) is map && d().get('tkd', {}).size() <= 40
+            && d().at == request.time;
+        }
+        allow read: if request.auth != null && (request.auth.uid == uid || hqStaff() || isSiteOwner()
+          || (resource.data.show == true && resource.data.get('ok', false) == true
+              && get(/databases/$(database)/documents/halaqat/$(code)/members/$(request.auth.uid)).data.get('ok', false) == true));
+        allow create: if request.auth != null && request.auth.uid == uid && notBanned() && hq().get('open', true) == true && d().ok == false && valid();
+        allow update: if request.auth != null && (
+            (request.auth.uid == uid && notBanned() && d().get('ok', false) == resource.data.get('ok', false) && valid())
+            || (hqStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok']) && d().ok is bool));
+        allow delete: if request.auth != null && (request.auth.uid == uid || hqStaff() || isSiteOwner());
+      }
+      // ملاحظات المعلّم الخاصة على كل طالب: لا يراها الطالب
+      match /notes/{uid} {
+        allow read, delete: if hqStaff() || isSiteOwner();
+        allow create, update: if hqStaff() && request.resource.data.keys().hasOnly(['t'])
+          && request.resource.data.t is string && request.resource.data.t.size() <= 1000;
       }
     }
   }
