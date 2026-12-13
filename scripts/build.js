@@ -12,7 +12,7 @@ const TO={compress:{passes:2},mangle:true,format:{comments:false}};
  let out=await minify(src,{collapseWhitespace:true,conservativeCollapse:true,removeComments:true,minifyCSS:true,minifyJS:false,keepClosingSlash:true});
  out=out.replace(/@@JS(\d+)@@/g,(m,i)=>js[+i]);
  /* بيانات التحفة تلزم صفحة tuhfa/ فقط */
- const full=out;out=out.replace(/<script>window\.TU=[\s\S]*?<\/script>/,'');if(out.length==full.length)throw new Error('TU block');
+ const full=out;out=out.replace(/<script>window\.TU=[\s\S]*?<\/script>/,'').replace(/<script>window\.TUX=[\s\S]*?<\/script>/,'');if(out.length==full.length)throw new Error('TU block');
  fs.writeFileSync(R+'/index.html',out);
  /* صفحة متن تحفة الأطفال tuhfa/: نفس الصفحة، تُحدّد المتنَ من المسار، وكل الروابط النسبية تعود للجذر بـ <base> */
  const TD='شرح متن تحفة الأطفال والغلمان للشيخ سليمان الجمزوري: ٦١ بيتًا مشكولة مع شرح كل بيت، وتلاوة الشيخ سعد الغامدي وغيره، وأمثلة قرآنية، واختبارات، وخطة حفظ.';
