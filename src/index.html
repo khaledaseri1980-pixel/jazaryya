@@ -1552,6 +1552,9 @@ let fbAdd=null;
 /* الحلقات: وضع الطالب ووضع المعلّم. يعيّن صاحبُ الموقع المعلّمين (teachers/<uid>)، والمعلّم المعتمد ينشئ حلقات ويدير طلابها ومساعديه ومهامها
    Firestore: halaqat/<رمز>{nm,own,as,open,ann,tk} و members/<uid> (سجلّ الطالب) و notes/<uid> (ملاحظة المعلّم الخاصة) */
 let FB=null;
+/* رسالة مفهومة بدل رمز الخطأ: permission-denied تعني غالبًا أن قواعد Firestore الجديدة لم تُلصق بعد */
+const hqErr=e=>{const c=e&&e.code||"";if(c=="permission-denied")return (typeof ROLE!="undefined"&&ROLE=="owner")?"لم تُفعَّل قواعد الحلقات بعد. الصق قواعد Firestore الجديدة في لوحة Firebase (Firestore ← Rules ← Publish)، ثم أعد فتح الصفحة.":"ميزة الحلقات قيد التفعيل الآن، جرّب بعد قليل.";
+ if(c=="unavailable"||navigator.onLine===false)return "لا يوجد اتصال بالإنترنت. تحقق منه ثم أعد المحاولة.";return "تعذّر التحميل، أعد المحاولة بعد قليل."};
 const HQV=109,hqDay=()=>dk(new Date());
 const hqTk=t=>{if(t.ty=="h"){let n=0,c=0;for(let k=t.a;k<=t.b;k++){c++;if((st.mem||{})[k])n++}return c?Math.round(n/c*100):0}
  if(t.ty=="x"&&(st.tts||{})[t.s]!=null)return st.tts[t.s];return(st.hqd||{})[t.i]?100:0};
@@ -1593,9 +1596,9 @@ function hqStudent(w,u,pre){const{F,db}=FB,mine=st.hq||[];hqPush();
    <div class="syr" style="margin-top:8px"><label class="hqc"><input type="checkbox" data-hs ${h.s?"checked":""}> أظهرني في لوحة الصدارة</label><button class="tbtn danger" data-hl>مغادرة الحلقة</button></div></div>`).join("")}`;
  const head=`<tr><th>#</th><th>الاسم</th><th>المحفوظ</th><th>السلسلة</th><th>الاختبارات</th></tr>`;
  mine.forEach(h=>{const box=w.querySelector(`[data-hq="${h.c}"]`),x=box.querySelector(".hqx");
-  (async()=>{let me;try{me=await F.getDoc(F.doc(db,"halaqat",h.c,"members",u.uid))}catch(e){x.innerHTML=`<p class="hint">تعذّر التحميل.</p>`;return}
+  (async()=>{let me;try{me=await F.getDoc(F.doc(db,"halaqat",h.c,"members",u.uid))}catch(e){x.innerHTML=`<p class="hint">${hqErr(e)}</p>`;return}
    if(!me.exists()){x.innerHTML=`<p class="hint">لست عضوًا في هذه الحلقة الآن: ربما أخرجك المعلّم أو حذف الحلقة.</p>`;return}
-   let H;try{H=(await F.getDoc(F.doc(db,"halaqat",h.c))).data()}catch(e){x.innerHTML=`<p class="hint">تعذّر التحميل.</p>`;return}
+   let H;try{H=(await F.getDoc(F.doc(db,"halaqat",h.c))).data()}catch(e){x.innerHTML=`<p class="hint">${hqErr(e)}</p>`;return}
    if(!H){x.innerHTML=`<p class="hint">حُذفت هذه الحلقة.</p>`;return}
    h.n=H.nm;h.tk=(H.tk||[]).map(t=>({i:t.i,ty:t.ty,a:t.a,b:t.b,s:t.s,to:t.to}));if(!DEMO)store();
    const staff=H.own==u.uid||(H.as||[]).includes(u.uid);
@@ -1619,18 +1622,18 @@ function hqStudent(w,u,pre){const{F,db}=FB,mine=st.hq||[];hqPush();
   if(mine.some(h=>h.c==c)){m.textContent="أنت في هذه الحلقة.";return}m.textContent="جارٍ إرسال الطلب…";
   const h={c,n:"حلقة "+c,d,s:document.getElementById("hjs").checked};
   try{await F.setDoc(F.doc(db,"halaqat",c,"members",u.uid),{nm:d,show:h.s,ok:false,...hqStats(null),at:F.serverTimestamp()})}
-  catch(e){m.textContent=e&&e.code=="permission-denied"?"الرمز غير صحيح، أو أن المعلّم أوقف الانضمام إلى هذه الحلقة.":"تعذّر الانضمام"+(e&&e.code?" ("+e.code+")":"")+".";return}
+  catch(e){m.textContent=e&&e.code=="permission-denied"?"الرمز غير صحيح، أو أن المعلّم أوقف الانضمام إلى هذه الحلقة.":hqErr(e);return}
   try{const s=await F.getDoc(F.doc(db,"halaqat",c));if(s.exists())h.n=s.data().nm}catch(e){}
   st.hq=[...(st.hq||[]),h];hqSave();if(location.hash!="#halaqa")history.replaceState(null,"","#halaqa");hqPage()}}
 
 /* ===== وضع المعلّم ===== */
 async function hqTeacher(w,u){const{F,db}=FB;w.innerHTML=`<div class="dc"><p class="hint">جارٍ التحميل…</p></div>`;
- let T=null;try{const d=await F.getDoc(F.doc(db,"teachers",u.uid));T=d.exists()?d.data():null}catch(e){w.innerHTML=`<div class="dc"><p class="hint">تعذّر التحميل${e&&e.code?" ("+e.code+")":""}.</p></div>`;return}
+ let T=null;try{const d=await F.getDoc(F.doc(db,"teachers",u.uid));T=d.exists()?d.data():null}catch(e){w.innerHTML=`<div class="dc"><h3>تعذّر فتح وضع المعلّم</h3><p class="hint">${hqErr(e)}</p><p><a class="tbtn" href="#hqdemo">🧪 جرّب الحلقات ببيانات وهمية</a></p></div>`;return}
  if(!T||T.st=="no"){w.innerHTML=`<div class="dc"><h3>طلب صلاحية معلّم</h3>${T?`<p class="hint">لم يُقبل طلبك السابق${T.st=="no"?" أو سُحبت الصلاحية":""}. يمكنك إرسال طلب جديد.</p>`:`<p class="hint">يراجع صاحب الموقع طلبك، وبعد الموافقة تظهر لك أدوات المعلّم: إنشاء الحلقات، وقبول الطلاب، والمهام، والإحصاءات، والمساعدون.</p>`}
    <input id="trn" class="srch" maxlength="60" placeholder="اسمك" value="${esc((T&&T.nm)||st.name||u.displayName||"")}"><textarea id="trt" class="srch" rows="3" maxlength="300" placeholder="نبذة: أين تدرّس؟ كم طالبًا تقريبًا؟" style="margin-top:8px">${esc(T&&T.note||"")}</textarea>
    <button class="cta" id="trs" style="margin-top:8px">أرسل الطلب</button><p class="hint" id="trm" role="status"></p></div>`;
   document.getElementById("trs").onclick=async()=>{const m=document.getElementById("trm"),nm=document.getElementById("trn").value.trim().slice(0,60),note=document.getElementById("trt").value.trim().slice(0,300);if(!nm){m.textContent="اكتب اسمك.";return}
-   m.textContent="جارٍ الإرسال…";try{await F.setDoc(F.doc(db,"teachers",u.uid),{nm,em:u.email||"",note,st:"p",at:F.serverTimestamp()});hqPage()}catch(e){m.textContent="تعذّر الإرسال"+(e&&e.code?" ("+e.code+")":"")+"."}};return}
+   m.textContent="جارٍ الإرسال…";try{await F.setDoc(F.doc(db,"teachers",u.uid),{nm,em:u.email||"",note,st:"p",at:F.serverTimestamp()});hqPage()}catch(e){m.textContent=hqErr(e)}};return}
  if(T.st=="p"){w.innerHTML=`<div class="dc"><h3>⏳ طلبك قيد المراجعة</h3><p class="hint">أُرسل طلبك باسم «${esc(T.nm)}». ستظهر لك أدوات المعلّم هنا بعد موافقة صاحب الموقع. يمكنك أثناء ذلك استعمال وضع الطالب.</p><button class="tbtn danger" id="trx">إلغاء الطلب</button></div>`;
   document.getElementById("trx").onclick=async()=>{try{await F.deleteDoc(F.doc(db,"teachers",u.uid))}catch(e){}hqPage()};return}
  /* معلّم معتمد */
@@ -1639,12 +1642,12 @@ async function hqTeacher(w,u){const{F,db}=FB;w.innerHTML=`<div class="dc"><p cla
  const load=async()=>{try{const q=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid)));
    if(q.empty){own.innerHTML=`<div class="dc"><p class="hint">لم تنشئ حلقة بعد.</p></div>`;return}
    own.innerHTML=q.docs.map(d=>`<a class="tc" href="#hqm=${d.id}"><b>${esc(d.data().nm)}</b><span>الرمز ${d.id}${d.data().open===false?" · الانضمام موقوف":""} · اضغط لإدارة الحلقة وطلابها</span></a>`).join("")}
-  catch(e){own.innerHTML=`<div class="dc"><p class="hint">تعذّر التحميل${e&&e.code?" ("+e.code+")":""}. تأكد من تحديث قواعد Firestore.</p></div>`}};load();
+  catch(e){own.innerHTML=`<div class="dc"><p class="hint">${hqErr(e)}</p></div>`}};load();
  document.getElementById("hcb").onclick=async()=>{const m=document.getElementById("hcm"),nm=document.getElementById("hcn").value.trim().slice(0,60);if(!nm){m.textContent="اكتب اسم الحلقة.";return}
   const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";m.textContent="جارٍ الإنشاء…";
   for(let k=0;k<5;k++){let c="";crypto.getRandomValues(new Uint32Array(6)).forEach(x=>c+=A[x%A.length]);
    try{await F.setDoc(F.doc(db,"halaqat",c),{nm,own:u.uid,open:true,at:F.serverTimestamp()});location.hash="#hqm="+c;return}
-   catch(e){if(e&&e.code=="permission-denied"&&k<4){try{const ex=await F.getDoc(F.doc(db,"halaqat",c));if(ex.exists())continue}catch(x){continue}}m.textContent="تعذّر الإنشاء"+(e&&e.code?" ("+e.code+")":"")+". تأكد من تحديث قواعد Firestore.";return}}
+   catch(e){if(e&&e.code=="permission-denied"&&k<4){try{const ex=await F.getDoc(F.doc(db,"halaqat",c));if(ex.exists())continue}catch(x){continue}}m.textContent=hqErr(e);return}}
   m.textContent="تعذّر الإنشاء، حاول مرة أخرى."}}
 
 /* ===== إدارة حلقة (للمعلّم ومساعديه) ===== */
