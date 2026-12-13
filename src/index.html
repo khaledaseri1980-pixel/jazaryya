@@ -883,7 +883,7 @@ let st={};try{st=JSON.parse(localStorage.getItem("jz")||"{}")}catch(e){}
 let push=()=>{};const store=()=>{try{localStorage.setItem("jz",JSON.stringify(st))}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","role","hqd","tts","rlt","was","ph","nt","ses","kid","dch","rc","rvd","tjq","att","wq","tsc","bm","sm"];
+const KEYS=["mem","days","plan","q","tq","last","name","rep","tj","theme","fs","alln","spd","sr","srn","acc","vf","lh","adv","gap","sri","ntsh","exo","th","srl","hq","role","hqd","tts","rlt","was","ph","rask","nt","ses","kid","dch","rc","rvd","tjq","att","wq","tsc","bm","sm"];
 const exportCode=()=>{const o=snapObj();return "JZ1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))};
 const importCode=c=>{const t=c.trim().replace(/^JZ1\./,"");const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||o.v!==1)throw 0;merge(o);save()};
 const merge=o=>{
@@ -892,7 +892,7 @@ const merge=o=>{
  for(const k of["q","tq"]){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]||{}))if(typeof b=="number")st[k][a]=Math.max(st[k][a]??0,b)}
  if(Number.isInteger(o.plan))st.plan=o.plan;if(Number.isInteger(o.last))st.last=o.last;if(typeof o.name=="string")st.name=o.name.slice(0,40);
  if(Number.isFinite(o.srn))st.srn=Math.max(st.srn||0,o.srn);if(Array.isArray(o.th)){const m=new Map((st.th||[]).map(x=>[JSON.stringify(x),x]));o.th.forEach(x=>{if(Array.isArray(x)&&x.length==3)m.set(JSON.stringify(x),x)});st.th=[...m.values()].sort((a,b)=>a[0]-b[0]).slice(-500)}
- if(o.role=="s"||o.role=="t"||o.role=="v")st.role=o.role;if(typeof o.ph=="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(o.ph)&&o.ph.length<60000)st.ph=o.ph;if(Number.isFinite(o.rlt))st.rlt=Math.max(st.rlt||0,o.rlt);if(o.was&&typeof o.was=="object")st.was={...(st.was||{}),...o.was};for(const k of["hqd","tts"])if(o[k]&&typeof o[k]=="object"){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]))if(typeof b=="number")st[k][a]=Math.max(st[k][a]||0,b)}
+ if(o.role=="s"||o.role=="t"||o.role=="v")st.role=o.role;if(typeof o.ph=="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(o.ph)&&o.ph.length<60000)st.ph=o.ph;if(o.rask)st.rask=1;if(Number.isFinite(o.rlt))st.rlt=Math.max(st.rlt||0,o.rlt);if(o.was&&typeof o.was=="object")st.was={...(st.was||{}),...o.was};for(const k of["hqd","tts"])if(o[k]&&typeof o[k]=="object"){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]))if(typeof b=="number")st[k][a]=Math.max(st[k][a]||0,b)}
  if(Array.isArray(o.hq)){const m=new Map((st.hq||[]).map(h=>[h.c,h]));o.hq.forEach(h=>{if(h&&typeof h.c=="string"&&/^[A-Z0-9]{4,8}$/.test(h.c)&&typeof h.d=="string"&&!m.has(h.c))m.set(h.c,{c:h.c,n:String(h.n||"").slice(0,60),d:h.d.slice(0,40),s:!!h.s})});st.hq=[...m.values()].slice(0,20)}
  if(o.sr&&typeof o.sr=="object"){st.sr=st.sr||{};for(const[k,v]of Object.entries(o.sr))if(Array.isArray(v)&&v.length==2&&v.every(Number.isFinite)&&(!st.sr[k]||v[0]>st.sr[k][0]))st.sr[k]=v}
  if(o.bm&&typeof o.bm=="object"&&!Array.isArray(o.bm)){st.bm=st.bm||{};for(const[k,v]of Object.entries(o.bm))if(/^\d+$/.test(k)&&+k>0&&+k<=200&&Number.isFinite(v))st.bm[k]=Math.max(st.bm[k]||0,v)}
@@ -1884,8 +1884,8 @@ const signedIn=()=>!!(FB&&!DEMO&&FB.auth.currentUser);
 function setRole(r){if(r=="t"&&!tOn())return;const d=document.getElementById("rlq");if(d)d.remove();if(!st.role&&r=="v"){doRole("v");return}location.hash="#mode="+r}
 function welOpen(want){let d=document.getElementById("rlq");if(!d){d=document.createElement("div");d.id="rlq";d.className="rlq";document.body.append(d)}
  const close=()=>{d.remove();tourMaybe()};
- const step2=()=>{d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><h3 id="rlqh">كيف ستستعمل الموقع؟</h3><p class="hint">تستطيع التبديل لاحقًا من الرئيسية أو الإعدادات.</p><div class="rlb">${ROLESon().filter(r=>r[0]!="v").map(([k,t,s])=>`<button class="tc" data-r="${k}"><b>${RIC[k]} ${t}</b><span>${s}</span></button>`).join("")}</div></div>`;
-  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>setRole(b.dataset.r))};
+ const step2=()=>{st.rask=1;localStorage.setItem("jzrask","1");store();d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><div class="syr"><h3 id="rlqh" style="flex:1">كيف ستستعمل الموقع؟</h3><button class="tbtn" data-later aria-label="إغلاق">✕</button></div><p class="hint">تستطيع تغييره لاحقًا من تبويب «الحساب».</p><div class="rlb">${ROLESon().map(([k,t,s])=>`<button class="tc" data-r="${k}"><b>${RIC[k]} ${t}</b><span>${s}</span></button>`).join("")}</div><button class="tbtn" data-later style="margin-top:8px">لاحقًا</button></div>`;
+  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.dataset.r=="v"){doRole("v");close();return}setRole(b.dataset.r)});d.querySelectorAll("[data-later]").forEach(b=>b.onclick=close)};
  if(signedIn()){if(want)setRole(want);else step2();return}
  d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><h3 id="rlqh">أهلًا بك في شرح المقدمة الجزرية</h3><p class="hint">${want=="t"?"وضع المعلّم يحتاج تسجيل الدخول أولًا.":want=="s"?"وضع الطالب يحتاج تسجيل الدخول أولًا.":(tOn()?"سجّل الدخول ليُحفظ تقدّمك ويُزامَن بين أجهزتك، ثم اختر: طالب أو معلّم.":"سجّل الدخول ليُحفظ تقدّمك ويُزامَن بين أجهزتك، وتنضم إلى حلقة معلّمك.")}</p>
   <button class="cta" id="wgo" style="width:100%">الدخول بحساب Google</button><p class="hint sm" id="wms" role="status"></p>
@@ -1894,7 +1894,7 @@ function welOpen(want){let d=document.getElementById("rlq");if(!d){d=document.cr
  d.querySelector("#wgo").onclick=()=>{d.querySelector("#wms").textContent="جارٍ فتح نافذة Google…";localStorage.setItem("jzwel","1");document.getElementById("fbi").click();
   const t=setInterval(()=>{if(!document.body.contains(d)){clearInterval(t);return}if(signedIn()){clearInterval(t);if(want)setRole(want);else if(st.role&&st.role!="v"){roleSync();close()}else step2()}},700)}}
 roleSync();
-function roleAsk(){if(!tOn()||(st.role&&st.role!="v")||document.getElementById("rlq")||!signedIn())return;welOpen()}
+function roleAsk(){if(!tOn()||st.role||st.rask||localStorage.getItem("jzrask")||document.getElementById("rlq")||!signedIn())return;welOpen()}
 function tourMaybe(){if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!/^#(t=|join=|hqdemo|hqm=)/.test(location.hash))setTimeout(tourOpen,400)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rl]");if(b&&!b.closest("#rlq"))setRole(b.dataset.rl)});
 /* مزامنة تلقائية عبر Firebase: الدخول بـ Google وحفظ التقدّم في Firestore (users/<uid>) */
