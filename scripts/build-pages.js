@@ -9,7 +9,7 @@ const list=cur=>`<ol>${ALL.map((c,k)=>`<li>${k==cur?`<b>${c.t}</b>`:`<a href="${
 ALL.forEach((c,k)=>{const n=k+1,url=`${BASE}bab/${n}/`,a=c.v[0][0],b=c.v[c.v.length-1][0];
  const title=`شرح ${c.t} – الباب ${ar(n)} من المقدمة الجزرية (الأبيات ${ar(a)}–${ar(b)})`;
  const desc=strip(`${c.d} شرح الأبيات ${ar(a)}–${ar(b)} من متن المقدمة الجزرية لابن الجزري في التجويد، مع التلاوة والاختبارات.`).slice(0,300);
- const ld={"@context":"https://schema.org","@type":"LearningResource","name":title,"description":desc,"inLanguage":"ar","url":url,"learningResourceType":"شرح","educationalLevel":"مبتدئ","about":["التجويد","المقدمة الجزرية","ابن الجزري"],"isPartOf":{"@type":"Course","name":"شرح المقدمة الجزرية","url":BASE},"author":{"@type":"Person","name":"محمد بن الجزري"},"position":n};
+ const ld={"@context":"https://schema.org","@type":"LearningResource","name":title,"description":desc,"inLanguage":"ar","url":url,"image":BASE+"og.jpg","learningResourceType":"شرح","educationalLevel":"مبتدئ","about":["التجويد","المقدمة الجزرية","ابن الجزري"],"isPartOf":{"@type":"Course","name":"شرح المقدمة الجزرية","url":BASE},"author":{"@type":"Person","name":"محمد بن الجزري"},"position":n};
  const bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"شرح المقدمة الجزرية","item":BASE},{"@type":"ListItem","position":2,"name":c.t,"item":url}]};
  const html=`<!DOCTYPE html>
 <html lang="ar" dir="rtl">
