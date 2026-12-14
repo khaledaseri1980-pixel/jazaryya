@@ -52,7 +52,10 @@ service cloud.firestore {
     // owner: مستند فارغ لا يُقرأ إلا لصاحب الموقع، يستعمله الموقع ليعرف أن الداخل هو صاحبه
     match /push/{id} {
       allow read: if false;
-      allow create, update: if request.resource.data.keys().hasOnly(['tk','h','m','on','at','q','mt'])
+      allow create, update: if request.resource.data.keys().hasOnly(['tk','h','m','on','at','q','mt','w','hq','u','last','hs'])
+        && (!('w' in request.resource.data) || request.resource.data.w is bool)
+        && (!('hq' in request.resource.data) || (request.resource.data.hq is list && request.resource.data.hq.size() <= 10))
+        && (!('u' in request.resource.data) || (request.auth != null && request.resource.data.u == request.auth.uid))
         && (!('q' in request.resource.data) || request.resource.data.q is bool)
         && (!('mt' in request.resource.data) || request.resource.data.mt in ['t','j'])
         && request.resource.data.tk == id && request.resource.data.h is int && request.resource.data.h >= 0 && request.resource.data.h < 24

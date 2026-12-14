@@ -1483,13 +1483,18 @@ function rmState(msg,bad){const N="Notification"in window,pm=N?Notification.perm
  const L=[["الحالة",on?`مفعّل، الساعة ${t} يوميًا`:st.rmo?"متوقف: أُلغي إذن التنبيهات من المتصفح":"غير مفعّل",on?"ok":"no"],
   ["إذن المتصفح",{granted:"ممنوح",denied:"مرفوض. اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح",default:"لم يُمنح بعد، وسيُطلب منك عند التفعيل",x:"المتصفح لا يدعم التنبيهات"}[pm],pm=="granted"?"ok":pm=="default"?"wt":"no"],
   ["والموقع مغلق",!on?"لا يعمل ما دام التنبيه غير مفعّل":st.rmp?"يعمل، ويصلك ولو أغلقت الموقع":"لا يعمل، يظهر فقط والموقع مفتوح. أضفه إلى التقويم للتذكير الدائم",on&&st.rmp?"ok":"no"]];
- rmS.innerHTML=L.map(([a,b,c])=>`<span class="rml ${c}"><i>${c=="ok"?"✓":c=="wt"?"!":"✕"}</i><b>${a}:</b> ${b}</span>`).join("")+(msg?`<span class="rmm ${bad?"no":""}">${msg}</span>`:"");document.getElementById("rmn").textContent=on?"إيقاف التنبيه":"تفعيل التنبيه"}
+ rmS.innerHTML=L.map(([a,b,c])=>`<span class="rml ${c}"><i>${c=="ok"?"✓":c=="wt"?"!":"✕"}</i><b>${a}:</b> ${b}</span>`).join("")+(msg?`<span class="rmm ${bad?"no":""}">${msg}</span>`:"");document.getElementById("rmn").textContent=on?"إيقاف التنبيه":"تفعيل التنبيه";const hl=document.getElementById("hqnl");if(hl){let v=false;try{v=tOn()&&(st.hq||[]).length>0&&!!(FB&&FB.auth&&FB.auth.currentUser)}catch(e){}hl.hidden=!v}}
 /* إشعارات الورد عبر Firebase Cloud Messaging: تصل والموقع مغلق (يرسلها GitHub Actions كل ربع ساعة) */
 async function pushReg(on){const cfg=window.FIREBASE_CONFIG||{};if(!cfg.vapidKey||!("serviceWorker" in navigator)||!("PushManager" in window))return false;
  try{await fbInit();if(!FB)return false;const M=await import("https://www.gstatic.com/firebasejs/13.5.0/firebase-messaging.js");const ms=M.getMessaging(FB.auth.app);
   const tk=await M.getToken(ms,{vapidKey:cfg.vapidKey,serviceWorkerRegistration:await navigator.serviceWorker.ready});if(!tk)return false;const ref=FB.F.doc(FB.db,"push",tk);
-  if(!on){await FB.F.deleteDoc(ref).catch(()=>{});await M.deleteToken(ms).catch(()=>{});st.rmp=0;store();return true}
-  const[h,m]=(st.rmt||"20:00").split(":").map(Number),d=new Date();d.setHours(h,m,0,0);await FB.F.setDoc(ref,Object.assign({tk,h:d.getUTCHours(),m:d.getUTCMinutes(),on:true,at:FB.F.serverTimestamp()},st.dqo?{q:true,mt:MT}:{}));st.rmp=1;store();rmState();return true}catch(e){return false}}
+  /* الجهاز الواحد له وثيقة واحدة: w تذكير الورد، و hq رموز الحلقات لإشعاراتها (تكليف جديد أو إعلان من المعلّم) */
+  const wird=!!st.rmo,hal=hqnOn(),u=FB.auth.currentUser;
+  if(!wird&&!hal){await FB.F.deleteDoc(ref).catch(()=>{});await M.deleteToken(ms).catch(()=>{});st.rmp=0;st.hqp=0;store();return true}
+  const[h,m]=(st.rmt||"20:00").split(":").map(Number),d=new Date();d.setHours(h,m,0,0);const codes=hal?(st.hq||[]).map(x=>x.c).filter(c=>/^[A-Z0-9]{6}$/.test(c)).slice(0,10):[];
+  const o={tk,h:d.getUTCHours(),m:d.getUTCMinutes(),on:true,w:wird,q:!!st.dqo,mt:MT,hq:codes,at:FB.F.serverTimestamp()};if(u)o.u=u.uid;else if(FB.F.deleteField)o.u=FB.F.deleteField();
+  await FB.F.setDoc(ref,o,{merge:true});st.rmp=wird?1:0;st.hqp=hal?1:0;st.hqpc=codes.join();store();rmState();return true}catch(e){return false}}
+function hqnOn(){try{return!!st.hqn&&tOn()&&(st.hq||[]).length>0&&!!(FB&&FB.auth&&FB.auth.currentUser)}catch(e){return false}}
 document.getElementById("rmn").onclick=async e=>{const B=e.currentTarget;if(st.rmo&&"Notification"in window&&Notification.permission=="granted"){st.rmo=0;store();B.disabled=true;await pushReg(0);B.disabled=false;return rmState("أُوقف التذكير.")}
  if(!("Notification"in window))return rmState("لم يُفعَّل: المتصفح لا يدعم التنبيهات. استخدم «إضافة إلى التقويم».",1);
  const p=await Notification.requestPermission();if(p!="granted"){st.rmo=0;store();return rmState(p=="denied"?"لم يُفعَّل: رفض المتصفح الإذن. اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح ثم أعد المحاولة.":"لم يُفعَّل: لم تمنح الإذن.",1)}
@@ -1812,7 +1817,10 @@ function dqPage(id){renderNav(-31);let[i,k]=String(id||"").split(".").map(Number
  if(done&&done.i==i&&done.k==k)show(done.a);
  app.querySelector(".opts").onclick=e=>{const b=e.target.closest("[data-dqa]");if(!b||b.disabled)return;const j=+b.dataset.dqa;st.dqd={d:dn,i,k,a:j};store();show(j)};scrollTo(0,0)}
 {const _r=route;route=function(){const h=location.hash;if(h=="#dq"||h.startsWith("#dq=")){document.body.classList.remove("quiet");return dqPage(h.slice(4))}return _r()}}
-{const row=document.getElementById("rmt").closest(".sync");if(row){row.insertAdjacentHTML("beforeend",`<label class="dqo"><input type="checkbox" id="dqo"${st.dqo?" checked":""}> أرفق «سؤال اليوم» مع التذكير <small class="hint sm">(سؤال من ${MX.n} تجيب عنه بضغطة)</small></label> <a class="lnk" href="#dq">سؤال اليوم الآن</a>`);
+{const row=document.getElementById("rmt").closest(".sync");if(row){row.insertAdjacentHTML("beforeend",`<label class="dqo"><input type="checkbox" id="dqo"${st.dqo?" checked":""}> أرفق «سؤال اليوم» مع التذكير <small class="hint sm">(سؤال من ${MX.n} تجيب عنه بضغطة)</small></label> <a class="lnk" href="#dq">سؤال اليوم الآن</a><label class="dqo" id="hqnl" hidden><input type="checkbox" id="hqn"${st.hqn?" checked":""}> إشعارات حلقتي <small class="hint sm">(تكليف جديد أو إعلان من المعلّم، ولو كان الموقع مغلقًا)</small></label>`);
+ document.getElementById("hqn").onchange=async e=>{const c=e.target;if(c.checked){if(!("Notification"in window)){c.checked=false;return rmState("لم تُفعَّل: المتصفح لا يدعم الإشعارات.",1)}const p=await Notification.requestPermission();if(p!="granted"){c.checked=false;return rmState(p=="denied"?"لم تُفعَّل إشعارات الحلقة: رفض المتصفح الإذن. اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح.":"لم تُفعَّل إشعارات الحلقة: لم تمنح الإذن.",1)}
+  st.hqn=1;store();c.disabled=true;const ok=await pushReg(1);c.disabled=false;if(!ok||!st.hqp){st.hqn=0;store();c.checked=false;return rmState("تعذّر تفعيل إشعارات الحلقة. تأكد من الاتصال وتسجيل الدخول ثم حاول مرة أخرى.",1)}rmState("فُعّلت إشعارات الحلقة: يصلك إشعار عند تكليف جديد أو إعلان من المعلّم، ولو كان الموقع مغلقًا.")}
+  else{st.hqn=0;store();c.disabled=true;await pushReg(st.rmo?1:0);c.disabled=false;rmState("أُوقفت إشعارات الحلقة.")}};
  document.getElementById("dqo").onchange=async e=>{st.dqo=e.target.checked?1:0;store();if(st.rmo&&st.rmp){const ok=await pushReg(1);rmS.textContent=ok?(st.dqo?"سيصلك سؤال اليوم مع التذكير.":"أُلغي سؤال اليوم من التذكير."):"تعذّر الحفظ الآن، حاول لاحقًا."}else rmS.textContent=st.dqo?"فعّل التنبيه ليصلك سؤال اليوم مع التذكير.":""}}}
 /* ===== صوت الشرح (قراءة آلية بصوت عربي من المتصفح) ===== */
 {const SS=window.speechSynthesis;let Qt=[],qi=0,arts=[],on=0,vce=null;
@@ -1887,7 +1895,7 @@ const hqStats=h=>{const th=st.th||[],l20=th.slice(-20),D=st.days||{},td=dnum(),s
  const ms=Object.keys(st.mem||{}).map(Number).filter(n=>n>0&&n<=200).slice(0,200);
  return{mem:ms.length,ms,str:streak(),tc:th.length,av:l20.length?Math.round(l20.reduce((a,x)=>a+x[2],0)/l20.length):0,ld:td,r7:Math.round(r7),r30:Math.round(r30),
   srv:Object.keys(sr).length,srd:Object.values(sr).filter(v=>v[0]<=td).length,tr:th.slice(-10).map(x=>x[0]+"|"+x[1]+"|"+x[2]),tkd}};
-async function hqPush(){if(DEMO||!FB||!FB.auth.currentUser||!(st.hq||[]).length)return;const{F,db,auth}=FB,u=auth.currentUser;
+async function hqPush(){try{rmState();if(st.hqn&&st.hqp&&(st.hq||[]).map(x=>x.c).slice(0,10).join()!=st.hqpc)pushReg(1)}catch(e){}if(DEMO||!FB||!FB.auth.currentUser||!(st.hq||[]).length)return;const{F,db,auth}=FB,u=auth.currentUser;
  for(const h of st.hq){try{await F.updateDoc(F.doc(db,"halaqat",h.c,"members",u.uid),{nm:h.d,show:!!h.s,...hqStats(h),at:F.serverTimestamp()})}catch(e){}}}
 const hqAgo=d=>{const n=dnum()-(d||0);return n<=0?"اليوم":n==1?"أمس":n>3650?"—":"منذ "+ar(n)+" يومًا"};
 const hqLink=c=>location.origin+location.pathname+"#join="+c;
