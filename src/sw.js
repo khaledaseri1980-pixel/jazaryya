@@ -1,5 +1,5 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v137";
+const VERSION = "v138";
 const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime", AUDIO = "jz-audio";
 /* التلاوة الكاملة (٨ م.ب) لا تُنزَّل تلقائيًا: يُنزّلها المستخدم من الإعدادات إلى AUDIO، ولا تُحذف عند التحديث */
 const FILES = ["./", "index.html", "tuhfa/", "firebase-config.js", "manifest.webmanifest",
@@ -67,7 +67,10 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
   const n = d.notification || d.data || {};
-  e.waitUntil(self.registration.showNotification(n.title || "حان وقت ورد الجزرية", { body: n.body || "راجع أبياتك وحفظك اليوم.", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "jz-wird", lang: "ar", dir: "rtl", data: { url: self.registration.scope + "#home" } }));
+  /* رابط الإشعار (سؤال اليوم، الحلقة، صفحة التحفة) يأتي في fcmOptions.link أو click_action؛ ويُقبل من نطاق الموقع فقط */
+  let link = (d.fcmOptions && d.fcmOptions.link) || n.click_action || (d.data && d.data.link) || "";
+  if (!link.startsWith(self.registration.scope)) link = self.registration.scope + "#home";
+  e.waitUntil(self.registration.showNotification(n.title || "حان وقت وردك في روضة التجويد", { body: n.body || "راجع أبياتك وأكمل وردك اليوم.", icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: n.tag || "jz-wird", lang: "ar", dir: "rtl", data: { url: link } }));
 });
 
 /* فتح الموقع عند الضغط على تنبيه الورد */

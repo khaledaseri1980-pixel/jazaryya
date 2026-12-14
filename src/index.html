@@ -1640,11 +1640,11 @@ function teacherPage(){renderNav(-11);
   document.getElementById("tl").hidden=false;document.getElementById("tlu").value=url;document.getElementById("ttr").href="#t="+b64e(cfg);
   document.getElementById("twa").href="https://wa.me/?text="+encodeURIComponent(`${cfg.t}\n${url}`)};
  document.getElementById("tcp").onclick=async e=>{const u=document.getElementById("tlu");try{await navigator.clipboard.writeText(u.value)}catch(x){u.select();document.execCommand("copy")}e.target.textContent="نُسخ ✓"};
- document.getElementById("trv").onclick=()=>{const o=document.getElementById("trr");try{const t=document.getElementById("trc").value.trim().replace(/^JZR\./,""),[body,c]=t.split("."),r=b64d(body);if(ck(body)!=c)throw 0;
+ document.getElementById("trv").onclick=()=>{const o=document.getElementById("trr");try{const t=document.getElementById("trc").value.trim().replace(/^JZR\./,""),[body,c]=t.split("."),r=b64d(body);if(ck(body)!=c)throw 0;r.ok=+r.ok|0;r.n=Math.max(1,+r.n|0);r.a=String(r.a||"").replace(/[^01]/g,"");
   o.innerHTML=`<div class="box" style="margin-top:10px"><b>${esc(r.nm)}</b><p>${esc(r.t)}</p><p class="score">النتيجة: <b>${ar(r.ok)}</b> من ${ar(r.n)} (${ar(Math.round(r.ok/r.n*100))}٪)</p><p class="hint sm">${new Date(r.d).toLocaleString("ar")} · ${r.a.split("").map((x,i)=>`س${ar(i+1)} ${x=="1"?"✓":"✗"}`).join(" · ")}</p></div>`}catch(x){o.innerHTML=`<p class="hint">الرمز غير صحيح أو ناقص.</p>`}};
  scrollTo(0,0)}
-function studentTest(code){renderNav(-11);let cfg;try{cfg=b64d(code);if(cfg.v!==1)throw 0}catch(e){app.innerHTML=`<section class="band"><div class="wrap"><p>رابط الاختبار غير صحيح.</p><a class="cta" href="#home">الرئيسية</a></div></section>`;return}
- const Q=genT(cfg),N=Q.length;
+function studentTest(code){renderNav(-11);let cfg;let Q;try{cfg=b64d(code);if(!cfg||cfg.v!==1)throw 0;cfg.t=String(cfg.t||"");if(cfg.f!=null)cfg.f=Math.max(0,+cfg.f|0);if(cfg.e!=null)cfg.e=Math.max(0,+cfg.e|0);if(cfg.c!=null)cfg.c=Array.isArray(cfg.c)?cfg.c.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<C.length):[];cfg.y=Array.isArray(cfg.y)?cfg.y:[];cfg.n=Math.min(100,Math.max(1,+cfg.n|0));Q=genT(cfg);if(!Q||!Q.length)throw 0}catch(e){app.innerHTML=`<section class="band"><div class="wrap"><p>رابط الاختبار غير صحيح.</p><a class="cta" href="#home">الرئيسية</a></div></section>`;return}
+ const N=Q.length;
  app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">اختبار من المعلّم${cfg.b?" "+esc(cfg.b):""}</div><h2>${esc(cfg.t)}</h2><p>${ar(N)} ${N>2&&N<11?"أسئلة":"سؤالًا"}${cfg.f?` من البيت ${ar(cfg.f)} إلى ${ar(cfg.e)}`:cfg.c&&cfg.c.length?" من "+cfg.c.map(i=>"الباب "+ar(i+1)).join("، "):" من كل الأبواب"}. في النهاية تحصل على رمز نتيجة ترسله لمعلّمك.</p></div></section>
  <section class="band"><div class="wrap" id="tq"><div class="mq"><label class="cdl">اكتب اسمك<input id="snm" class="srch" maxlength="40" value="${esc(st.name||"")}"></label><button class="cta" id="sgo" style="margin-top:10px">ابدأ الاختبار</button></div></div></section>`;
  const box=document.getElementById("tq");let r=0,ok=0,ans="",nm="";
@@ -2348,7 +2348,7 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
    push=()=>{if(first)return;clearTimeout(T);T=setTimeout(send,1500)};
    unsub=F.onSnapshot(ref,sn=>{if(sn.metadata.hasPendingWrites||sn.metadata.fromCache)return;
     const r=sn.exists()?sn.data():null;let o=null;if(r)try{o=JSON.parse(r[PF])}catch(e){}
-    if(first){first=false;if(o)merge(o);st.t=Date.now();store();send();applyPrefs();if(!/^#ch/.test(location.hash))route();return}
+    if(first){first=false;/* حساب آخر دخل قبله على هذا الجهاز: لا يُدمج تقدّمه المحلي في هذا الحساب */const lk="jzlu"+SK,lu=localStorage.getItem(lk);if(lu&&lu!=u.uid){const KP=["theme","fs","vf","lh","acc","spd","rc","tj","tjq","ntsh","exo","kid","bsnd","gap","adv","rep","sri","srl","tts","rmt","rmo"];KEYS.forEach(k=>{if(!KP.includes(k))delete st[k]})}localStorage.setItem(lk,u.uid);if(o)merge(o);st.t=Date.now();store();send();applyPrefs();if(!/^#ch/.test(location.hash))route();return}
     if(o&&r[TF]>st.t){for(const k of KEYS)delete st[k];if(o.mem){const m={};o.mem.forEach(n=>m[n]=1);o.mem=m}KEYS.forEach(k=>{if(o[k]!=null)st[k]=o[k]});st.t=r[TF];store();applyPrefs();if(!/^#ch/.test(location.hash))route()}
    },()=>{fbs.textContent="تعذّرت المزامنة. تأكد من قواعد Firestore."})});
  }catch(e){fbP=null;fbs.textContent="المزامنة تحتاج اتصالًا بالإنترنت."}})());
