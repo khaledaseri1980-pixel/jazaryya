@@ -553,6 +553,11 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
 .pl.min .pnv{display:none}
 @media(min-width:370px) and (max-width:560px){.v{grid-template-columns:minmax(0,1fr) auto!important}.v .vb{padding:10px;gap:8px}.v .act{flex-direction:column!important;justify-content:center;padding:8px 0!important;padding-inline-end:8px!important;gap:8px}.v .act button{width:42px;height:42px;font-size:16px}.v .txt{font-size:calc(19.5px*var(--fs,1))!important;line-height:1.8}.v .txt>span:last-child{padding-inline-start:.6em!important}}
 @media(max-width:369px){.v .act button{width:44px;height:44px}.v .vb{padding:12px 12px 6px}}
+.edb{position:fixed;z-index:70;bottom:calc(76px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;border:0;border-radius:999px;padding:10px 16px;background:#c62828;color:#fff;font:700 15px "IBM Plex Sans Arabic",sans-serif;box-shadow:0 4px 14px #0005}
+@media(min-width:1024px){.edb{bottom:16px}}
+body.edm #app *:hover,body.edm header *:hover{outline:1px dashed #c62828;outline-offset:2px}
+.edsel{outline:3px solid #c62828!important;outline-offset:2px}
+.ash textarea.srch{display:block;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;line-height:1.7;margin-top:4px}
 </style>
 </head>
 <body>
@@ -1272,7 +1277,7 @@ function chMig(){if(st.chv>=2)return;const m=n=>n>=1?n+1:1;
  if(st.q&&typeof st.q=="object"){const o={};for(const[k,v]of Object.entries(st.q))o[/^\d+$/.test(k)?m(+k):k]=v;st.q=o}
  if(st.tsc&&typeof st.tsc=="object"){const o={};for(const[k,v]of Object.entries(st.tsc)){const r=/^([hf])(-?\d+)$/.exec(k);o[r&&+r[2]>=0?r[1]+m(+r[2]):k]=v}st.tsc=o}
  if(Number.isInteger(st.last)&&st.last>=1)st.last++;st.chv=2;try{store()}catch(e){}}
-function applyPrefs(){chMig();try{tjApply()}catch(e){}applyPrefs2();const th=st.theme||"auto";if(th=="auto")delete root.dataset.theme;else root.dataset.theme=th;root.style.setProperty("--fs",st.fs||1);
+function applyPrefs(){chMig();try{tjApply()}catch(e){}applyPrefs2();const th=st.theme||"auto";if(th=="auto")delete root.dataset.theme;else root.dataset.theme=th;root.style.setProperty("--fs",st.fs||window.SFS||1);
  document.querySelectorAll("#thg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th==th));document.getElementById("fsv").textContent=ar(Math.round((st.fs||1)*100))+"٪"}
 const reR=()=>{if(/^#ch\d+|^#matn|^#home|^#b\d+/.test(location.hash||"#home"))route()};
 const segH=(id,f)=>document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;f(Object.values(b.dataset)[0]);save();applyPrefs()};
@@ -3108,7 +3113,7 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
 const SITE={pub:{},fix:{}};const SITE0=NEWS.length;
 const siteApply=()=>{const P=SITE.pub||{},X=SITE.fix||{};
  /* ٥ التصحيحات */for(const [n,a] of Object.entries(X.v||{})){const v=VT[n];if(!v)continue;v._o=v._o||[v[1],v[2],v[3]];[v[1],v[2],v[3]]=[a[0]||v._o[0],a[1]||v._o[1],a[2]||v._o[2]]}
- /* ٤ ما الجديد */NEWS.splice(0,NEWS.length-SITE0,...(P.news||[]).filter(x=>x&&x[0]&&x[1]));
+ try{edApply()}catch(e){}/* ٤ ما الجديد */NEWS.splice(0,NEWS.length-SITE0,...(P.news||[]).filter(x=>x&&x[0]&&x[1]));
  /* ٨ الميزات الموقوفة */const off=P.off||[];document.body.className=document.body.className.replace(/\boff-\w+/g,"").trim();off.forEach(k=>document.body.classList.add("off-"+k));document.body.classList.toggle("on-phone",(P.on||[]).includes("phone"));
  /* ٣ الإعلان */let a=document.getElementById("annb");const A=P.ann,now=Date.now();if(A&&A.on&&A.t&&localStorage.getItem("jzann")!=A.id&&(!A.s||now>=A.s)&&(!A.e||now<A.e)&&(!A.h||!A.h.length||A.id=="pv"||(st.hq||[]).some(x=>A.h.includes(x.c)))){if(!a){a=document.createElement("div");a.id="annb";a.className="annb";document.querySelector("header").after(a)}
   a.innerHTML=`<div class="wrap"><span>${esc(A.t)}</span>${A.u?`<a class="tbtn" href="${esc(A.u)}">${esc(A.l||"التفاصيل")}</a>`:""}<button class="ib sm" aria-label="إخفاء الإعلان">✕</button></div>`;a.querySelector("button").onclick=()=>{localStorage.setItem("jzann",A.id);a.remove()}}else if(a)a.remove()};
@@ -3125,6 +3130,38 @@ async function siteFetch(){const cfg=window.FIREBASE_CONFIG;if(!cfg||!cfg.apiKey
  for(const d of ["pub","fix"]){try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/site/${d}?key=${cfg.apiKey}`);if(r.status==404){out[d]={};continue}if(!r.ok)return;const j=await r.json();out[d]=JSON.parse(j.fields&&j.fields.j&&j.fields.j.stringValue||"{}")}catch(e){return}}
  const s=JSON.stringify(out);if(s==localStorage.getItem("jzsite"))return;localStorage.setItem("jzsite",s);SITE.pub=out.pub;SITE.fix=out.fix;siteApply();if(!/^#(admin|inbox)/.test(location.hash))route()}
 setTimeout(siteFetch,1200);
+/* ===== وضع التحرير لصاحب الموقع: تعديل أي نص، وإخفاء أي جزء، ومظهر الموقع للجميع (تُحفظ في site/fix و site/pub) ===== */
+function txo(){return window.__txo||(window.__txo=new WeakMap())}
+function edRt(){return(location.hash||"#home").replace(/=.*/,"")}
+function edApply(){const X=SITE.fix||{},th=(SITE.pub||{}).th||{};let s=document.getElementById("edst");if(!s){s=document.createElement("style");s.id="edst";document.head.append(s)}
+ let c=(X.h||[]).map(o=>{const pre=o.r?`body[data-rt="${String(o.r).replace(/["\\]/g,"")}"]`:"body",j=o.b?">":" ";return`${pre}:not(.edm)${j}${o.s}{display:none!important}\n${pre}.edm${j}${o.s}{outline:2px dashed var(--bad)!important;opacity:.45}`}).join("\n");
+ const okc=v=>/^#[0-9a-f]{6}$/i.test(v||"");if(okc(th.band))c+=`\n:root:not([data-acc]){--band:light-dark(${th.band},color-mix(in srgb,${th.band} 62%,#000))}`;if(okc(th.gold))c+=`\n:root{--gold:${th.gold}}`;
+ s.textContent=c;window.SFS=+th.fs||0;if(!st.fs)root.style.setProperty("--fs",window.SFS||1);document.body.dataset.rt=edRt();txrRun(document.body);edBtn()}
+function txrRun(n){const T=(SITE.fix||{}).t||{},M=txo();if(!n)return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;
+ while(x=w.nextNode()){const o=M.get(x),cur=x.nodeValue.trim(),k=o!=null?o:cur;if(!k)continue;const p=x.parentNode;if(!p||!p.closest||p.closest("script,style,textarea,.ash,#edb"))continue;
+  if(T[k]!=null){if(o==null)M.set(x,k);if(cur!=T[k])x.nodeValue=x.nodeValue.replace(cur,T[k])}else if(o!=null){x.nodeValue=x.nodeValue.replace(cur,o);M.delete(x)}}}
+new MutationObserver(ms=>{const T=(SITE.fix||{}).t;if(!T||!Object.keys(T).length)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType==1)txrRun(n);else if(n.nodeType==3&&n.parentNode)txrRun(n.parentNode)}}).observe(document.body,{childList:true,subtree:true});
+addEventListener("hashchange",()=>{document.body.dataset.rt=edRt()});
+function edOn(){return localStorage.getItem("jzedm")=="1"&&localStorage.getItem("jzrole")=="owner"}
+function edBtn(){let b=document.getElementById("edb");if(!edOn()){if(b)b.remove();document.body.classList.remove("edm");return}
+ if(!b){b=document.createElement("button");b.id="edb";b.className="edb";b.type="button";document.body.append(b);b.onclick=()=>{document.body.classList.toggle("edm");edBtn();if(document.body.classList.contains("edm"))toast("وضع التحرير: اضغط على أي نص لتعديله أو إخفائه")}}
+ const on=document.body.classList.contains("edm");b.textContent=on?"✓ إنهاء التحرير":"✎ تحرير";b.setAttribute("aria-pressed",on)}
+document.addEventListener("click",e=>{if(!document.body.classList.contains("edm"))return;const t=e.target.nodeType==1?e.target:e.target.parentElement;if(!t||t.closest("#edb,.ash,.toast"))return;e.preventDefault();e.stopPropagation();edPick(t)},true);
+function edSel(el){const p=[];let b=0;while(el&&el!=document.body){if(el.id&&/^[a-z][\w-]*$/i.test(el.id)){p.unshift("#"+el.id);break}const par=el.parentElement;if(!par)break;p.unshift(el.tagName.toLowerCase()+`:nth-child(${[...par.children].indexOf(el)+1})`);el=par;if(el==document.body)b=1}return{s:p.join(">"),b}}
+function edPick(el){if(!el||el==document.body||el.id=="app")return;const M=txo(),N=[],W=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let x;while((x=W.nextNode())&&N.length<12){if(x.nodeValue.trim())N.push(x)}
+ const sel=edSel(el),rt=edRt(),H=(SITE.fix||{}).h||[],hid=H.findIndex(o=>o.s==sel.s&&(!o.r||o.r==rt)),key=x=>M.has(x)?M.get(x):x.nodeValue.trim();
+ const body=`${N.length?N.map((x,i)=>`<label class="cdl">${N.length>1?"النص "+ar(i+1):"النص"}${M.has(x)?` <small class="hint">(معدّل، والأصل: ${esc(key(x).slice(0,90))})</small>`:""}<textarea class="srch" rows="${Math.min(8,Math.ceil(x.nodeValue.trim().length/38)+1)}" data-i="${i}">${esc(x.nodeValue.trim())}</textarea></label>`).join("")+`<p class="hint sm">يتغيّر النص في كل موضع يظهر فيه بالموقع، ويراه الجميع فور الحفظ.</p>`:`<p class="hint">لا نص في هذا الجزء. اختر «الجزء الأكبر» أو أخفِه.</p>`}
+ <div class="syr"><button class="tbtn" type="button" data-up>تحديد الجزء الأكبر</button>${hid>=0?`<button class="tbtn" type="button" data-sh>إظهار هذا الجزء للجميع</button>`:`<button class="tbtn" type="button" data-hp>إخفاء من هذه الصفحة</button><button class="tbtn" type="button" data-ha>إخفاء من كل الصفحات</button>`}${N.some(x=>M.has(x))?`<button class="tbtn" type="button" data-rs>إرجاع النص الأصلي</button>`:""}</div>`;
+ el.classList.add("edsel");const X0=()=>JSON.parse(JSON.stringify(SITE.fix||{})),sv=async(X,what,msg)=>{msg&&msg("جارٍ الحفظ…");await siteSave("fix",X,what);toast("حُفظ، ويراه الجميع الآن")};
+ const d=asheet("تعديل هذا الجزء",body,"حفظ النص",async(d,msg)=>{const X=X0();X.t=X.t||{};let ch=[];d.querySelectorAll("textarea[data-i]").forEach(t=>{const x=N[+t.dataset.i],k=key(x),v=t.value.trim();if(!v||v==x.nodeValue.trim())return;ch.push(v);if(v==k)delete X.t[k];else X.t[k]=v});if(!ch.length)return;try{await sv(X,"تعديل نص: "+ch[0].slice(0,60),msg)}catch(e){msg("تعذّر الحفظ. تأكد من الاتصال.");return false}});
+ const mo=new MutationObserver(()=>{if(!d.isConnected){el.classList.remove("edsel");mo.disconnect()}});mo.observe(document.body,{childList:true});
+ const cl=()=>d.querySelector("[data-cx]").click(),q=a=>d.querySelector(a),m=t=>{d.querySelector(".ashm").textContent=t};
+ q("[data-up]").onclick=()=>{cl();setTimeout(()=>edPick(el.parentElement),220)};
+ const hd=async r=>{const X=X0();X.h=(X.h||[]).concat([{s:sel.s,b:sel.b,r:r?rt:""}]);try{await sv(X,(r?"إخفاء جزء من "+rt:"إخفاء جزء من كل الصفحات")+": "+(el.textContent||"").trim().slice(0,50),m);cl()}catch(e){m("تعذّر الحفظ.")}};
+ if(q("[data-hp]")){q("[data-hp]").onclick=()=>hd(1);q("[data-ha]").onclick=()=>hd(0)}
+ if(q("[data-sh]"))q("[data-sh]").onclick=async()=>{const X=X0();X.h=(X.h||[]).filter(o=>!(o.s==sel.s&&(!o.r||o.r==rt)));try{await sv(X,"إظهار جزء: "+(el.textContent||"").trim().slice(0,50),m);cl()}catch(e){m("تعذّر الحفظ.")}};
+ if(q("[data-rs]"))q("[data-rs]").onclick=async()=>{const X=X0();X.t=X.t||{};N.forEach(x=>{if(M.has(x))delete X.t[M.get(x)]});try{await sv(X,"إرجاع نص أصلي",m);cl()}catch(e){m("تعذّر الحفظ.")}}}
+
 /* معرفة صاحب الموقع والمشرف بعد الدخول */
 let ROLE="";
 async function roleCheck(){if(!FB||!FB.auth.currentUser){ROLE="";roleUI();return}const{F,db,auth}=FB,u=auth.currentUser;
@@ -3132,7 +3169,7 @@ async function roleCheck(){if(!FB||!FB.auth.currentUser){ROLE="";roleUI();return
  if(ROLE)localStorage.setItem("jzrole",ROLE);else localStorage.removeItem("jzrole");roleUI()}
 async function unread(){if(!ROLE||!FB)return 0;try{const{F,db}=FB;const r=await F.getCountFromServer(F.query(F.collection(db,"feedback"),F.where("rd","==",false)));const all=await F.getCountFromServer(F.collection(db,"feedback"));
  /* الرسائل القديمة بلا حقل rd تُحسب جديدة */const rd=await F.getCountFromServer(F.query(F.collection(db,"feedback"),F.where("rd","==",true)));return all.data().count-rd.data().count}catch(e){return 0}}
-async function roleUI(){let row=document.getElementById("admr");if(!ROLE){if(row)row.remove();document.getElementById("gb").classList.remove("adot");return}
+async function roleUI(){try{edBtn()}catch(e){}let row=document.getElementById("admr");if(!ROLE){if(row)row.remove();document.getElementById("gb").classList.remove("adot");return}
  if(!row){row=document.createElement("div");row.id="admr";row.className="srow2";document.querySelector("#set .seth").after(row)}
  const n=await unread();row.innerHTML=`<span>${ROLE=="owner"?"صاحب الموقع":"مشرف"}</span><a class="tbtn" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">لوحة الإشراف${n?`<b class="cnt">${ar(n)}</b>`:""}</a>${ROLE=="owner"?'<button class="tbtn" id="pvv">👁 اعرض الموقع كما يراه الزائر</button><a class="tbtn" href="#welcome" style="text-decoration:none">معاينة صفحة الترحيب</a>':""}`;
  document.getElementById("gb").classList.toggle("adot",n>0)}
@@ -3150,11 +3187,19 @@ async function adminPage(){renderNav(-31);app.innerHTML=`<section class="band ch
  ${sec("fix","تصحيح بيت أو شرحه",`<p class="hint sm">يظهر التصحيح لكل الزوار فورًا. اترك الحقل كما هو إن لم يتغير.</p><div class="nb"><input class="srch" id="fxn" inputmode="numeric" placeholder="رقم البيت"><button class="tbtn" id="fxl">تحميل</button></div><div id="fxf"></div><div id="fxs"></div>`)}
  ${O?sec("ann","إعلان للزوار",`<textarea class="srch" id="ant" rows="2" maxlength="300" placeholder="نص الإعلان">${esc(P.ann&&P.ann.t||"")}</textarea><input class="srch" id="anu" placeholder="رابط اختياري، مثل #news" value="${esc(P.ann&&P.ann.u||"")}"><input class="srch" id="anl" placeholder="نص الزر" value="${esc(P.ann&&P.ann.l||"")}"><div class="syr"><button class="cta sm2" id="ans">نشر الإعلان</button><button class="tbtn" id="anx">إخفاء الإعلان</button><small id="anm" role="status">${P.ann&&P.ann.on?"الإعلان ظاهر الآن.":"لا إعلان ظاهر."}</small></div>`):""}
  ${O?sec("news","«ما الجديد»",`<p class="hint sm">التحديثات التي تضيفها هنا تظهر أعلى صفحة «ما الجديد» مع النقطة الحمراء للزوار.</p><input class="srch" id="nwt" placeholder="عنوان التحديث"><textarea class="srch" id="nwi" rows="3" placeholder="كل سطر بند"></textarea><div class="syr"><button class="cta sm2" id="nws">إضافة</button><small id="nwm" role="status"></small></div><div id="nwl"></div>`):""}
+ ${O?sec("edit","تعديل الموقع بنفسك",`<label class="srow2 tgl"><span>وضع التحرير<small>يظهر لك وحدك زر «✎ تحرير» أسفل الشاشة. اضغطه ثم اضغط على أي نص في أي صفحة لتعديله، أو على أي جزء لإخفائه. الأجزاء المخفية تظهر لك باهتة بإطار أحمر في وضع التحرير لتُرجعها.</small></span><input type="checkbox" role="switch" id="edt" ${localStorage.getItem("jzedm")=="1"?"checked":""}></label><p class="hint sm">عدد النصوص المعدّلة: ${ar(Object.keys((SITE.fix||{}).t||{}).length)} · الأجزاء المخفية: ${ar(((SITE.fix||{}).h||[]).length)}. للتراجع عن أي تعديل استخدم «السجل» أدناه.</p><div class="syr"><button class="tbtn danger" id="edx">إرجاع كل النصوص الأصلية</button><button class="tbtn danger" id="edhx">إظهار كل الأجزاء المخفية</button><small id="edm" role="status"></small></div>`):""}
+ ${O?sec("look","مظهر الموقع للجميع",`<p class="hint sm">اللون والخط الافتراضيان لكل الزوار. من اختار لونًا أو حجم خط بنفسه يبقى على اختياره.</p><label class="srow2"><span>لون الشريط الرئيسي</span><input type="color" id="thb" value="${esc((P.th||{}).band||"#5b1a24")}"></label><label class="srow2"><span>اللون الذهبي (الأزرار)</span><input type="color" id="thg2" value="${esc((P.th||{}).gold||"#b07d1a")}"></label><div class="srow2 col"><span>حجم الخط الافتراضي (٪)<small>مثل ١٠٠ أو ١١٠</small></span><div class="nb"><input class="srch" id="thf" inputmode="numeric" value="${ar(Math.round(((P.th||{}).fs||1)*100))}"></div></div><div class="syr"><button class="cta sm2" id="ths">حفظ المظهر</button><button class="tbtn" id="thr">الألوان الأصلية</button><small id="thm" role="status"></small></div>`):""}
  ${O?sec("feat","تشغيل الميزات وإيقافها",`<p class="hint sm">الميزة الموقوفة تختفي عن الزوار دون حذف بياناتها.</p>${FEAT.map(([k,t])=>`<label class="srow2 tgl"><span>${t}</span><input type="checkbox" role="switch" data-ft="${k}" ${featOff(k)?"":"checked"}></label>`).join("")}<small id="ftm" role="status"></small>`):""}
  ${O?sec("tch","طلبات المعلّمين <span id=\"tcn\"></span>",`<p class="hint sm">من يختار «معلّم» يرسل طلبًا هنا. بعد قبوله يستطيع إنشاء الحلقات وإدارة طلابها. السحب يوقف صلاحياته فورًا.</p><p><a class="tbtn" href="#hqdemo">🧪 جرّب الحلقات ببيانات وهمية</a></p><div id="tcl"><p class="hint">جارٍ التحميل…</p></div>`):""}
  ${O?sec("hq","الحلقات",`<button class="tbtn" id="hql">عرض كل الحلقات</button><div id="hqw2"></div>`):""}
  ${O?sec("mods","المشرفون المساعدون",`<p class="hint sm">المشرف يقرأ الرسائل ويصحّح الأبيات فقط. أضف بريد حساب Google الذي يدخل به.</p><div class="nb"><input class="srch" id="mde" type="email" placeholder="البريد"><button class="tbtn" id="mda">إضافة</button></div><div id="mdl"></div>`):""}`;
  const $=id=>document.getElementById(id);
+ if(O){const ed=$("edt");ed.onchange=()=>{localStorage.setItem("jzedm",ed.checked?"1":"0");edBtn();toast(ed.checked?"ظهر زر «✎ تحرير» أسفل الشاشة":"أُخفي وضع التحرير")};
+  const clr=async(k,what,b)=>{if(b.dataset.c!="1"){b.dataset.c="1";b.textContent="اضغط مرة أخرى للتأكيد";return}const X=JSON.parse(JSON.stringify(SITE.fix||{}));delete X[k];try{await siteSave("fix",X,what);$("edm").textContent="تم."}catch(e){$("edm").textContent="تعذّر الحفظ."}};
+  $("edx").onclick=e=>clr("t","إرجاع كل النصوص الأصلية",e.currentTarget);$("edhx").onclick=e=>clr("h","إظهار كل الأجزاء المخفية",e.currentTarget);
+  const thSave=async th=>{const Q=JSON.parse(JSON.stringify(SITE.pub||{}));if(th)Q.th=th;else delete Q.th;try{await siteSave("pub",Q,"تعديل مظهر الموقع");$("thm").textContent="حُفظ وظهر للجميع."}catch(e){$("thm").textContent="تعذّر الحفظ."}};
+  $("ths").onclick=()=>{const f=+String($("thf").value).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(!(f>=70&&f<=160)){$("thm").textContent="اكتب رقمًا بين ٧٠ و١٦٠.";return}const th={};if($("thb").value!="#5b1a24")th.band=$("thb").value;if($("thg2").value!="#b07d1a")th.gold=$("thg2").value;if(f!=100)th.fs=f/100;thSave(Object.keys(th).length?th:null)};
+  $("thr").onclick=()=>thSave(null)}
  /* ٥ */const fxDraw=k=>{const v=VT[k];if(!v){$("fxf").innerHTML=`<p class="hint">لا يوجد بيت بهذا الرقم.</p>`;return}const o=v._o||[v[1],v[2],v[3]];
   $("fxf").innerHTML=`<label class="cdl">الشطر الأول<input class="srch" id="fx1" value="${esc(v[1])}"></label><label class="cdl">الشطر الثاني<input class="srch" id="fx2" value="${esc(v[2])}"></label><label class="cdl">الشرح<textarea class="srch" id="fx3" rows="5">${esc(v[3])}</textarea></label><div class="syr"><button class="cta sm2" id="fxs1">${O?"حفظ التصحيح":"إرسال للموافقة"}</button>${O&&(SITE.fix.v||{})[k]?`<button class="tbtn" id="fxr">إلغاء التصحيح والعودة للأصل</button>`:""}<small id="fxm" role="status"></small></div>`;
   $("fxs1").onclick=async()=>{const X=JSON.parse(JSON.stringify(SITE.fix||{}));X.v=X.v||{};const a=[$("fx1").value.trim(),$("fx2").value.trim(),$("fx3").value.trim()];X.v[k]=a.map((x,i)=>x==o[i]?"":x);if(X.v[k].every(x=>!x))delete X.v[k];if(!O){try{await F.addDoc(F.collection(db,"drafts"),{n:+k,a:a.map((x,i)=>x==v[i+1]?"":x),by:FB.auth.currentUser.email||"",at:F.serverTimestamp()});$("fxm").textContent="أُرسل التعديل إلى صاحب الموقع، ويظهر للزوار بعد موافقته."}catch(e){$("fxm").textContent="تعذّر الإرسال."}return}try{await siteSave("fix",X,"تصحيح البيت "+k);$("fxm").textContent="حُفظ التصحيح وظهر للزوار."}catch(e){$("fxm").textContent="تعذّر الحفظ. تأكد من لصق قواعد Firestore."}};
