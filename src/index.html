@@ -2135,7 +2135,7 @@ const sgrps=()=>[...ACS.querySelectorAll("details.sgrp")];
 const RNM={v:"زائر",s:"طالب",t:"معلّم"};
 function accAvatar(u,big){const src=st.ph||(u&&u.photoURL),nm=st.name||(u&&(u.displayName||u.email||u.phoneNumber))||"";const ini=nm.trim().replace(/^\+/,"").charAt(0).toUpperCase()||"؟";
  return src?`<img class="aav${big?" big":""}" alt="" src="${esc(src)}" referrerpolicy="no-referrer">`:`<span class="aav${big?" big":""}" aria-hidden="true">${u?esc(ini):"👤"}</span>`}
-function accFrame(title,body,back){app.innerHTML=`<section class="band acpg"><div class="wrap acw">${back?`<div class="abar"><a class="aback" href="${back}" aria-label="رجوع">›</a><h2>${title}</h2></div>`:""}<div class="acin">${body}</div></div></section>`;scrollTo(0,0)}
+function accFrame(title,body,back){app.innerHTML=`<section class="band acpg"><div class="wrap acw">${back?`<div class="abar"><a class="aback" href="${back}" data-bk aria-label="رجوع">›</a><h2>${title}</h2></div>`:""}<div class="acin">${body}</div></div></section>`;scrollTo(0,0)}
 function accountPage(sub){renderNav(-14);const g=document.getElementById("gb");g.classList.add("on");g.setAttribute("aria-expanded","true");accLeave(true);
  const u=fbUser();sub=sub||"";
  if(sub.startsWith("g")){const k=+sub.slice(1),G=sgrps()[k];if(!G){location.hash="#account";return}
