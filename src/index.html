@@ -543,6 +543,16 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
 :root[data-acc=blue]{--band:light-dark(#1b3a5c,#0f2238);--verse:light-dark(#1d4f86,#a9c8f0)}
 :root[data-acc=brown]{--band:light-dark(#5a3a22,#33210f);--verse:light-dark(#7a4a22,#e2b98f)}
 :root{--vf:Amiri;--lh:1.9}.v .txt,.ml,.srt,.open-verse{font-family:var(--vf),Amiri,serif!important}.v .txt{line-height:var(--lh)!important}.ml{line-height:var(--lh)}
+#set.abas .sgrp>:not(summary):not(.bas),#set.aadv .sgrp>.bas{display:none!important}
+#set.aadv .sgrp>summary{display:flex!important;pointer-events:none;list-style:none;font-weight:700;color:var(--gold);padding:14px 0 2px;border:0}
+#set.aadv .sgrp>summary::-webkit-details-marker{display:none}#set.abas{margin:0!important}
+.rml{display:block;padding:2px 0}.rml i{font-style:normal;display:inline-block;width:1.3em;font-weight:700}.rml.ok i{color:#2e8b57}.rml.no i{color:var(--bad)}.rml.wt i{color:var(--gold)}.rmm{display:block;margin-top:6px;font-weight:700}.rmm.no{color:var(--bad)}
+.v .txt{min-width:0}
+@media(max-width:600px){.pl:not(.min){flex-wrap:wrap;row-gap:4px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}.pl:not(.min) .pli{order:-2;flex:1 1 calc(100% - 90px)}.pl:not(.min) .plf{order:-1}.pl:not(.min) .pli b{font-size:14px}.pl:not(.min) .pli span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:19px;line-height:1.55}.pl .pb{width:46px;height:46px;font-size:18px}.pl #plp{width:54px;height:54px;font-size:22px}.pl .pnv{font-size:26px;line-height:1}.pl:not(.min) .plm{position:absolute;top:2px;inset-inline-end:4px;width:36px!important;height:36px!important}.pl:not(.min) .plf{margin-inline-end:30px}.plf input{width:20px;height:20px}body.playing-bar:not(.plmin){padding-bottom:200px!important}}
+@media(min-width:601px){.pl .pnv{font-size:22px}}
+.pl.min .pnv{display:none}
+@media(min-width:370px) and (max-width:560px){.v{grid-template-columns:minmax(0,1fr) auto!important}.v .vb{padding:10px;gap:8px}.v .act{flex-direction:column!important;justify-content:center;padding:8px 0!important;padding-inline-end:8px!important;gap:8px}.v .act button{width:42px;height:42px;font-size:16px}.v .txt{font-size:calc(19.5px*var(--fs,1))!important;line-height:1.8}.v .txt>span:last-child{padding-inline-start:.6em!important}}
+@media(max-width:369px){.v .act button{width:44px;height:44px}.v .vb{padding:12px 12px 6px}}
 </style>
 </head>
 <body>
@@ -564,21 +574,21 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
  <label class="cdl">بريدك أو رقمك (اختياري، لنرد عليك)<input id="rpc" class="srch" maxlength="100" placeholder="example@mail.com"></label>
  <div class="cda"><button class="cta" id="rps" type="submit">إرسال</button><small id="rpm2"></small></div></form></div>
 <div id="lb" class="lb" hidden onclick="this.hidden=true"><img alt=""><p></p><span>اضغط في أي مكان للإغلاق</span></div>
-<div id="pl" class="pl" hidden><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf" title="تتبّع البيت"><input type="checkbox" id="plf" checked> <span>تتبّع</span></label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="plo" class="pb" aria-label="تكرار متواصل" aria-pressed="false" title="استماع متواصل: يعيد القائمة بلا توقف" style="width:auto;padding:0 10px;font-size:16px">🔁</button><button id="pls" class="pb" aria-label="إيقاف">■</button><button id="plm" class="pb plm" aria-label="تصغير الشريط" title="تصغير/تكبير">⌄</button></div>
+<div id="pl" class="pl" hidden><button id="plpv" class="pb pnv" aria-label="البيت السابق" title="البيت السابق">›</button><button id="plp" class="pb" aria-label="تشغيل أو إيقاف مؤقت">⏸</button><button id="plnx" class="pb pnv" aria-label="البيت التالي" title="البيت التالي">‹</button><div class="pli"><b id="pln"></b><span id="plt"></span></div><label class="plf" title="تتبّع البيت"><input type="checkbox" id="plf" checked> <span>تتبّع</span></label><button id="plr" class="pb" aria-label="سرعة التلاوة" style="width:auto;padding:0 10px;font-size:14px">١×</button><button id="plo" class="pb" aria-label="تكرار متواصل" aria-pressed="false" title="استماع متواصل: يعيد القائمة بلا توقف" style="width:auto;padding:0 10px;font-size:16px">🔁</button><button id="pls" class="pb" aria-label="إيقاف">■</button><button id="plm" class="pb plm" aria-label="تصغير الشريط" title="تصغير/تكبير">⌄</button></div>
 <button id="ssp" class="ssp" hidden aria-live="polite"></button>
 <main id="app"><p class="band">جارٍ التحميل…</p></main>
  <div class="set" id="set" hidden><div class="seth"><b>الحساب والإعدادات</b><button class="ib sm" id="setx" aria-label="إغلاق">✕</button></div>
   <p class="sprog"><small id="prog"></small></p>
 
   <details class="sgrp" open><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg>المظهر</summary>
-  <div class="srow2"><span>الوضع</span><div class="seg" id="thg"><button data-th="light">نهاري</button><button data-th="auto">تلقائي</button><button data-th="dark">ليلي</button></div></div>
+  <div class="srow2 bas"><span>الوضع</span><div class="seg" id="thg"><button data-th="light">نهاري</button><button data-th="auto">تلقائي</button><button data-th="dark">ليلي</button></div></div>
   <div class="srow2"><span>لون السمة</span><div class="seg sw" id="acg"><button data-acc="maroon" aria-label="عنابي" title="عنابي"><i style="background:#5b1a24"></i></button><button data-acc="green" aria-label="أخضر" title="أخضر"><i style="background:#1d4d3a"></i></button><button data-acc="blue" aria-label="أزرق" title="أزرق"><i style="background:#1b3a5c"></i></button><button data-acc="brown" aria-label="بني" title="بني"><i style="background:#5a3a22"></i></button></div></div>
   <div class="srow2"><span>خط الأبيات</span><div class="seg" id="vfg"><button data-vf="amiri"><span style="font-family:Amiri">أميري</span></button><button data-vf="sch"><span style="font-family:'Scheherazade New'">شهرزاد</span></button><button data-vf="naskh"><span style="font-family:'Noto Naskh Arabic'">نسخ</span></button></div></div>
-  <div class="srow2"><span>حجم الخط</span><div class="seg"><button id="fsm" aria-label="تصغير الخط">أ−</button><b id="fsv">١٠٠٪</b><button id="fsp" aria-label="تكبير الخط">أ+</button></div></div>
+  <div class="srow2 bas"><span>حجم الخط</span><div class="seg"><button id="fsm" aria-label="تصغير الخط">أ−</button><b id="fsv">١٠٠٪</b><button id="fsp" aria-label="تكبير الخط">أ+</button></div></div>
   <div class="srow2"><span>تباعد الأسطر</span><div class="seg" id="lhg"><button data-lh="1.6">ضيّق</button><button data-lh="1.9">عادي</button><button data-lh="2.3">واسع</button></div></div>
   </details>
   <details class="sgrp"><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>التلاوة</summary>
-  <div class="srow2"><span>القارئ<small>لتلاوة أبيات المتن</small></span><div class="seg rcg"><button data-rc="sw">أيمن سويد</button><button data-rc="gh">سعد الغامدي</button><button data-rc="an">عبد العزيز أنور</button><button data-rc="ok">عكاشة كميني</button></div></div>
+  <div class="srow2 bas"><span>القارئ<small>لتلاوة أبيات المتن</small></span><div class="seg rcg"><button data-rc="sw">أيمن سويد</button><button data-rc="gh">سعد الغامدي</button><button data-rc="an">عبد العزيز أنور</button><button data-rc="ok">عكاشة كميني</button></div></div>
   <div class="srow2"><span>السرعة<small>للأبيات فقط، والآيات بسرعتها</small></span><div class="seg" id="spg"><button data-spd="0.5">٠٫٥</button><button data-spd="0.75">٠٫٧٥</button><button data-spd="1">١</button><button data-spd="1.25">١٫٢٥</button><button data-spd="1.5">١٫٥</button><button data-spd="1.75">١٫٧٥</button><button data-spd="2">٢</button></div></div>
   <div class="srow2 col"><span>تكرار كل بيت<small>كم مرة يُتلى كل بيت</small></span><div class="nb"><input type="text" id="srp" class="srch" inputmode="numeric" autocomplete="off" aria-label="عدد مرات التكرار"><button class="tbtn" id="srps">حفظ</button></div></div>
   <label class="srow2 tgl"><span>الانتقال للبيت التالي<small>عند تشغيل بيت يُكمل بقية الباب</small></span><input type="checkbox" id="sadv" role="switch"></label>
@@ -587,15 +597,15 @@ main .srch,.cdb .srch{color:var(--ink);background:var(--bg);border-color:var(--l
    <div class="syr"><button class="tbtn" id="aud">تنزيل التلاوة</button><button class="tbtn danger" id="aurm" hidden>حذف التلاوة المنزّلة</button></div></div>
   </details>
   <details class="sgrp"><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>الحفظ والمراجعة</summary>
-  <div class="srow2 col"><span>أبيات الورد اليومي<small>اكتب أي عدد، و٠ لإيقاف الخطة</small></span><div class="nb"><input type="text" id="spl" data-eta="1" class="srch" inputmode="numeric" autocomplete="off" aria-label="عدد أبيات الورد اليومي"><button class="tbtn" id="spls">حفظ</button></div><p class="eta" data-eta-for="spl"></p></div>
+  <div class="srow2 col bas"><span>أبيات الورد اليومي<small>اكتب أي عدد، و٠ لإيقاف الخطة</small></span><div class="nb"><input type="text" id="spl" data-eta="1" class="srch" inputmode="numeric" autocomplete="off" aria-label="عدد أبيات الورد اليومي"><button class="tbtn" id="spls">حفظ</button></div><p class="eta" data-eta-for="spl"></p></div>
   <div class="srow2 col"><span>أبيات المراجعة اليومية<small>اكتب أي عدد، واتركه فارغًا لمراجعة كل المستحق</small></span><div class="nb"><input type="text" id="srl" class="srch" inputmode="numeric" autocomplete="off" placeholder="بلا حد" aria-label="عدد أبيات المراجعة اليومية"><button class="tbtn" id="srls">حفظ</button></div></div>
   <div class="srow2"><span>فترات المراجعة</span><div class="seg" id="srg"><button data-sri="s">قصيرة</button><button data-sri="n">عادية</button><button data-sri="l">طويلة</button></div></div><p class="shint" id="srih"></p>
-  <div class="sync"><div class="sync"><b>تذكير الورد اليومي</b><small id="rms" role="status">اختر وقت الورد، ثم فعّل التنبيه أو أضفه إلى تقويم جهازك.</small>
+  <div class="sync bas"><div class="sync"><b>تذكير الورد اليومي</b><small id="rms" role="status">اختر وقت الورد، ثم فعّل التنبيه أو أضفه إلى تقويم جهازك.</small>
    <div class="syr"><input type="time" id="rmt" class="srch" style="max-width:130px" aria-label="وقت التذكير"><button class="tbtn" id="rmn">تفعيل التنبيه</button><button class="tbtn" id="rmi">إضافة إلى التقويم</button></div></div></div>
   </details>
   <details class="sgrp"><summary><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>العرض</summary>
-  <label class="srow2 tgl"><span>إظهار التشكيل<small>على الأبيات</small></span><input type="checkbox" id="stsh" role="switch"></label>
-  <label class="srow2 tgl"><span>تلوين الأحكام تلقائيًا<small>عند فتح أي باب</small></span><input type="checkbox" id="stj" role="switch"></label>
+  <label class="srow2 tgl bas"><span>إظهار التشكيل<small>على الأبيات</small></span><input type="checkbox" id="stsh" role="switch"></label>
+  <label class="srow2 tgl bas"><span>تلوين الأحكام تلقائيًا<small>عند فتح أي باب</small></span><input type="checkbox" id="stj" role="switch"></label>
   <label class="srow2 tgl"><span>وضع الصغار<small>خط كبير وألوان ونجوم ومكافآت</small></span><input type="checkbox" id="skid" role="switch"></label>
   <label class="srow2 tgl"><span>الشروح مفتوحة<small>تظهر شروح الأبيات دون ضغط</small></span><input type="checkbox" id="sexo" role="switch"></label>
   </details>
@@ -1032,6 +1042,7 @@ function sifat(ch){const o=[];for(const[a,set,b]of S){if(a=="الشدة"){if(set
 
 const app=document.getElementById("app"),nav=document.getElementById("nav");
 let st={};try{st=JSON.parse(localStorage.getItem(SK)||"{}")}catch(e){}
+if(!localStorage.getItem(SK)){st.plan=3;st.tj=1}
 if(MT=="t"){try{const j=JSON.parse(localStorage.getItem("jz")||"{}");SHK.forEach(k=>{if(j[k]!=null)st[k]=j[k]})}catch(e){}if(!st.acc)st.acc="green"}
 let push=()=>{};const store=()=>{try{localStorage.setItem(SK,JSON.stringify(st));if(MT=="t"){const j=JSON.parse(localStorage.getItem("jz")||"{}");SHK.forEach(k=>{if(st[k]!=null)j[k]=st[k]});localStorage.setItem("jz",JSON.stringify(j))}}catch(e){}};const save=()=>{st.t=Date.now();store();push();if(typeof checkBadges=="function")setTimeout(checkBadges,50)};
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
@@ -1463,16 +1474,22 @@ function checkBadges(){const ids=earned().map(b=>b[0]);{const xs=ids.filter(id=>
 /* التذكير اليومي */
 const rmT=document.getElementById("rmt"),rmS=document.getElementById("rms");rmT.value=st.rmt||"20:00";
 rmT.onchange=()=>{st.rmt=rmT.value||"20:00";store();rmState();if(st.rmo)pushReg(1)};
-function rmState(){const on=st.rmo&&"Notification"in window&&Notification.permission=="granted";rmS.textContent=on?(st.rmp?`التنبيه مفعّل الساعة ${ar(st.rmt||"20:00")}، ويصلك على هذا الجهاز ولو كان الموقع مغلقًا.`:`التنبيه مفعّل الساعة ${ar(st.rmt||"20:00")} ويظهر إذا كان الموقع أو التطبيق مفتوحًا. للتذكير الدائم أضفه إلى التقويم.`):"اختر وقت الورد، ثم فعّل التنبيه أو أضفه إلى تقويم جهازك.";document.getElementById("rmn").textContent=on?"إيقاف التنبيه":"تفعيل التنبيه"}
+function rmState(msg,bad){const N="Notification"in window,pm=N?Notification.permission:"x",on=!!st.rmo&&pm=="granted",t=ar(st.rmt||"20:00");
+ const L=[["الحالة",on?`مفعّل، الساعة ${t} يوميًا`:st.rmo?"متوقف: أُلغي إذن التنبيهات من المتصفح":"غير مفعّل",on?"ok":"no"],
+  ["إذن المتصفح",{granted:"ممنوح",denied:"مرفوض. اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح",default:"لم يُمنح بعد، وسيُطلب منك عند التفعيل",x:"المتصفح لا يدعم التنبيهات"}[pm],pm=="granted"?"ok":pm=="default"?"wt":"no"],
+  ["والموقع مغلق",!on?"لا يعمل ما دام التنبيه غير مفعّل":st.rmp?"يعمل، ويصلك ولو أغلقت الموقع":"لا يعمل، يظهر فقط والموقع مفتوح. أضفه إلى التقويم للتذكير الدائم",on&&st.rmp?"ok":"no"]];
+ rmS.innerHTML=L.map(([a,b,c])=>`<span class="rml ${c}"><i>${c=="ok"?"✓":c=="wt"?"!":"✕"}</i><b>${a}:</b> ${b}</span>`).join("")+(msg?`<span class="rmm ${bad?"no":""}">${msg}</span>`:"");document.getElementById("rmn").textContent=on?"إيقاف التنبيه":"تفعيل التنبيه"}
 /* إشعارات الورد عبر Firebase Cloud Messaging: تصل والموقع مغلق (يرسلها GitHub Actions كل ربع ساعة) */
 async function pushReg(on){const cfg=window.FIREBASE_CONFIG||{};if(!cfg.vapidKey||!("serviceWorker" in navigator)||!("PushManager" in window))return false;
  try{await fbInit();if(!FB)return false;const M=await import("https://www.gstatic.com/firebasejs/13.5.0/firebase-messaging.js");const ms=M.getMessaging(FB.auth.app);
   const tk=await M.getToken(ms,{vapidKey:cfg.vapidKey,serviceWorkerRegistration:await navigator.serviceWorker.ready});if(!tk)return false;const ref=FB.F.doc(FB.db,"push",tk);
   if(!on){await FB.F.deleteDoc(ref).catch(()=>{});await M.deleteToken(ms).catch(()=>{});st.rmp=0;store();return true}
   const[h,m]=(st.rmt||"20:00").split(":").map(Number),d=new Date();d.setHours(h,m,0,0);await FB.F.setDoc(ref,Object.assign({tk,h:d.getUTCHours(),m:d.getUTCMinutes(),on:true,at:FB.F.serverTimestamp()},st.dqo?{q:true,mt:MT}:{}));st.rmp=1;store();rmState();return true}catch(e){return false}}
-document.getElementById("rmn").onclick=async()=>{if(st.rmo&&Notification.permission=="granted"){st.rmo=0;store();pushReg(0);return rmState()}
- if(!("Notification"in window)){rmS.textContent="المتصفح لا يدعم التنبيهات، استخدم «إضافة إلى التقويم».";return}
- const p=await Notification.requestPermission();if(p!="granted"){rmS.textContent="لم يُسمح بالتنبيهات. استخدم «إضافة إلى التقويم».";return}st.rmt=rmT.value||"20:00";st.rmo=1;store();rmState();pushReg(1);notify("تم تفعيل تذكير الورد","سيصلك التذكير الساعة "+ar(st.rmt))};
+document.getElementById("rmn").onclick=async e=>{const B=e.currentTarget;if(st.rmo&&"Notification"in window&&Notification.permission=="granted"){st.rmo=0;store();B.disabled=true;await pushReg(0);B.disabled=false;return rmState("أُوقف التذكير.")}
+ if(!("Notification"in window))return rmState("لم يُفعَّل: المتصفح لا يدعم التنبيهات. استخدم «إضافة إلى التقويم».",1);
+ const p=await Notification.requestPermission();if(p!="granted"){st.rmo=0;store();return rmState(p=="denied"?"لم يُفعَّل: رفض المتصفح الإذن. اسمح بالإشعارات لهذا الموقع من إعدادات المتصفح ثم أعد المحاولة.":"لم يُفعَّل: لم تمنح الإذن.",1)}
+ st.rmt=rmT.value||"20:00";st.rmo=1;store();B.disabled=true;rmS.textContent="جارٍ التفعيل…";const ok=await pushReg(1);B.disabled=false;if(!ok){st.rmp=0;store()}
+ rmState(ok?"تم التفعيل، ويصلك التذكير ولو كان الموقع مغلقًا.":"فُعّل أثناء فتح الموقع فقط، وتعذّر تفعيله والموقع مغلق. أضفه إلى التقويم للتذكير الدائم.",!ok);notify("تذكير الورد",ok?"سيصلك التذكير الساعة "+ar(st.rmt):"سيظهر التذكير الساعة "+ar(st.rmt)+" إذا كان الموقع مفتوحًا")};
 async function notify(t,b){try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body:b,icon:"icons/icon-192.png",badge:"icons/icon-192.png",tag:"jz-wird",lang:"ar",dir:"rtl",data:{url:location.href.split("#")[0]+"#home"}};if(r)r.showNotification(t,o);else new Notification(t,o)}catch(e){}}
 function rmTick(){if(!st.rmo||!("Notification"in window)||Notification.permission!="granted")return;const n=new Date(),[h,m]=(st.rmt||"20:00").split(":").map(Number),k=dk(n);
  if(st.rmd==k||n.getHours()*60+n.getMinutes()<h*60+m)return;const g=st.plan||0,t=(st.days||{})[k]||0;st.rmd=k;store();if(g&&t>=g)return;
@@ -2160,20 +2177,22 @@ function accAvatar(u,big){const src=st.ph||(u&&u.photoURL),nm=st.name||(u&&(u.di
 function accFrame(title,body,back){app.innerHTML=`<section class="band acpg"><div class="wrap acw">${back?`<div class="abar"><a class="aback" href="${back}" data-bk aria-label="رجوع">›</a><h2>${title}</h2></div>`:""}<div class="acin">${body}</div></div></section>`;scrollTo(0,0)}
 function accountPage(sub){renderNav(-14);const g=document.getElementById("gb");g.classList.add("on");g.setAttribute("aria-expanded","true");accLeave(true);
  const u=fbUser();sub=sub||"";
+ if(sub=="adv"){accFrame("إعدادات متقدمة",`<p class="hint">خيارات إضافية لمن أراد التخصيص، والإعدادات الأساسية في صفحة الحساب.</p><div id="acsl"></div>`,"#account");acsMount("acsl","aadv");return}
  if(sub.startsWith("g")){const k=+sub.slice(1),G=sgrps()[k];if(!G){location.hash="#account";return}
   if(G.querySelector("#abl"))return accHelp(G);
   const t=G.querySelector("summary").textContent.trim();accFrame(t,`<div id="acsl"></div>`,"#account");document.getElementById("acsl").append(ACS);ACS.classList.add("aspage","asub");ACS.hidden=false;sgrps().forEach(x=>{x.classList.toggle("cur",x==G);if(x==G)x.open=true});
   if(ACS.querySelector("#fbx")&&G.contains(ACS.querySelector("#fbx")))fbInit();return}
  if(sub=="profile")return accProfile(u);if(sub=="ach")return accAch();if(sub=="sec")return accSecPage(u);
  const on=tOn(),r=effRole(),adm=localStorage.getItem("jzrole");
- const gr=sgrps().map((G,i)=>{const sm=G.querySelector("summary"),svg=sm.querySelector("svg");return arow("#account/g"+i,svg?svg.outerHTML:aico("user"),sm.textContent.trim())}).join("");
+ const gr=arow("#account/adv",sgrps()[0].querySelector("svg").outerHTML,"إعدادات متقدمة","لون السمة والخط وسرعة التلاوة والتكرار والمراجعة وغيرها")+sgrps().slice(4).map((G,j)=>{const i=j+4,sm=G.querySelector("summary"),svg=sm.querySelector("svg");return arow("#account/g"+i,svg?svg.outerHTML:aico("user"),sm.textContent.trim())}).join("");
  accFrame("",`<div class="ahd">${accAvatar(u,1)}${u?`<button class="acam" type="button" data-act="cam" aria-label="تغيير الصورة">${aico("cam")}</button>`:""}<h2>${u?esc(st.name||u.displayName||"حسابي"):"مرحبًا بك"}</h2><p>${u?esc(u.email||u.phoneNumber||""):"سجّل الدخول ليُحفظ تقدّمك ويُزامَن بين أجهزتك"}</p>
    ${on?`<span class="arole">${RIC[r]} ${RNM[r]}</span>`:""}${u?"":`<button class="cta" type="button" data-act="in" style="margin-top:10px">تسجيل الدخول</button>`}
    <div class="aqs"><div><b>${ar(memN())}</b><small>بيتًا</small></div><div><b>${ar(ALL.filter((c,i)=>chDone(i)).length)}</b><small>بابًا مختومًا</small></div><div><b>${ar(earned().length)}</b><small>وسامًا</small></div><div><b>${ar(streak())}</b><small>يومًا متتاليًا</small></div></div></div>
   <h3 class="agh">حسابي</h3><div class="agrp">${u?arow("#account/profile","user","بياناتي","الاسم والصورة الشخصية"):""}${arow("#account/ach","trophy","إنجازاتي","الأبواب المختومة والأوسمة والشهادات")}${on?arow("#mode","swap","وضعي",null,`${RIC[r]} ${RNM[r]}`):""}${u?arow("#account/sec","lock","الدخول والأمان","طرق الدخول وكلمة المرور والبريد"):""}${adm=="owner"||adm=="mod"?arow("#admin","crown","لوحة الإشراف"):""}</div>
-  <h3 class="agh">الإعدادات</h3><div class="agrp">${gr}</div>
+  <h3 class="agh">الإعدادات الأساسية</h3><div id="acsb"></div><h3 class="agh">المزيد</h3><div class="agrp">${gr}</div>
   ${u?`<div class="agrp">${arow(null,"sw","تبديل الحساب","الدخول ببريد أو حساب Google آخر")}${arow(null,"out","تسجيل الخروج","","","adng")}</div>`:""}`);
- app.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a=="cam")phPick();if(a=="in")accSignIn();if(a=="sw")accSwitch();if(a=="out")asheet("تسجيل الخروج؟","<p>يبقى تقدّمك محفوظًا على هذا الجهاز وفي حسابك.</p>","تسجيل الخروج",()=>{document.getElementById("fbo").click();setTimeout(()=>accountPage(),600)},1)})}
+ app.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;if(a=="cam")phPick();if(a=="in")accSignIn();if(a=="sw")accSwitch();if(a=="out")asheet("تسجيل الخروج؟","<p>يبقى تقدّمك محفوظًا على هذا الجهاز وفي حسابك.</p>","تسجيل الخروج",()=>{document.getElementById("fbo").click();setTimeout(()=>accountPage(),600)},1)});acsMount("acsb","abas")}
+function acsMount(id,cl){const h=document.getElementById(id);if(!h)return;h.append(ACS);ACS.classList.add("aspage","asub",cl);ACS.hidden=false;sgrps().forEach((x,i)=>{x.classList.toggle("cur",i<4);if(i<4)x.open=true})}
 function accSwitch(){asheet("تبديل الحساب؟","<p>يُحفظ تقدّمك في حسابك الحالي، ثم يُمسح من هذا الجهاز لتدخل بحساب آخر دون أن يختلط تقدّم الحسابين. إعدادات العرض تبقى كما هي، وتقدّمك يعود إليك متى دخلت بحسابك هذا.</p>","تبديل الحساب",async(d,msg)=>{
  if(!FB||!FB.auth)return;msg("جارٍ حفظ تقدّمك في حسابك…");save();await new Promise(r=>setTimeout(r,3000));msg("جارٍ تسجيل الخروج…");
  try{await FB.A.signOut(FB.auth)}catch(e){msg("تعذّر تسجيل الخروج، حاول مرة أخرى.");return false}
@@ -2183,7 +2202,7 @@ function accSwitch(){asheet("تبديل الحساب؟","<p>يُحفظ تقدّ�
  localStorage.removeItem("jzfb");sessionStorage.setItem("jzsw","1");location.hash="#account";location.reload();return false})}
 if(sessionStorage.getItem("jzsw")){sessionStorage.removeItem("jzsw");setTimeout(()=>accSignIn(),400)}
 function accSignIn(){const i=sgrps().findIndex(G=>G.querySelector("#fbx"));location.hash="#account/g"+Math.max(0,i);fbInit();setTimeout(()=>{const x=document.getElementById("fbx");if(x){x.hidden=false;x.scrollIntoView({block:"start",behavior:"smooth"})}},250)}
-function accLeave(keep){if(ACS.classList.contains("aspage")){ACS.classList.remove("aspage","asub");sgrps().forEach(x=>x.classList.remove("cur"));ACS.hidden=true;ACP.insertBefore(ACS,ACN&&ACN.parentNode==ACP?ACN:null)}if(!keep){const g=document.getElementById("gb");g.classList.remove("on");g.setAttribute("aria-expanded","false")}}
+function accLeave(keep){if(ACS.classList.contains("aspage")){ACS.classList.remove("aspage","asub","abas","aadv");sgrps().forEach(x=>x.classList.remove("cur"));ACS.hidden=true;ACP.insertBefore(ACS,ACN&&ACN.parentNode==ACP?ACN:null)}if(!keep){const g=document.getElementById("gb");g.classList.remove("on");g.setAttribute("aria-expanded","false")}}
 function accUI(){const h=location.hash;if(h=="#account"||h=="#account/profile"||h=="#account/ach"||h=="#account/sec")accountPage(h.slice(9))}
 /* «المساعدة وعن الموقع» بقائمة صفوف */
 function accHelp(G){const t=G.querySelector("summary").textContent.trim(),ins=!document.getElementById("insr").hidden,ft=k=>{try{return !featOff(k)}catch(e){return true}};
@@ -2550,7 +2569,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
 if("mediaSession" in navigator){const ms=navigator.mediaSession;
  const upd=()=>{if(!cur)return;try{ms.metadata=new MediaMetadata({title:MX.n+" · البيت "+ar(cur),artist:RC[rcId()].n,album:"متن الجزرية",artwork:[{src:"icons/icon-512.png",sizes:"512x512",type:"image/png"}]})}catch(e){}};
  const _mark=mark;mark=function(n){_mark(n);upd()};
- const jump=d=>{if(!Q.length)return;qi=Math.max(0,Math.min(Q.length-1,qi+d));const m=Q[qi];clearTimeout(gapT);gapT=0;au.currentTime=TIMES[m-1][0];mark(m);au.play().catch(()=>{})};
+ const jump=d=>{if(!Q.length)return;qi=Math.max(0,Math.min(Q.length-1,qi+d));const m=Q[qi];clearTimeout(gapT);gapT=0;au.currentTime=TIMES[m-1][0];mark(m);au.play().catch(()=>{})};document.getElementById("plpv").onclick=()=>jump(-1);document.getElementById("plnx").onclick=()=>jump(1);
  try{ms.setActionHandler("play",()=>{if(Q.length){au.play().catch(()=>{});plp.textContent="⏸"}});ms.setActionHandler("pause",()=>{au.pause();plp.textContent="▶"});ms.setActionHandler("nexttrack",()=>jump(1));ms.setActionHandler("previoustrack",()=>jump(-1));ms.setActionHandler("stop",()=>document.getElementById("pls").click())}catch(e){}}
 /* أزرار الأنواع الإضافية في صفحة الاختبارات */
 const _tests=tests;tests=function(){_tests();const tl=app.querySelector(".tl");if(!tl)return;
@@ -2838,6 +2857,7 @@ const ICP='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidd
 function printCh(){document.body.classList.add("prch");const done=()=>{document.body.classList.remove("prch");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{print();setTimeout(done,1500)},60)}
 /* ٣٨ ما الجديد */
 const NEWS=[
+["2026-12-14c","تحسين الجوال والإعدادات والتذكير",["الإعدادات الأساسية تظهر مباشرة في صفحة الحساب، والبقية في «إعدادات متقدمة».","على الجوال: أزرار تلاوة أكبر مع زرّي البيت السابق والتالي، ونص البيت أوضح، وبطاقات أبيات أقصر لتقليل التمرير.","التذكير يعرض حالته بوضوح: هل هو مفعّل، وإذن المتصفح، وهل يعمل والموقع مغلق."]],
  ["2026-12-14b","أوسمة لكل متن وأوسمة مشتركة",["صارت الأوسمة قسمين: أوسمة خاصة بكل متن (الحفظ والأبواب والاختبارات)، وأوسمة مشتركة بين المتنين (المواظبة والمراجعة والاختبارات)، ومنها الجديد: «رفيق المتنين» و«مئة بيت» و«حافظ المتنين»."]],
  ["2026-12-14m","حفظ الباب أو المتن بضغطة",["في كل باب زر «حفظت الباب كاملًا»، وفي صفحة المتن زر «حفظت المتن كاملًا»، مع تأكيد قبل التنفيذ وإمكانية التراجع بالزر نفسه."]],
  ["2026-12-14l","صفحة ترحيب للزائر الجديد",["تظهر للزائر أول مرة فقط: تعريف قصير بالموقع والمتنين وأبرز المزايا، وزر «ابدأ التعلّم»."]],
@@ -3009,7 +3029,7 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
   if(t.closest("#lcfin")&&all)lcRun(lcGen("b",-1,"h",40),{k:"b",ch:-1,d:"h",t:"الاختبار الختامي"})
   if(t.closest("#lcst"))lcStats()}}}
 {const P=document.getElementById("pl"),M=document.getElementById("plm"),ap=m=>{P.classList.toggle("min",m);document.body.classList.toggle("plmin",m);M.setAttribute("aria-label",m?"تكبير الشريط":"تصغير الشريط")};ap(localStorage.jzplm=="1");M.onclick=()=>{const m=!P.classList.contains("min");localStorage.jzplm=m?"1":"0";ap(m)}}
-{const S=document.getElementById("set"),cl=()=>{if(!S.hidden&&!S.classList.contains("aspage"))document.getElementById("setx").click()};addEventListener("hashchange",cl);document.addEventListener("click",e=>{if(!S.hidden&&!S.contains(e.target)&&!e.target.closest("#gb,#lgb,dialog,.rpd,#rpd"))cl()});S.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.sgrp")&&d.open)S.querySelectorAll("details.sgrp[open]").forEach(x=>{if(x!=d)x.open=false})},true)}
+{const S=document.getElementById("set"),cl=()=>{if(!S.hidden&&!S.classList.contains("aspage"))document.getElementById("setx").click()};addEventListener("hashchange",cl);document.addEventListener("click",e=>{if(!S.hidden&&!S.contains(e.target)&&!e.target.closest("#gb,#lgb,dialog,.rpd,#rpd"))cl()});S.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.sgrp")&&d.open&&!S.matches(".abas,.aadv"))S.querySelectorAll("details.sgrp[open]").forEach(x=>{if(x!=d)x.open=false})},true)}
 {const _t=tests;tests=function(){_t();const tl=app.querySelector(".tl"),xt=app.querySelector(".xtl"),lk=app.querySelector('a.tc[href="#teacher"]');if(tl)tl.insertAdjacentHTML("beforebegin",'<h3 class="tgh">أنواع الأسئلة</h3>');if(xt)xt.insertAdjacentHTML("beforebegin",'<h3 class="tgh">اختبارات خاصة</h3>');if(lk){const p=lk.parentElement;p.classList.add("tlinks");p.insertAdjacentHTML("beforebegin",'<h3 class="tgh">للمعلّمين والحلقات</h3>');(tl||xt)&&(tl||xt).parentElement.appendChild(p.previousElementSibling)&&tl.parentElement.appendChild(p)}}}
 /* علامات مرجعية وتكرار مجموعة أبيات */
 {const bmT=n=>{st.bm=st.bm||{};if(st.bm[n])delete st.bm[n];else st.bm[n]=Date.now();save();return !!st.bm[n]};
@@ -3052,7 +3072,7 @@ function lcStats(){const box=document.getElementById("tq"),T=st.tsc||{},A=(st.at
 /* الوضع البسيط */
 {const ap=()=>{document.body.classList.toggle("simple",!!st.sm);document.querySelectorAll("[data-sm]").forEach(b=>b.setAttribute("aria-pressed",String(!!st.sm)==String(b.dataset.sm=="1")))};
  const setSm=v=>{st.sm=v?1:0;save();ap();route();toast(v?"الوضع البسيط مفعّل: تظهر الأساسيات فقط. تعيد كل الميزات من الإعدادات أو من أسفل الرئيسية.":"عادت كل الميزات.")};
- const g=document.querySelector("#set details.sgrp");if(g)g.querySelector("summary").insertAdjacentHTML("afterend",'<div class="srow2"><span>طريقة الموقع<small>البسيط يُظهر الأساسيات فقط بخط أكبر</small></span><span class="seg"><button data-sm="0">كامل</button><button data-sm="1">بسيط</button></span></div>');
+ const g=document.querySelector("#set details.sgrp");if(g)g.querySelector("summary").insertAdjacentHTML("afterend",'<div class="srow2 bas"><span>طريقة الموقع<small>البسيط يُظهر الأساسيات فقط بخط أكبر</small></span><span class="seg"><button data-sm="0">كامل</button><button data-sm="1">بسيط</button></span></div>');
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sm]");if(b)setSm(b.dataset.sm=="1")});
  const _h=home;home=function(...a){const r=_h(...a);const p=app.querySelector(".hall");if(p&&!app.querySelector(".smt"))p.insertAdjacentHTML("afterend",`<p class="smt"><button class="tbtn" data-sm="${st.sm?0:1}">${st.sm?"إظهار كل الميزات":"الموقع ثقيل عليك؟ جرّب الوضع البسيط"}</button></p>`);return r};
  ap();if(/^#(home)?$/.test(location.hash||"#home"))route()}
