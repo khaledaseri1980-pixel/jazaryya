@@ -1,10 +1,10 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v116";
+const VERSION = "v117";
 const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime", AUDIO = "jz-audio";
 /* التلاوة الكاملة (٨ م.ب) لا تُنزَّل تلقائيًا: يُنزّلها المستخدم من الإعدادات إلى AUDIO، ولا تُحذف عند التحديث */
 const FILES = ["./", "index.html", "tuhfa/", "firebase-config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png",
-   "mk/b.jpg",  "mk/d.jpg",  "mk/f.jpg",  "mk/halq.jpg",  "mk/j.jpg",  "mk/jawf.jpg",  "mk/k.jpg",  "mk/kh.jpg",  "mk/l.jpg",  "mk/m.jpg",  "mk/n.jpg",  "mk/q.jpg",  "mk/r.jpg",  "mk/s.jpg",  "mk/sh.jpg",  "mk/t.jpg",  "mk/td.jpg",  "mk/thdh.jpg",  "mk/w.jpg",  "mk/y.jpg",  "mk/zh.jpg",  "mk/zs.jpg",];
+   "mk/b.jpg",  "mk/d.jpg",  "mk/f.jpg",  "mk/halq.jpg",  "mk/j.jpg",  "mk/jawf.jpg",  "mk/k.jpg",  "mk/kh.jpg",  "mk/l.jpg",  "mk/m.jpg",  "mk/n.jpg",  "mk/q.jpg",  "mk/r.jpg",  "mk/s.jpg",  "mk/sh.jpg",  "mk/t.jpg",  "mk/td.jpg",  "mk/thdh.jpg",  "mk/w.jpg",  "mk/y.jpg",  "mk/zh.jpg",  "mk/zs.jpg",  "mk/p/asnan.jpg",  "mk/p/osul.jpg",  "mk/p/atraf.jpg",  "mk/p/litha.jpg",  "mk/p/hanak.jpg",  "mk/p/lahyan.jpg",  "mk/p/lahat.jpg",  "mk/p/thahr.jpg",  "mk/p/batn.jpg",  "mk/p/hafat.jpg",  "mk/p/thalq.jpg",  "mk/p/asala.jpg",  "mk/p/shajr.jpg",  "mk/p/halq2.jpg",  "mk/p/jawf2.jpg",];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
