@@ -1044,7 +1044,7 @@ const merge=o=>{
  for(const k of["q","tq"]){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]||{}))if(typeof b=="number")st[k][a]=Math.max(st[k][a]??0,b)}
  if(Number.isInteger(o.plan))st.plan=o.plan;if(Number.isInteger(o.last))st.last=o.last;if(typeof o.name=="string")st.name=o.name.slice(0,40);
  if(Number.isFinite(o.srn))st.srn=Math.max(st.srn||0,o.srn);if(o.tsv&&typeof o.tsv=="object"){st.tsv=st.tsv||{};for(const k of Object.keys(o.tsv))if(/^\d{1,3}$/.test(k))st.tsv[k]=1}if(o.bsnd===0||o.bsnd===1)st.bsnd=o.bsnd;if(Array.isArray(o.th)){const m=new Map((st.th||[]).map(x=>[JSON.stringify(x),x]));o.th.forEach(x=>{if(Array.isArray(x)&&x.length==3)m.set(JSON.stringify(x),x)});st.th=[...m.values()].sort((a,b)=>a[0]-b[0]).slice(-500)}
- if(o.role=="s"||o.role=="t"||o.role=="v")st.role=o.role;if(typeof o.ph=="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(o.ph)&&o.ph.length<60000)st.ph=o.ph;if(o.rask)st.rask=1;if(Number.isFinite(o.rlt))st.rlt=Math.max(st.rlt||0,o.rlt);if(o.was&&typeof o.was=="object")st.was={...(st.was||{}),...o.was};for(const k of["hqd","tts"])if(o[k]&&typeof o[k]=="object"){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]))if(typeof b=="number")st[k][a]=Math.max(st[k][a]||0,b)}
+ if(o.role=="s"||o.role=="t"||o.role=="v"||o.role=="u")st.role=o.role;if(typeof o.ph=="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(o.ph)&&o.ph.length<60000)st.ph=o.ph;if(o.rask)st.rask=1;if(Number.isFinite(o.rlt))st.rlt=Math.max(st.rlt||0,o.rlt);if(o.was&&typeof o.was=="object")st.was={...(st.was||{}),...o.was};for(const k of["hqd","tts"])if(o[k]&&typeof o[k]=="object"){st[k]=st[k]||{};for(const[a,b]of Object.entries(o[k]))if(typeof b=="number")st[k][a]=Math.max(st[k][a]||0,b)}
  if(Array.isArray(o.hq)){const m=new Map((st.hq||[]).map(h=>[h.c,h]));o.hq.forEach(h=>{if(h&&typeof h.c=="string"&&/^[A-Z0-9]{4,8}$/.test(h.c)&&typeof h.d=="string"&&!m.has(h.c))m.set(h.c,{c:h.c,n:String(h.n||"").slice(0,60),d:h.d.slice(0,40),s:!!h.s})});st.hq=[...m.values()].slice(0,20)}
  if(o.sr&&typeof o.sr=="object"){st.sr=st.sr||{};for(const[k,v]of Object.entries(o.sr))if(Array.isArray(v)&&v.length==2&&v.every(Number.isFinite)&&(!st.sr[k]||v[0]>st.sr[k][0]))st.sr[k]=v}
  if(o.bm&&typeof o.bm=="object"&&!Array.isArray(o.bm)){st.bm=st.bm||{};for(const[k,v]of Object.entries(o.bm))if(/^\d+$/.test(k)&&+k>0&&+k<=200&&Number.isFinite(v))st.bm[k]=Math.max(st.bm[k]||0,v)}
@@ -1866,7 +1866,7 @@ function hqPage(pre){renderNav(-12);
  const u=FB.auth.currentUser;
  if(!u){w.innerHTML=`<div class="dc"><h3>سجّل الدخول أولًا</h3><p class="hint">الحلقات تحتاج حساب Google ليعرف المعلّم طلابه، ولتُحفظ بياناتك.</p><button class="cta" id="hqin">الدخول بحساب Google</button></div>`;
   document.getElementById("hqin").onclick=()=>document.getElementById("fbi").click();return}
- if(!DEMO&&effRole()=="v"){if(pre){sessionStorage.setItem("jzjc",pre);location.hash="#mode=s:"+pre;return}w.innerHTML=`<div class="dc empty"><h3>«حلقتي» للطالب والمعلّم</h3><p class="hint">أنت في وضع الزائر. انتقل إلى وضع الطالب أو المعلّم من «حسابي ووضعي».</p><a class="cta" href="#mode">حسابي ووضعي</a></div>`;return}
+ if(!DEMO&&effRole()=="v"){if(pre){sessionStorage.setItem("jzjc",pre);location.hash="#mode=s:"+pre;return}w.innerHTML=`<div class="dc empty"><h3>«حلقتي» للطالب والمعلّم</h3><p class="hint">أنت في وضع المستخدم. انتقل إلى وضع الطالب أو المعلّم من «حسابي ووضعي».</p><a class="cta" href="#mode">حسابي ووضعي</a></div>`;return}
  const mode=effRole()=="t"?"t":"s";
  w.innerHTML=`${hqDemoBar()}<p class="hint sm">وضعك: <b>${mode=="t"?"👨‍🏫 معلّم":"🎓 طالب"}</b> · <a href="#mode" class="lnk">تغيير الوضع</a></p><div id="hqb" class="tchr"></div>`;
  const b=document.getElementById("hqb");mode=="t"?hqTeacher(b,u):hqStudent(b,u,pre)}
@@ -2063,24 +2063,26 @@ async function modePage(arg){renderNav(-13);scrollTo(0,0);
  if(want=="s"||want=="t")return modeWizard(w,want,code);
  let T=null;if(u)try{const d=await FB.F.getDoc(FB.F.doc(FB.db,"teachers",u.uid));T=d.exists()?d.data():null}catch(e){}
  const wait=rlWait(),was=st.was||{};
- const stat=k=>k==cur?`<span class="mdc on">✓ وضعك الحالي</span>`:k=="v"?`<span class="mdc">دون حساب</span>`:k=="t"&&T&&T.st=="ok"?`<span class="mdc ok">معلّم معتمد · العودة فورية</span>`:k=="t"&&T&&T.st=="p"?`<span class="mdc wt">طلبك قيد المراجعة</span>`:was[k]&&u?`<span class="mdc ok">سبق أن استعملته · العودة فورية</span>`:u?`<span class="mdc">يتطلب خطوات</span>`:`<span class="mdc">يتطلب تسجيل الدخول</span>`;
- const FEATS={v:["كل الشروح والمتن والتلاوة والاختبارات","تقدّمك محفوظ على هذا الجهاز فقط","لا تظهر الحلقات"],s:["كل ما في وضع الزائر","مزامنة تقدّمك بين أجهزتك","الانضمام إلى حلقة معلّمك، ومهامك، ولوحة الصدارة"],t:["كل ما في وضع الطالب","إنشاء الحلقات وقبول الطلاب","المهام والإحصاءات والمساعدون","يتطلب موافقة صاحب الموقع"]};
- w.innerHTML=`${hqDemoBar()}<div class="dc mdacc"><h3>حسابي</h3>${u?`<p>مسجّل الدخول باسم <b>${esc(u.displayName||u.email||u.phoneNumber||"")}</b>${u.email?` <small>(${esc(u.email)})</small>`:""}</p>${verified(u)?"":`<p class="hint">⚠️ لم يُؤكَّد بريدك بعد. افتح الرابط الذي أرسلناه إليك، ثم أعد فتح هذه الصفحة.</p>`}`:`<p class="hint">لم تسجّل الدخول. أنت تستعمل الموقع زائرًا.</p><button class="cta sm2" id="mdin">تسجيل الدخول</button>`}</div>
+ const stat=k=>k=="u"&&cur=="u"&&!u?`<span class="mdc on">✓ وضعك الحالي · دون تسجيل دخول</span>`:k==cur?`<span class="mdc on">✓ وضعك الحالي</span>`:k=="v"?`<span class="mdc">دون حساب</span>`:k=="t"&&T&&T.st=="ok"?`<span class="mdc ok">معلّم معتمد · العودة فورية</span>`:k=="t"&&T&&T.st=="p"?`<span class="mdc wt">طلبك قيد المراجعة</span>`:was[k]&&u?`<span class="mdc ok">سبق أن استعملته · العودة فورية</span>`:u?`<span class="mdc">يتطلب خطوات</span>`:`<span class="mdc">يتطلب تسجيل الدخول</span>`;
+ const FEATS={v:["كل الشروح والمتن والتلاوة والاختبارات","تقدّمك محفوظ على هذا الجهاز فقط","لا تظهر الحلقات"],u:["كل الشروح والمتن والتلاوة والاختبارات","مع تسجيل الدخول: تقدّمك في حسابك ويُزامَن بين أجهزتك","بلا حلقة ولا معلّم، وتستطيع الانضمام إلى حلقة لاحقًا"],s:["كل ما في وضع المستخدم","مزامنة تقدّمك بين أجهزتك","الانضمام إلى حلقة معلّمك، ومهامك، ولوحة الصدارة"],t:["كل ما في وضع الطالب","إنشاء الحلقات وقبول الطلاب","المهام والإحصاءات والمساعدون","يتطلب موافقة صاحب الموقع"]};
+ w.innerHTML=`${hqDemoBar()}<div class="dc mdacc"><h3>حسابي</h3>${u?`<p>مسجّل الدخول باسم <b>${esc(u.displayName||u.email||u.phoneNumber||"")}</b>${u.email?` <small>(${esc(u.email)})</small>`:""}</p>${verified(u)?"":`<p class="hint">⚠️ لم يُؤكَّد بريدك بعد. افتح الرابط الذي أرسلناه إليك، ثم أعد فتح هذه الصفحة.</p>`}`:`<p class="hint">لم تسجّل الدخول. تستعمل الموقع دون تسجيل دخول، فتقدّمك على هذا الجهاز فقط.</p><button class="cta sm2" id="mdin">تسجيل الدخول</button>`}</div>
   ${wait?`<p class="hint mdw">⏳ يمكنك تغيير وضعك مرة كل يوم. التغيير التالي متاح ${rlWaitTxt(wait)}.</p>`:""}
   <div class="mdcards">${ROLESon().map(([k,t,s])=>`<div class="mdcard${k==cur?" cur":""}"><div class="mdh"><span class="mdi" aria-hidden="true">${RIC[k]}</span><div><h3>${t}</h3>${stat(k)}</div></div><p class="hint">${s}</p><ul>${FEATS[k].map(x=>`<li>${x}</li>`).join("")}</ul>
-   ${k==cur?"":`<button class="${k=="v"?"tbtn":"cta sm2"}" data-go="${k}" ${wait?"disabled":""}>${k=="v"?"التحويل إلى زائر":(k=="t"&&T&&T.st=="ok")||(k=="s"&&was.s&&u)?"العودة إلى وضع "+t:k=="t"&&T&&T.st=="p"?"متابعة طلب المعلّم":"ابدأ خطوات وضع "+t}</button>`}</div>`).join("")}</div>`;
+   ${k==cur?"":`<button class="${k=="v"?"tbtn":"cta sm2"}" data-go="${k}" ${wait?"disabled":""}>${k=="v"?"التحويل إلى زائر":k=="u"?(u?"التحويل إلى مستخدم":"سجّل الدخول ليُحفظ تقدّمك"):(k=="t"&&T&&T.st=="ok")||(k=="s"&&was.s&&u)?"العودة إلى وضع "+t:k=="t"&&T&&T.st=="p"?"متابعة طلب المعلّم":"ابدأ خطوات وضع "+t}</button>`}</div>`).join("")}</div>`;
  const bi=document.getElementById("mdin");if(bi)bi.onclick=()=>{sessionStorage.setItem("jzret","#mode");document.getElementById("lgb").click()};
  w.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const k=b.dataset.go;
   if(k=="v")return modeConfirmV(cur);
+  if(k=="u"&&(cur=="s"||cur=="t"))return modeConfirmV(cur);
+  if(k=="u"){if(!u){sessionStorage.setItem("jzret","#mode");document.getElementById("lgb").click();return}doRole("u");toast("صرت في وضع المستخدم");location.hash="#account";return}
   if(!u||!verified(u))return modeWizard(w,k);
   if(k=="t"&&T&&(T.st=="ok"||T.st=="p")){doRole("t");location.hash="#halaqa";return}
   if(k=="s"&&was.s){doRole("s");toast("عدت إلى وضع الطالب");location.hash=(st.hq||[]).length?"#halaqa":"#mode";if(!(st.hq||[]).length)modePage();return}
   modeWizard(w,k)})}
 function modeConfirmV(cur){const d=document.createElement("div");d.className="rlq";
- d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="mcvh"><h3 id="mcvh">التحويل إلى وضع الزائر؟</h3><ul class="mdwarn"><li>ستختفي الحلقات وتبويب «حلقتي» من عندك.</li><li>تبقى بياناتك وحلقاتك محفوظة، وتعود إليها فورًا متى رجعت.</li>${cur=="t"?"<li><b>طلابك سيبقون في حلقتك</b>، لكنك لن تديرها ولن تقبل طلبات جديدة حتى تعود إلى وضع المعلّم.</li>":"<li>تبقى عضوًا في حلقتك، ويرى معلّمك آخر تقدّم لك.</li>"}<li>لا يمكن تغيير الوضع مرة أخرى قبل مرور يوم.</li></ul>
-  <div class="syr"><button class="cta sm2" id="mcvy">نعم، حوّلني إلى زائر</button><button class="tbtn" id="mcvn">إلغاء</button></div></div>`;
+ d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="mcvh"><h3 id="mcvh">التحويل إلى وضع المستخدم؟</h3><ul class="mdwarn"><li>ستختفي الحلقات وتبويب «حلقتي» من عندك.</li><li>تبقى بياناتك وحلقاتك محفوظة، وتعود إليها فورًا متى رجعت.</li>${cur=="t"?"<li><b>طلابك سيبقون في حلقتك</b>، لكنك لن تديرها ولن تقبل طلبات جديدة حتى تعود إلى وضع المعلّم.</li>":"<li>تبقى عضوًا في حلقتك، ويرى معلّمك آخر تقدّم لك.</li>"}<li>لا يمكن تغيير الوضع مرة أخرى قبل مرور يوم.</li></ul>
+  <div class="syr"><button class="cta sm2" id="mcvy">نعم، حوّلني إلى مستخدم</button><button class="tbtn" id="mcvn">إلغاء</button></div></div>`;
  document.body.append(d);d.querySelector("#mcvn").onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()};
- d.querySelector("#mcvy").onclick=()=>{d.remove();doRole("v");toast("صرت في وضع الزائر");modePage()}}
+ d.querySelector("#mcvy").onclick=()=>{d.remove();doRole("u");toast("صرت في وضع المستخدم");modePage()}}
 /* معالج الخطوات */
 function modeWizard(w,k,code){const T=k=="t",S=T?["تسجيل الدخول","طلب الاعتماد","المراجعة"]:["تسجيل الدخول","اسمك","الانضمام إلى حلقة"];
  code=code||sessionStorage.getItem("jzjc")||"";
@@ -2124,10 +2126,10 @@ async function hqJoin(c,d,show){const{F,db}=FB,u=FB.auth.currentUser;c=c.trim().
  try{const s=await F.getDoc(F.doc(db,"halaqat",c));if(s.exists())h.n=s.data().nm}catch(e){}
  st.hq=[...(st.hq||[]),h];hqSave();return null}
 /* الترحيب عند أول زيارة: الدخول ثم اختيار الوضع (طالب أو معلّم)، أو المتابعة زائرًا دون حساب */
-const ROLES=[["v","زائر","تتصفّح وتحفظ دون حساب، ويبقى تقدّمك على هذا الجهاز فقط."],["s","طالب","يُزامَن تقدّمك بين أجهزتك، وتنضم إلى حلقة معلّمك وترى مهامك."],["t","معلّم","تطلب الاعتماد من صاحب الموقع، ثم تنشئ حلقات وتدير طلابك."]];
-const RIC={v:"👤",s:"🎓",t:"👨‍🏫"};
+const ROLES=[["v","زائر","تتصفّح وتحفظ دون حساب، ويبقى تقدّمك على هذا الجهاز فقط."],["u","مستخدم","تتعلّم لنفسك: الشروح والتلاوة والحفظ والاختبارات، ومع تسجيل الدخول يُحفظ تقدّمك في حسابك ويُزامَن بين أجهزتك."],["s","طالب","يُزامَن تقدّمك بين أجهزتك، وتنضم إلى حلقة معلّمك وترى مهامك."],["t","معلّم","تطلب الاعتماد من صاحب الموقع، ثم تنشئ حلقات وتدير طلابك."]];
+const RIC={v:"👤",u:"📖",s:"🎓",t:"👨‍🏫"};
 const tOn=()=>{if(localStorage.getItem("jzrole")=="owner"&&!sessionStorage.getItem("jzpv"))return true;try{return !featOff("tmode")}catch(e){return false}};
-const effRole=()=>st.role=="t"&&!tOn()?"s":(st.role||"v"),ROLESon=()=>ROLES.filter(r=>r[0]!="t"||tOn());
+const sgdIn=()=>!!(FB&&FB.auth&&FB.auth.currentUser)||!!localStorage.getItem("jzfb");const effRole=()=>{let r=st.role=="t"&&!tOn()?"s":(st.role||"v");if(r=="v")r="u";return r},ROLESon=()=>ROLES.filter(r=>(r[0]!="t"||tOn())&&r[0]!="v");
 const roleSeg=()=>"";const _rs=()=>`<div class="seg rlseg" role="group" aria-label="وضعي">${ROLESon().map(([k,t])=>`<button data-rl="${k}" aria-pressed="${effRole()==k}">${RIC[k]} ${t}</button>`).join("")}</div>`;
 function rlUI(){const on=tOn(),t=document.getElementById("hqtab");if(t)t.hidden=!on||!(st.role=="s"||st.role=="t");accUI()}
 /* بطاقة الحساب أعلى لوحة «الحساب»: الاسم والبريد، والاسم الظاهر، والوضع الحالي مع «تغيير الوضع» */
@@ -2138,7 +2140,7 @@ const AIC={sw:'<path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/>
 const aico=k=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AIC[k]||""}</svg>`;
 const arow=(href,ic,t,sub,val,cls)=>`<${href?`a href="${href}"`:"button type=\"button\""} class="arow${cls?" "+cls:""}"${href?"":` data-act="${ic}"`}><span class="aic">${ic.startsWith("<")?ic:aico(ic)}</span><span class="atx"><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span>${val?`<span class="aval">${val}</span>`:""}<span class="achv" aria-hidden="true">‹</span></${href?"a":"button"}>`;
 const sgrps=()=>[...ACS.querySelectorAll("details.sgrp")];
-const RNM={v:"زائر",s:"طالب",t:"معلّم"};
+const RNM={v:"زائر",u:"مستخدم",s:"طالب",t:"معلّم"};
 function accAvatar(u,big){const src=st.ph||(u&&u.photoURL),nm=st.name||(u&&(u.displayName||u.email||u.phoneNumber))||"";const ini=nm.trim().replace(/^\+/,"").charAt(0).toUpperCase()||"؟";
  return src?`<img class="aav${big?" big":""}" alt="" src="${esc(src)}" referrerpolicy="no-referrer">`:`<span class="aav${big?" big":""}" aria-hidden="true">${u?esc(ini):"👤"}</span>`}
 function accFrame(title,body,back){app.innerHTML=`<section class="band acpg"><div class="wrap acw">${back?`<div class="abar"><a class="aback" href="${back}" data-bk aria-label="رجوع">›</a><h2>${title}</h2></div>`:""}<div class="acin">${body}</div></div></section>`;scrollTo(0,0)}
@@ -2234,11 +2236,11 @@ function setRole(r){if(r=="t"&&!tOn())return;const d=document.getElementById("rl
 function welOpen(want){let d=document.getElementById("rlq");if(!d){d=document.createElement("div");d.id="rlq";d.className="rlq";document.body.append(d)}
  const close=()=>{d.remove();tourMaybe()};
  const step2=()=>{st.rask=1;localStorage.setItem("jzrask","1");store();d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><div class="syr"><h3 id="rlqh" style="flex:1">كيف ستستعمل الموقع؟</h3><button class="tbtn" data-later aria-label="إغلاق">✕</button></div><p class="hint">تستطيع تغييره لاحقًا من تبويب «الحساب».</p><div class="rlb">${ROLESon().map(([k,t,s])=>`<button class="tc" data-r="${k}"><b>${RIC[k]} ${t}</b><span>${s}</span></button>`).join("")}</div><button class="tbtn" data-later style="margin-top:8px">لاحقًا</button></div>`;
-  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.dataset.r=="v"){doRole("v");close();return}setRole(b.dataset.r)});d.querySelectorAll("[data-later]").forEach(b=>b.onclick=close)};
+  d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{if(b.dataset.r=="v"||b.dataset.r=="u"){doRole(b.dataset.r);close();return}setRole(b.dataset.r)});d.querySelectorAll("[data-later]").forEach(b=>b.onclick=close)};
  if(signedIn()){if(want)setRole(want);else step2();return}
  d.innerHTML=`<div class="dc" role="dialog" aria-modal="true" aria-labelledby="rlqh"><h3 id="rlqh">أهلًا بك في روضة التجويد</h3><p class="hint">${want=="t"?"وضع المعلّم يحتاج تسجيل الدخول أولًا.":want=="s"?"وضع الطالب يحتاج تسجيل الدخول أولًا.":(tOn()?"سجّل الدخول ليُحفظ تقدّمك ويُزامَن بين أجهزتك، ثم اختر: طالب أو معلّم.":"سجّل الدخول ليُحفظ تقدّمك ويُزامَن بين أجهزتك، وتنضم إلى حلقة معلّمك.")}</p>
   <button class="cta" id="wgo" style="width:100%">الدخول بحساب Google</button><p class="hint sm" id="wms" role="status"></p>
-  <button class="tc" id="wv" style="width:100%;margin-top:6px"><b>${RIC.v} ${want?"إلغاء":"المتابعة زائرًا"}</b><span>${want?"البقاء في وضعك الحالي.":ROLES[0][2]}</span></button></div>`;
+  <button class="tc" id="wv" style="width:100%;margin-top:6px"><b>${RIC.u} ${want?"إلغاء":"المتابعة دون تسجيل دخول"}</b><span>${want?"البقاء في وضعك الحالي.":ROLES[0][2]}</span></button></div>`;
  d.querySelector("#wv").onclick=()=>{if(!want){st.role="v";localStorage.setItem("jzwel","1");store();roleSync()}close()};
  d.querySelector("#wgo").onclick=()=>{d.querySelector("#wms").textContent="جارٍ فتح نافذة Google…";localStorage.setItem("jzwel","1");document.getElementById("fbi").click();
   const t=setInterval(()=>{if(!document.body.contains(d)){clearInterval(t);return}if(signedIn()){clearInterval(t);if(want)setRole(want);else if(st.role&&st.role!="v"){roleSync();close()}else step2()}},700)}}
@@ -2292,7 +2294,7 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
    fbs.textContent="جارٍ حذف بياناتك…";try{for(const h of st.hq||[])await F.deleteDoc(F.doc(db,"halaqat",h.c,"members",u.uid)).catch(()=>{});const oq=await F.getDocs(F.query(F.collection(db,"halaqat"),F.where("own","==",u.uid))).catch(()=>null);if(oq)for(const d of oq.docs){const mq=await F.getDocs(F.collection(db,"halaqat",d.id,"members")).catch(()=>null);if(mq)for(const x of mq.docs)await F.deleteDoc(x.ref).catch(()=>{});const nq=await F.getDocs(F.collection(db,"halaqat",d.id,"notes")).catch(()=>null);if(nq)for(const x of nq.docs)await F.deleteDoc(x.ref).catch(()=>{});await F.deleteDoc(d.ref).catch(()=>{})}st.hq=[];store();await F.deleteDoc(F.doc(db,"teachers",u.uid)).catch(()=>{});await F.deleteDoc(F.doc(db,"users",u.uid));await u.delete();fbs.textContent="حُذف حسابك وبياناتك من السحابة. تقدّمك على هذا الجهاز باقٍ."}
    catch(e){fbs.textContent=e&&e.code=="auth/requires-recent-login"?"حُذفت بياناتك. لحذف الحساب نفسه سجّل الخروج ثم ادخل من جديد وكرّر الحذف.":"تعذّر الحذف، حاول مرة أخرى."}fbdN=0;fbd.textContent="حذف حسابي من السحابة"};
   let unsub=null;
-  A.onAuthStateChanged(auth,u=>{try{lgbUpd(u)}catch(e){}if(u)localStorage.setItem("jzfb","1");else localStorage.removeItem("jzfb");if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;document.getElementById("emf").hidden=!!u;document.getElementById("phf").hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
+  A.onAuthStateChanged(auth,u=>{try{lgbUpd(u)}catch(e){}if(u&&!DEMO&&(!st.role||st.role=="v")){st.role="u";store()}if(u)localStorage.setItem("jzfb","1");else localStorage.removeItem("jzfb");if(unsub){unsub();unsub=null}push=()=>{};fbi.hidden=!!u;document.getElementById("emf").hidden=!!u;document.getElementById("phf").hidden=!!u;fbo.hidden=!u;fbd.hidden=!u;if(u){fbr.hidden=true;fbw.hidden=true}
    fbs.textContent=u?"متصل: "+(u.displayName||u.email||"")+". يُزامن التقدّم تلقائيًا.":"سجّل الدخول ليُحفظ تقدّمك ويُزامن بين أجهزتك.";
    if(/^#(halaqa|join=|hqm=)/.test(location.hash))route();rlUI();setTimeout(()=>{try{lgbPh()}catch(e){}},300);if(u){const r=sessionStorage.getItem("jzret");if(r){sessionStorage.removeItem("jzret");setTimeout(()=>{location.hash=r},400)}}if(!u){hqBadge();return}setTimeout(roleAsk,4000);setTimeout(hqBadge,2500);
    const ref=F.doc(db,"users",u.uid);let busy=false,again=false,T,first=true;
