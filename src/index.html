@@ -2907,6 +2907,7 @@ function tourGo(i,back){if(i<0)return;if(i>=TOUR.length){tourClose();location.ha
 function tourOpen(){if(!tEl){tEl=document.createElement("div");tEl.className="tour";tEl.setAttribute("role","dialog");tEl.setAttribute("aria-modal","true");tEl.setAttribute("aria-labelledby","tth");tEl.innerHTML='<div class="tcard"></div>';document.body.appendChild(tEl);
   tEl.addEventListener("click",e=>{if(e.target==tEl)tourClose()});let x0=null;tEl.addEventListener("pointerdown",e=>{x0=e.clientX});tEl.addEventListener("pointerup",e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)tourGo(tI+(d<0?1:-1))})}
  tEl.hidden=false;tI=0;tourGo(0,false);requestAnimationFrame(()=>tEl.classList.add("on"));document.addEventListener("keydown",tourKey,true)}
+function landPv(){if(location.hash!="#welcome"||document.getElementById("land"))return;landOpen(()=>{history.replaceState(null,"","#home");route()})}addEventListener("hashchange",landPv);setTimeout(landPv,300);
 function landOpen(go){const d=document.createElement("div");d.id="land";d.className="land";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","lndh");
  d.innerHTML=`<div class="lnw"><p class="lnkk">تعلّم التجويد بالمتون</p><h1 id="lndh">روضة التجويد</h1><p class="lnt">شرح مبسّط لمتنَي التجويد المشهورين، تقرأ الأبيات وتسمعها بأصوات القرّاء، وتحفظها وتختبر نفسك فيها، مجانًا ودون إعلانات.</p>
  ${libHtml()}
@@ -3079,7 +3080,7 @@ async function unread(){if(!ROLE||!FB)return 0;try{const{F,db}=FB;const r=await 
  /* الرسائل القديمة بلا حقل rd تُحسب جديدة */const rd=await F.getCountFromServer(F.query(F.collection(db,"feedback"),F.where("rd","==",true)));return all.data().count-rd.data().count}catch(e){return 0}}
 async function roleUI(){let row=document.getElementById("admr");if(!ROLE){if(row)row.remove();document.getElementById("gb").classList.remove("adot");return}
  if(!row){row=document.createElement("div");row.id="admr";row.className="srow2";document.querySelector("#set .seth").after(row)}
- const n=await unread();row.innerHTML=`<span>${ROLE=="owner"?"صاحب الموقع":"مشرف"}</span><a class="tbtn" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">لوحة ${ROLE=="owner"?"صاحب الموقع":"المشرف"}${n?`<b class="cnt">${ar(n)}</b>`:""}</a>${ROLE=="owner"?'<button class="tbtn" id="pvv">👁 اعرض الموقع كما يراه الزائر</button>':""}`;
+ const n=await unread();row.innerHTML=`<span>${ROLE=="owner"?"صاحب الموقع":"مشرف"}</span><a class="tbtn" href="#admin" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">لوحة ${ROLE=="owner"?"صاحب الموقع":"المشرف"}${n?`<b class="cnt">${ar(n)}</b>`:""}</a>${ROLE=="owner"?'<button class="tbtn" id="pvv">👁 اعرض الموقع كما يراه الزائر</button><a class="tbtn" href="#welcome" style="text-decoration:none">معاينة صفحة الترحيب</a>':""}`;
  document.getElementById("gb").classList.toggle("adot",n>0)}
 {const t=setInterval(()=>{if(FB&&FB.auth){clearInterval(t);FB.auth.onAuthStateChanged(()=>roleCheck())}},500)}
 if(localStorage.getItem("jzrole"))fbInit();
