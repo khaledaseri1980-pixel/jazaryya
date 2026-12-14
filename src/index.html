@@ -2292,7 +2292,8 @@ function welOpen(want){let d=document.getElementById("rlq");if(!d){d=document.cr
   const t=setInterval(()=>{if(!document.body.contains(d)){clearInterval(t);return}if(signedIn()){clearInterval(t);if(want)setRole(want);else if(st.role&&st.role!="v"){roleSync();close()}else step2()}},700)}}
 roleSync();
 function roleAsk(){if(!tOn()||st.role||st.rask||localStorage.getItem("jzrask")||document.getElementById("rlq")||!signedIn())return;welOpen()}
-function tourMaybe(){if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!/^#(t=|join=|hqdemo|hqm=)/.test(location.hash))setTimeout(tourOpen,400)}
+/* الجولة لا تُفتح تلقائيًا بعد الترحيب (طلب صاحب الموقع)، وتبقى متاحة من «الجولة التعريفية» */
+function tourMaybe(){return;if(!localStorage.getItem("jztour")&&!st.sd&&!Object.keys(st.mem||{}).length&&!(st.th||[]).length&&!/^#(t=|join=|hqdemo|hqm=)/.test(location.hash))setTimeout(tourOpen,400)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rl]");if(b&&!b.closest("#rlq"))setRole(b.dataset.rl)});
 /* مزامنة تلقائية عبر Firebase: الدخول بـ Google وحفظ التقدّم في Firestore (users/<uid>) */
 /* تُحمَّل مكتبة Firebase عند الحاجة فقط: لمن سجّل دخوله سابقًا، أو عند فتح المزامنة أو الحلقات أو إرسال رسالة */
