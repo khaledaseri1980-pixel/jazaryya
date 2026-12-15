@@ -44,7 +44,7 @@ ALL.forEach((c,k)=>{const n=k+1,url=`${BASE}${G.D}/${n}/`,a=c.v[0][0],b=c.v[c.v.
 ${c.v.map(v=>`<article class="v" id="b${v[0]}"><div class="t"><span><span class="n">${ar(v[0])}.</span> ${v[1]}</span><span>${v[2]}</span></div><p>${v[3]}</p></article>`).join('\n')}
 ${c.tx?`<h2>شرح الباب</h2>${c.tx.map(([t,h])=>`<section><h3>${t}</h3>${h}</section>`).join('\n')}`:''}
 ${c.pts&&c.pts.length?`<h2>خلاصة الباب</h2><ul>${c.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
-<nav class="pg">${k>0?`<a href="${BASE}${G.D}/${k}/">→ ${ALL[k-1].t}</a>`:'<span></span>'}${k<ALL.length-1?`<a href="${BASE}${G.D}/${k+2}/">${ALL[k+1].t} ←</a>`:`<a href="${G.U}">الموقع التفاعلي ←</a>`}</nav>
+<nav class="pg">${k>0?`<a href="${BASE}${G.D}/${k}/">→ ${ALL[k-1].t}</a>`:'<span></span>'}${k<ALL.length-1?`<a href="${BASE}${G.D}/${k+2}/">${ALL[k+1].t} ←</a>`:`<a href="${G.U}">الموقع ←</a>`}</nav>
 </main>
 <footer><b>أبواب ${G.M}</b>${list(k)}<p>${G.foot} <a href="${G.U}">${G.S}</a> · <a href="${BASE}">روضة التجويد</a></p></footer>
 <script data-goatcounter="https://jazaryya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
