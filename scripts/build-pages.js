@@ -39,7 +39,7 @@ ALL.forEach((c,k)=>{const n=k+1,url=`${BASE}${G.D}/${n}/`,a=c.v[0][0],b=c.v[c.v.
 <header><a href="${G.U}">روضة التجويد · ${G.S}</a><h1>${esc(c.t)}</h1><p>الباب ${ar(n)} من ${ar(ALL.length)} · الأبيات ${ar(a)}–${ar(b)}</p></header>
 <main>
 <p>${c.d}</p>
-<a class="cta" href="${G.U}#ch${n}">افتح الباب في الموقع التفاعلي: التلاوة والحفظ والاختبار ←</a>
+<a class="cta" href="${G.U}#ch${n}">افتح الباب في الموقع: التلاوة والحفظ والاختبار ←</a>
 <h2>الأبيات وشرحها</h2>
 ${c.v.map(v=>`<article class="v" id="b${v[0]}"><div class="t"><span><span class="n">${ar(v[0])}.</span> ${v[1]}</span><span>${v[2]}</span></div><p>${v[3]}</p></article>`).join('\n')}
 ${c.tx?`<h2>شرح الباب</h2>${c.tx.map(([t,h])=>`<section><h3>${t}</h3>${h}</section>`).join('\n')}`:''}
