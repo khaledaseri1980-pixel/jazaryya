@@ -2959,12 +2959,12 @@ async function inboxPage(){renderNav(-19);app.innerHTML=`<section class="band ch
   else{try{await F.updateDoc(ref,{rd:true});docs=(await F.getDocs(F.query(F.collection(db,"feedback"),F.orderBy("at","desc"),F.limit(300)))).docs;draw()}catch(x){toast("تعذّر التحديث")}}};draw()}
 {const _r=route;route=function(){if(location.hash=="#inbox"){document.body.classList.remove("quiet");return inboxPage()}return _r()}}
 /* ===== استفساراتي: رسائل الزائر وردود صاحب الموقع (تُقرأ بالمعرّف المحفوظ في هذا الجهاز، أو بحسابه إن سجّل الدخول) ===== */
-const myqIds=()=>{try{return JSON.parse(localStorage.getItem("jzmyq")||"[]")}catch(e){return[]}};
+function myqIds(){try{return JSON.parse(localStorage.getItem("jzmyq")||"[]")}catch(e){return[]}}
 async function myqRest(id){const c=window.FIREBASE_CONFIG;const r=await fetch(`https://firestore.googleapis.com/v1/projects/${c.projectId}/databases/(default)/documents/feedback/${encodeURIComponent(id)}?key=${c.apiKey}`);if(!r.ok)return null;const f=(await r.json()).fields||{},v=k=>f[k]&&(f[k].stringValue??f[k].timestampValue)||"";return{id,type:v("type"),msg:v("msg"),at:v("at"),rp:v("rp"),rpa:v("rpa")}}
 async function myqLoad(){const out={};await Promise.all(myqIds().map(async id=>{try{const x=await myqRest(id);if(x)out[id]=x}catch(e){}}));
  try{if(FB&&FB.auth&&FB.auth.currentUser){const{F,db,auth}=FB;const q=await F.getDocs(F.query(F.collection(db,"feedback"),F.where("u","==",auth.currentUser.uid),F.limit(50)));q.docs.forEach(d=>{const x=d.data();out[d.id]={id:d.id,type:x.type,msg:x.msg,at:x.at&&x.at.toDate?x.at.toDate().toISOString():"",rp:x.rp||"",rpa:x.rpa&&x.rpa.toDate?x.rpa.toDate().toISOString():""}})}}catch(e){}
  return Object.values(out).sort((a,b)=>(b.at||"").localeCompare(a.at||""))}
-const myqSeen=()=>{try{return JSON.parse(localStorage.getItem("jzmyqs")||"{}")}catch(e){return{}}};
+function myqSeen(){try{return JSON.parse(localStorage.getItem("jzmyqs")||"{}")}catch(e){return{}}}
 async function myqPage(){renderNav(-21);document.querySelectorAll(".toast").forEach(t=>t.remove());app.innerHTML=`<section class="band chhead"><div class="wrap"><div class="k">تواصل معنا</div><h2>استفساراتي</h2><p>رسائلك إلى الموقع وردودنا عليها. تُحفظ في هذا الجهاز، وفي حسابك إن كنت مسجّل الدخول.</p></div></section><section class="band"><div class="wrap" id="mqw"><p class="hint">جارٍ التحميل…</p></div></section>`;scrollTo(0,0);
  const w=document.getElementById("mqw");if(localStorage.getItem("jzfb"))await fbInit();let L=[];try{L=await myqLoad()}catch(e){}
  const fmt=t=>{try{return new Intl.DateTimeFormat("ar-EG-u-nu-arab",{dateStyle:"medium",timeStyle:"short"}).format(new Date(t))}catch(e){return""}},S=myqSeen();
