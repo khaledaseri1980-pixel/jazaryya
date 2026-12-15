@@ -66,5 +66,21 @@ const BASE = "https://khaledaseri1980-pixel.github.io/jazaryya/"; // يُرسل 
       await d.ref.update({ last: day }); sent++;
     } catch (e) { await drop(d, e); }
   }
-  console.log(`sent ${sent}, halaqa ${hsent}, removed ${bad}, devices ${snap.size}`);
+  /* ردود صاحب الموقع على الاستفسارات: إشعار لجهاز المرسل (tk) ولأجهزة حسابه المسجّلة للتذكير (u) */
+  let rsent = 0;
+  try {
+    const fq = await db.collection("feedback").where("rpn", "==", false).limit(100).get();
+    for (const f of fq.docs) {
+      const x = f.data(), toks = new Set();
+      if (x.tk) toks.add(x.tk);
+      if (x.u) { try { (await db.collection("push").where("u", "==", x.u).get()).docs.forEach(p => p.get("tk") && toks.add(p.get("tk"))); } catch (e) {} }
+      const pre = String(x.page || "").includes("tuhfa") ? "tuhfa/" : "";
+      for (const tk of toks) {
+        try { await ms.send({ token: tk, webpush: { notification: { title: "وصلك ردّ على استفسارك", body: String(x.rp || "").slice(0, 180), icon: BASE + "icons/icon-192.png", dir: "rtl", lang: "ar", tag: "jz-rp-" + f.id }, fcmOptions: { link: BASE + pre + "#myq" } } }); rsent++; }
+        catch (e) { console.log("reply send error", e && (e.code || (e.errorInfo && e.errorInfo.code))); }
+      }
+      await f.ref.update({ rpn: true }).catch(() => {});
+    }
+  } catch (e) { console.log("replies error", e && e.message); }
+  console.log(`sent ${sent}, halaqa ${hsent}, replies ${rsent}, removed ${bad}, devices ${snap.size}`);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -72,9 +72,17 @@ service cloud.firestore {
     }
     // رسائل الزوار (تواصل معنا والإبلاغ عن خطأ): يرسلها أي زائر، ويقرؤها صاحب الموقع وحده من صفحة #inbox أو من لوحة Firebase
     match /feedback/{id} {
-      allow read, delete: if isStaff();
-      allow update: if isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rd']) && request.resource.data.rd == true;
-      allow create: if request.resource.data.keys().hasOnly(['type','loc','msg','name','contact','page','at'])
+      // يقرأ المرسل رسالته بمعرّفها العشوائي المحفوظ في جهازه، أو برسائل حسابه إن سجّل الدخول
+      allow get: if true;
+      allow list: if isStaff() || (request.auth != null && resource.data.get('u', '') == request.auth.uid);
+      allow delete: if isStaff();
+      allow update: if isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rd','rp','rpa','rpn'])
+        && request.resource.data.get('rd', true) == true
+        && request.resource.data.get('rp', '') is string && request.resource.data.get('rp', '').size() <= 1500;
+      allow create: if request.resource.data.keys().hasOnly(['type','loc','msg','name','contact','page','at','my','u','tk'])
+        && (!('my' in request.resource.data) || request.resource.data.my is bool)
+        && (!('u' in request.resource.data) || (request.auth != null && request.resource.data.u == request.auth.uid))
+        && (!('tk' in request.resource.data) || (request.resource.data.tk is string && request.resource.data.tk.size() <= 400))
         && request.resource.data.msg is string
         && request.resource.data.msg.size() >= 3 && request.resource.data.msg.size() <= 1500
         && request.resource.data.type in ['خطأ في الشرح','خطأ في نص البيت أو تشكيله','خطأ في التلاوة أو توقيتها','خطأ في مثال قرآني','خطأ في سؤال اختبار','مشكلة في الموقع','اقتراح','استفسار','شكوى']
