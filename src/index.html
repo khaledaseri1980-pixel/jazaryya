@@ -2317,8 +2317,8 @@ const fbInit=()=>fbP||(fbP=(async()=>{const cfg=window.FIREBASE_CONFIG;if(!cfg||
  const B="https://www.gstatic.com/firebasejs/13.5.0/";
  try{const[{initializeApp},A,F]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
   const fa=initializeApp(cfg);
-  /* App Check (اختياري): يمنع الطلبات الآلية من خارج الموقع. يُفعَّل بوضع مفتاح reCAPTCHA v3 في appCheckKey بملف firebase-config.js */
-  if(cfg.appCheckKey)try{const AC=await import(B+"firebase-app-check.js");AC.initializeAppCheck(fa,{provider:new AC.ReCaptchaV3Provider(cfg.appCheckKey),isTokenAutoRefreshEnabled:true})}catch(e){}
+  /* App Check (اختياري): يمنع الطلبات الآلية من خارج الموقع. يُفعَّل بوضع مفتاح reCAPTCHA Enterprise في appCheckKey بملف firebase-config.js */
+  if(cfg.appCheckKey)try{const AC=await import(B+"firebase-app-check.js");AC.initializeAppCheck(fa,{provider:new AC.ReCaptchaEnterpriseProvider(cfg.appCheckKey),isTokenAutoRefreshEnabled:true})}catch(e){}
   const auth=A.getAuth(fa),db=F.getFirestore(fa),prov=new A.GoogleAuthProvider();try{prov.setCustomParameters({prompt:"select_account"})}catch(e){}
   if(DEMO)DEMO.fb={F,db,auth,A};else FB={F,db,auth,A};fbAdd=d=>F.addDoc(F.collection(db,"feedback"),{...d,at:F.serverTimestamp()});
   const fbr=document.getElementById("fbr"),fbw=document.getElementById("fbw");
