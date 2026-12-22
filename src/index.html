@@ -575,6 +575,15 @@ body.edm #app *:hover,body.edm header *:hover{outline:1px dashed #c62828;outline
 .inrp{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.inrp textarea{width:100%}.inrpv{background:light-dark(#eef7f1,#1d2e25);border-inline-start:3px solid var(--teal,#2e7d6b);padding:8px 10px;border-radius:8px;margin:8px 0}
 body.myqn #gb{position:relative}body.myqn #gb::after,body.myqn #nav a[href="#account"]::after{content:"";position:absolute;top:6px;inset-inline-end:10px;width:9px;height:9px;border-radius:50%;background:#d32f2f}
 body.off-ach .ach,body.off-ach [data-cert],body.off-ach [data-ach],body.off-ach .bdc,body.off-ach .cdlg{display:none!important}
+/* ضبط العرض على كل المقاسات */
+:where(a){color:var(--verse)}
+a.tbtn:where(:not([hidden])){display:inline-flex;margin-block:3px;align-items:center;justify-content:center;text-decoration:none}
+.shp2 .wrap{flex-wrap:wrap}.shp2 .bkbar{flex:0 0 100%}
+.mtbar{max-width:none;padding-inline:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px))}.mtbar small{white-space:nowrap}
+@media(max-width:430px){.mtbar small{display:none}}
+.qr-top{gap:8px}.qr-top select{min-width:0;flex:0 1 auto}.qr-top .seg,.qr-top a{flex:none}
+.tdots{gap:0}.tdots button{box-sizing:content-box;padding:12px 6px;background-clip:content-box!important;border-radius:10px/16px}
+summary{min-height:40px;align-content:center}
 </style>
 </head>
 <body>
@@ -3020,7 +3029,7 @@ function tourGo(i,back){if(i<0)return;if(i>=TOUR.length){tourClose();location.ha
 function tourOpen(){if(!tEl){tEl=document.createElement("div");tEl.className="tour";tEl.setAttribute("role","dialog");tEl.setAttribute("aria-modal","true");tEl.setAttribute("aria-labelledby","tth");tEl.innerHTML='<div class="tcard"></div>';document.body.appendChild(tEl);
   tEl.addEventListener("click",e=>{if(e.target==tEl)tourClose()});let x0=null;tEl.addEventListener("pointerdown",e=>{x0=e.clientX});tEl.addEventListener("pointerup",e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)tourGo(tI+(d<0?1:-1))})}
  tEl.hidden=false;tI=0;tourGo(0,false);requestAnimationFrame(()=>tEl.classList.add("on"));document.addEventListener("keydown",tourKey,true)}
-function landPv(){if(location.hash!="#welcome"||document.getElementById("land"))return;landOpen(()=>{history.replaceState(null,"","#home");route()})}addEventListener("hashchange",landPv);setTimeout(landPv,300);
+function landPv(){const L=document.getElementById("land");if(location.hash!="#welcome"){if(L&&L.dataset.pv){L.remove();document.body.classList.remove("lnon")}return}if(L)return;landOpen(()=>{history.replaceState(null,"","#home");route()});document.getElementById("land").dataset.pv=1}addEventListener("hashchange",landPv);setTimeout(landPv,300);
 function landOpen(go){const d=document.createElement("div");d.id="land";d.className="land";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","lndh");
  d.innerHTML=`<div class="lnw"><p class="lnkk">تعلّم التجويد بالمتون</p><h1 id="lndh">روضة التجويد</h1><p class="lnt">شرح مبسّط لمتنَي التجويد المشهورين، تقرأ الأبيات وتسمعها بأصوات القرّاء، وتحفظها وتختبر نفسك فيها، مجانًا ودون إعلانات.</p>
  <p class="lnkk" style="text-align:start;margin-bottom:8px">اختر المتن الذي تبدأ به:</p>${libHtml()}
