@@ -391,11 +391,12 @@ body{padding-bottom:64px}body.playing-bar{padding-bottom:140px}
 @media(min-width:1024px){
  header{position:sticky;top:0;z-index:15;box-shadow:0 2px 12px #0003}
  nav.chs{top:var(--hh,60px)}
- nav.tabs{top:0;bottom:auto;inset-inline:auto;inset-inline-end:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px) + 56px);height:var(--hh,60px);display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;z-index:16}
+ nav.tabs{top:0;bottom:auto;inset-inline:auto;inset-inline-end:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px) + var(--icw,44px) + 12px);height:var(--hh,60px);display:flex;align-items:center;gap:4px;background:none;border:0;padding:0;z-index:16}
  nav.tabs a,nav.tabs button{flex-direction:row;gap:7px;min-height:42px;padding:0 14px;border-radius:999px;font-size:15px;color:#fbeee6d9}
  nav.tabs a:hover,nav.tabs button:hover{background:#ffffff14;color:#fff}
  nav.tabs .on,nav.tabs button[aria-expanded=true]{background:#ffffff1a}
  nav.tabs svg{width:19px;height:19px}
+ @media(max-width:1199px){nav.tabs{gap:0}nav.tabs a,nav.tabs button{padding:0 9px;gap:5px;font-size:14px}}
  body{padding-bottom:0}body.playing-bar{padding-bottom:80px}
  .pl{bottom:0!important}
  .set{bottom:auto;top:calc(var(--hh,60px) + 8px);inset-inline:auto;inset-inline-end:calc(max(0px,(100vw - 1280px)/2) + max(5vw,16px));width:440px;border-radius:18px!important;max-height:calc(100vh - 90px)}
@@ -3383,6 +3384,8 @@ function pvVerse(n,a){const v=VT[n];if(!v)return;const old=[v[1],v[2],v[3]];[v[1
   const els=ws[i].els;if(wOn===els)return;clr();els.forEach(x=>x.classList.add("won"));wOn=els};
  au.addEventListener("play",()=>{if(!raf)raf=requestAnimationFrame(tick)});au.addEventListener("pause",clr)}
 /* زر الدخول في الشريط العلوي */
+/* تبويبات الكمبيوتر تبدأ بعد أزرار الرأس مهما كان عرضها */
+{const i=document.querySelector("header .ic"),f=()=>document.documentElement.style.setProperty("--icw",Math.ceil(i.getBoundingClientRect().width)+"px");f();if(window.ResizeObserver)new ResizeObserver(f).observe(i)}
 function lgbUpd(u){const b=document.getElementById("lgb");if(!b)return;if(sessionStorage.getItem("jzpv"))u=null;if(u){const n=(u.displayName||u.email||u.phoneNumber||"؟").trim();b.classList.add("in");b.textContent=n.replace(/^\+/,"").charAt(0).toUpperCase();b.title="حسابك: "+n;b.setAttribute("aria-label","حسابك: "+n)}else{b.classList.remove("in");b.textContent="تسجيل الدخول";b.title="";b.setAttribute("aria-label","تسجيل الدخول")}}
 {const b=document.getElementById("lgb");if(localStorage.getItem("jzfb"))b.hidden=true;
  b.onclick=()=>{const S=document.getElementById("set");if(S.hidden)document.getElementById("gb").click();const x=document.getElementById("fbx"),d=x&&x.closest("details");if(d)d.open=true;fbInit();setTimeout(()=>{if(x){x.hidden=false;x.scrollIntoView({block:"start",behavior:"smooth"})}},150)};
