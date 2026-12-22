@@ -1903,7 +1903,7 @@ let fbAdd=null;
   /* حماية من الرسائل الآلية: حقل خفي لا يملؤه إلا البرامج، ومهلة دنيا للكتابة، وحدّ يومي لكل جهاز */
   if(document.getElementById("rphp").value){ms.textContent="وصلت رسالتك، جزاك الله خيرًا.";return}
   if(Date.now()-t0<4000){ms.textContent="تمهّل قليلًا ثم أرسل.";return}
-  const rd=JSON.parse(localStorage.getItem("jzrpd")||"[0,0]");if(rd[0]==dnum()&&rd[1]>=5){ms.textContent="بلغت حدّ الرسائل اليوم (٥). شكرًا لك، وأكمل غدًا.";return}
+  const rd=JSON.parse(localStorage.getItem("jzrpd")||"[0,0]");if(rd[0]==dnum()&&rd[1]>=2){ms.textContent="بلغت حدّ الرسائل اليوم (رسالتان). شكرًا لك، وأكمل غدًا.";return}
   if(!fbAdd){ms.textContent="جارٍ الاتصال…";await fbInit()}if(!fbAdd){ms.textContent="تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.";return}
   sb.disabled=true;ms.textContent="جارٍ الإرسال…";
   let tk="";if(document.getElementById("rpnt").checked&&"Notification"in window){try{if(Notification.permission=="default")await Notification.requestPermission();if(Notification.permission=="granted")tk=await fcmTok()}catch(e){}}
