@@ -1,6 +1,6 @@
 /* يعمل الموقع دون إنترنت: تُخزَّن ملفاته عند أول زيارة. غيّر VERSION عند كل تحديث. */
-const VERSION = "v148";
-const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime", AUDIO = "jz-audio";
+const VERSION = "v149";
+const SHELL = "jz-shell-" + VERSION, RUNTIME = "jz-runtime-" + VERSION, AUDIO = "jz-audio";
 /* التلاوة الكاملة (٨ م.ب) لا تُنزَّل تلقائيًا: يُنزّلها المستخدم من الإعدادات إلى AUDIO، ولا تُحذف عند التحديث */
 const FILES = ["./", "index.html", "tuhfa/", "firebase-config.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png",
@@ -12,6 +12,8 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(async ks => {
     const old = ks.filter(k => k.startsWith("jz-shell-") && k !== SHELL);
+    /* مخزن الملفات العابرة يتجدّد مع كل إصدار حتى لا تبقى صورة أو ملف قديم إلى الأبد بعد تعديله */
+    await Promise.all(ks.filter(k => (k === "jz-runtime" || k.startsWith("jz-runtime-")) && k !== RUNTIME).map(k => caches.delete(k)));
     /* من نزّل التلاوة في إصدار قديم تُنقل إلى مخزنها الدائم */
     for (const k of old) { const r = await (await caches.open(k)).match("audio/matn.mp3"); if (r) await (await caches.open(AUDIO)).put("audio/matn.mp3", r); }
     return Promise.all(old.map(k => caches.delete(k)));
@@ -23,9 +25,11 @@ self.addEventListener("activate", e => {
 async function rangeFrom(req, res) {
   const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get("range") || "");
   if (!m) return res;
-  const buf = await res.arrayBuffer(), n = buf.byteLength;
-  const s = m[1] ? +m[1] : n - +m[2], e = m[1] && m[2] ? +m[2] : n - 1;
-  return new Response(buf.slice(s, e + 1), { status: 206, headers: {
+  /* Blob بدل arrayBuffer: لا يُنسخ الملف كله (٨ م.ب) إلى الذاكرة عند كل تقديم أو تأخير في التلاوة */
+  const blob = await res.blob(), n = blob.size;
+  const s = m[1] ? +m[1] : Math.max(0, n - +m[2]), e = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  if (!(s >= 0 && s <= e && s < n)) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${n}` } });
+  return new Response(blob.slice(s, e + 1), { status: 206, headers: {
     "Content-Type": res.headers.get("Content-Type") || "audio/mpeg",
     "Content-Range": `bytes ${s}-${e}/${n}`, "Content-Length": String(e - s + 1), "Accept-Ranges": "bytes" } });
 }
@@ -43,7 +47,7 @@ self.addEventListener("fetch", e => {
       return;
     }
     if (url.pathname.endsWith("/firebase-config.js")) {
-      e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { const c = r.clone(); caches.open(SHELL).then(x => x.put("firebase-config.js", c)); return r; })
+      e.respondWith(fetch(req, { cache: "no-cache" }).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(x => x.put("firebase-config.js", c)); } return r; })
         .catch(() => caches.match("firebase-config.js")));
       return;
     }
@@ -53,7 +57,7 @@ self.addEventListener("fetch", e => {
       return;
     }
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(n => {
-      if (n.ok) { const c = n.clone(); caches.open(RUNTIME).then(x => x.put(req, c)); } return n; })));
+      if (n.ok && n.status === 200) { const c = n.clone(); caches.open(RUNTIME).then(x => x.put(req, c)); } return n; })));
     return;
   }
   /* الخطوط ومكتبة Firebase: تُخزَّن عند أول تحميل */
